@@ -1,14 +1,17 @@
 extends Control
 
 const SettingsMenu = preload("res://ui/settings_menu.gd")
+const MenuSounds = preload("res://ui/menu_sounds.gd")
 
 @export_file("*.tscn") var play_scene := "res://ui/ui_preview.tscn"
 
 
 func _ready() -> void:
+	MenuSounds.bind(%Play, true)
+	MenuSounds.bind(%Settings)
 	%Play.pressed.connect(_play)
 	%Settings.pressed.connect(_show_settings)
-	%Quit.pressed.connect(get_tree().quit)
+	%Quit.pressed.connect(_quit)
 	%Play.grab_focus()
 
 func _show_settings() -> void:
@@ -29,3 +32,12 @@ func _play() -> void:
 	var result := get_tree().change_scene_to_file(play_scene)
 	if result != OK:
 		push_error("Could not open the play scene: %s" % play_scene)
+
+
+func _quit() -> void:
+	%Play.disabled = true
+	%Settings.disabled = true
+	%Quit.disabled = true
+	var sound := MenuSounds.play(get_tree(), true)
+	await sound.finished
+	get_tree().quit()

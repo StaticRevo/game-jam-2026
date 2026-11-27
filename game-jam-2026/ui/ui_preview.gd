@@ -4,15 +4,28 @@ const SettingsService = preload("res://ui/player_settings.gd")
 @onready var player_settings := SettingsService.for_tree(get_tree()) as SettingsService
 
 const SettingsMenu = preload("res://ui/settings_menu.gd")
+const MenuSounds = preload("res://ui/menu_sounds.gd")
+const InventoryMenu = preload("res://ui/inventory_menu.gd")
 
-enum Screen { ROOM, PAUSE, SETTINGS }
+enum Screen { ROOM, PAUSE, SETTINGS, INVENTORY }
 var screen := Screen.ROOM
 var ginger_active := false
 var crate_moved := false
 var door_open := false
+var inventory := InventoryMenu.new()
+@onready var inventory_button: Button = $InventoryButton
 @onready var items := $Menu/Panel/Margin/Items
 
 func _ready() -> void:
+	add_child(inventory)
+	inventory.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	inventory.closed.connect(_toggle_inventory)
+	MenuSounds.bind(inventory_button)
+	inventory_button.pressed.connect(_toggle_inventory)
+	MenuSounds.bind(items.get_node("Primary"))
+	MenuSounds.bind(items.get_node("Restart"), true)
+	MenuSounds.bind(items.get_node("Settings"))
+	MenuSounds.bind(items.get_node("SaveAndExit"), true)
 	items.get_node("Primary").pressed.connect(_primary)
 	items.get_node("Restart").pressed.connect(_restart)
 	items.get_node("Settings").pressed.connect(_show_settings)
@@ -25,11 +38,20 @@ func _primary() -> void:
 	_refresh()
 
 func _restart() -> void:
+	inventory.reset_inventory()
 	ginger_active = false
 	crate_moved = false
 	door_open = false
 	screen = Screen.ROOM
 	_refresh()
+
+func _toggle_inventory() -> void:
+	screen = Screen.ROOM if screen == Screen.INVENTORY else Screen.INVENTORY
+	_refresh()
+	if screen == Screen.INVENTORY:
+		inventory.close_button.grab_focus()
+	else:
+		inventory_button.grab_focus()
 
 func _show_settings() -> void:
 	screen = Screen.SETTINGS
@@ -53,6 +75,15 @@ func _save_and_exit() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if screen == Screen.SETTINGS or not event is InputEventKey or not event.pressed or event.echo:
 		return
+	if (screen == Screen.ROOM or screen == Screen.INVENTORY) and event.is_action_pressed("open_inventory"):
+		get_viewport().set_input_as_handled()
+		_toggle_inventory()
+		return
+	if screen == Screen.INVENTORY:
+		if event.is_action_pressed("pause_game"):
+			get_viewport().set_input_as_handled()
+			_toggle_inventory()
+		return
 	if event.is_action_pressed("pause_game"):
 		screen = Screen.PAUSE if screen == Screen.ROOM else Screen.ROOM
 	elif screen == Screen.ROOM and event.is_action_pressed("switch_character"):
@@ -71,6 +102,10 @@ func _refresh() -> void:
 	if items == null:
 		return
 	$HUD.visible = screen == Screen.ROOM
+	inventory.visible = screen == Screen.INVENTORY
+	inventory_button.visible = screen == Screen.ROOM
+	inventory_button.text = "[%s] Inventory" % player_settings.key_label(&"open_inventory")
+	inventory_button.tooltip_text = "Main hand: %s" % inventory.get_main_hand().get("name", "Empty")
 	$Menu.visible = screen == Screen.PAUSE
 	$StormFloor.visible = screen == Screen.PAUSE
 	if screen == Screen.ROOM:

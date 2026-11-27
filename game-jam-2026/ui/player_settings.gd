@@ -2,7 +2,7 @@ extends Node
 
 const CONFIG_PATH := "user://settings.cfg"
 const PENDING_SETTINGS := &"_pending_player_settings"
-const DEFAULT_KEYS := {&"switch_character": KEY_Q, &"interact": KEY_E, &"pause_game": KEY_ESCAPE}
+const DEFAULT_KEYS := {&"switch_character": KEY_Q, &"interact": KEY_E, &"pause_game": KEY_ESCAPE, &"open_inventory": KEY_I}
 var keys: Dictionary = DEFAULT_KEYS.duplicate()
 var volume := 100.0
 var fullscreen := false
@@ -38,6 +38,11 @@ func _initialize_settings() -> void:
 		var stored := {}
 		for action in DEFAULT_KEYS:
 			var key := int(config.get_value("keys", action, DEFAULT_KEYS[action]))
+			if action == &"open_inventory" and not config.has_section_key("keys", action):
+				for fallback in [KEY_I, KEY_B, KEY_J, KEY_K]:
+					if not stored.values().has(fallback):
+						key = fallback
+						break
 			if key <= 0 or stored.values().has(key):
 				stored.clear()
 				break

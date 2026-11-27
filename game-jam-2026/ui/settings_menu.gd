@@ -1,11 +1,12 @@
 extends Control
 
 const SettingsService = preload("res://ui/player_settings.gd")
+const MenuSounds = preload("res://ui/menu_sounds.gd")
 @onready var player_settings := SettingsService.for_tree(get_tree()) as SettingsService
 
 signal closed
 
-const LABELS := {&"switch_character": "Switch character", &"interact": "Interact", &"pause_game": "Pause"}
+const LABELS := {&"switch_character": "Switch character", &"interact": "Interact", &"pause_game": "Pause", &"open_inventory": "Inventory"}
 var binding_buttons := {}
 var waiting_for: StringName
 var status: Label
@@ -55,6 +56,7 @@ func _ready() -> void:
 	var fullscreen := CheckButton.new()
 	fullscreen.text = "Fullscreen"
 	fullscreen.button_pressed = player_settings.fullscreen
+	MenuSounds.bind(fullscreen)
 	fullscreen.toggled.connect(player_settings.set_fullscreen)
 	content.add_child(fullscreen)
 	content.add_child(HSeparator.new())
@@ -62,11 +64,13 @@ func _ready() -> void:
 		var button := Button.new()
 		button.custom_minimum_size.y = 34
 		content.add_child(button)
+		MenuSounds.bind(button)
 		button.pressed.connect(_begin_rebind.bind(action))
 		binding_buttons[action] = button
 	var reset := Button.new()
 	reset.text = "Reset Controls"
 	content.add_child(reset)
+	MenuSounds.bind(reset)
 	reset.pressed.connect(func() -> void:
 		waiting_for = &""
 		player_settings.reset_keys()
@@ -80,6 +84,7 @@ func _ready() -> void:
 	back = Button.new()
 	back.text = "Back"
 	content.add_child(back)
+	MenuSounds.bind(back)
 	back.pressed.connect(_close)
 	_refresh_bindings()
 	back.grab_focus()
