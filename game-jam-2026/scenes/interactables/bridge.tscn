@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/bridge.gd" id="1_s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(124, 10)
+
+[node name="Bridge" type="Node2D"]
+script = ExtResource("1_s")
+rotation = -1.396
+
+[node name="Body" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(62, 5)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Placeholder" type="Polygon2D" parent="."]
+color = Color(0.651, 0.486, 0.322, 1)
+polygon = PackedVector2Array(0.0, 0.0, 124.0, 0.0, 124.0, 10.0, 0.0, 10.0)

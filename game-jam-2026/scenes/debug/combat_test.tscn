@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="game"]
+[ext_resource type="PackedScene" path="res://scenes/backgrounds/mountain_background.tscn" id="bg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/cat.tscn" id="cat"]
+[ext_resource type="PackedScene" path="res://scenes/characters/soldier.tscn" id="human"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/rewind/rewind_manager.tscn" id="rewind"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/enemy_mouse.tscn" id="mouse"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/slime_green.tscn" id="green"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/slime_purple.tscn" id="purple"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/demon_monster.tscn" id="demon"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/sword.tscn" id="sword"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/dagger.tscn" id="dagger"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/axe.tscn" id="axe"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/hammer.tscn" id="hammer"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/spear.tscn" id="spear"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/club.tscn" id="club"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/bow.tscn" id="bow"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/staff.tscn" id="staff"]
+
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(1600, 64)
+
+[sub_resource type="RectangleShape2D" id="stage"]
+size = Vector2(100, 14)
+
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(16, 32)
+
+[node name="CombatTest" type="Node2D" groups=["level_manager"]]
+texture_filter = 1
+script = ExtResource("game")
+
+[node name="MountainBackground" parent="." instance=ExtResource("bg")]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(800, 272)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("floor")
+
+[node name="Soil" type="Polygon2D" parent="Floor"]
+color = Color(0.24, 0.15, 0.16, 1)
+polygon = PackedVector2Array(-800, -32, 800, -32, 800, 32, -800, 32)
+
+[node name="Grass" type="Polygon2D" parent="Floor"]
+color = Color(0.29, 0.47, 0.25, 1)
+polygon = PackedVector2Array(-800, -32, 800, -32, 800, -26, -800, -26)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(930, 190)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("stage")
+
+[node name="Deck" type="Polygon2D" parent="Platform"]
+color = Color(0.34, 0.43, 0.49, 1)
+polygon = PackedVector2Array(-50, -7, 50, -7, 50, 7, -50, 7)
+
+[node name="Cover" type="StaticBody2D" parent="."]
+position = Vector2(1110, 224)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cover"]
+shape = SubResource("wall")
+
+[node name="Stone" type="Polygon2D" parent="Cover"]
+color = Color(0.43, 0.47, 0.53, 1)
+polygon = PackedVector2Array(-8, -16, 8, -16, 8, 16, -8, 16)
+
+[node name="Crate" parent="." instance=ExtResource("crate")]
+position = Vector2(795, 240)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(190, 160)
+zoom = Vector2(2, 2)
+
+[node name="Characters" type="Node2D" parent="."]
+
+[node name="Cat" parent="Characters" instance=ExtResource("cat")]
+position = Vector2(150, 240)
+
+[node name="Soldier" parent="Characters" instance=ExtResource("human")]
+position = Vector2(180, 240)
+
+[node name="WeaponRack" type="Node2D" parent="."]
+
+[node name="Sword" parent="WeaponRack" instance=ExtResource("sword")]
+position = Vector2(218, 240)
+
+[node name="Dagger" parent="WeaponRack" instance=ExtResource("dagger")]
+position = Vector2(276, 240)
+
+[node name="Axe" parent="WeaponRack" instance=ExtResource("axe")]
+position = Vector2(334, 240)
+
+[node name="Hammer" parent="WeaponRack" instance=ExtResource("hammer")]
+position = Vector2(392, 240)
+
+[node name="Spear" parent="WeaponRack" instance=ExtResource("spear")]
+position = Vector2(450, 240)
+
+[node name="Club" parent="WeaponRack" instance=ExtResource("club")]
+position = Vector2(508, 240)
+
+[node name="Bow" parent="WeaponRack" instance=ExtResource("bow")]
+position = Vector2(566, 240)
+
+[node name="Staff" parent="WeaponRack" instance=ExtResource("staff")]
+position = Vector2(624, 240)
+
+[node name="GreenSlime" parent="." instance=ExtResource("green")]
+position = Vector2(726, 240)
+
+[node name="PurpleSlime" parent="." instance=ExtResource("purple")]
+position = Vector2(880, 240)
+
+[node name="Mouse" parent="." instance=ExtResource("mouse")]
+position = Vector2(1065, 240)
+
+[node name="Demon" parent="." instance=ExtResource("demon")]
+position = Vector2(1320, 240)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="RewindManager" parent="." instance=ExtResource("rewind")]

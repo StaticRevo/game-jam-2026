@@ -1,0 +1,294 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/playable_character.gd" id="controller"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/soldier/Soldier_Idle.png" id="idle_sheet"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/soldier/Soldier_Walk.png" id="walk_sheet"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/soldier/Soldier_Death.png" id="death_sheet"]
+
+[ext_resource type="Script" path="res://scripts/combat/player_combat.gd" id="combat"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/soldier/Soldier_Attack01.png" id="slash"]
+
+[sub_resource type="AtlasTexture" id="slash_0"]
+atlas = ExtResource("slash")
+region = Rect2(0, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slash_1"]
+atlas = ExtResource("slash")
+region = Rect2(100, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slash_2"]
+atlas = ExtResource("slash")
+region = Rect2(200, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slash_3"]
+atlas = ExtResource("slash")
+region = Rect2(300, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slash_4"]
+atlas = ExtResource("slash")
+region = Rect2(400, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slash_5"]
+atlas = ExtResource("slash")
+region = Rect2(500, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_0"]
+atlas = ExtResource("death_sheet")
+region = Rect2(0, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_1"]
+atlas = ExtResource("death_sheet")
+region = Rect2(100, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_2"]
+atlas = ExtResource("death_sheet")
+region = Rect2(200, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_3"]
+atlas = ExtResource("death_sheet")
+region = Rect2(300, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(0, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(100, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(200, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(300, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_4"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(400, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_5"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(500, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_0"]
+atlas = ExtResource("walk_sheet")
+region = Rect2(0, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_1"]
+atlas = ExtResource("walk_sheet")
+region = Rect2(100, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_2"]
+atlas = ExtResource("walk_sheet")
+region = Rect2(200, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_3"]
+atlas = ExtResource("walk_sheet")
+region = Rect2(300, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_4"]
+atlas = ExtResource("walk_sheet")
+region = Rect2(400, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_5"]
+atlas = ExtResource("walk_sheet")
+region = Rect2(500, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_6"]
+atlas = ExtResource("walk_sheet")
+region = Rect2(600, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_7"]
+atlas = ExtResource("walk_sheet")
+region = Rect2(700, 0, 100, 100)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="character_frames"]
+animations = [
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("idle_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("idle_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("idle_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("idle_4")
+},
+{
+"duration": 1.0,
+"texture": SubResource("idle_5")
+}
+],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("walk_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("walk_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("walk_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("walk_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("walk_4")
+},
+{
+"duration": 1.0,
+"texture": SubResource("walk_5")
+},
+{
+"duration": 1.0,
+"texture": SubResource("walk_6")
+},
+{
+"duration": 1.0,
+"texture": SubResource("walk_7")
+}
+],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("walk_0")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("walk_2")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("death_0")},
+{"duration": 1.0, "texture": SubResource("death_1")},
+{"duration": 1.0, "texture": SubResource("death_2")},
+{"duration": 1.0, "texture": SubResource("death_3")}
+],
+"loop": false,
+"name": &"death",
+"speed": 8.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": SubResource("slash_0")},
+{"duration": 1.0, "texture": SubResource("slash_1")},
+{"duration": 1.0, "texture": SubResource("slash_2")},
+{"duration": 1.0, "texture": SubResource("slash_3")},
+{"duration": 1.0, "texture": SubResource("slash_4")},
+{"duration": 1.0, "texture": SubResource("slash_5")}
+],
+"loop": false,
+"name": &"attack_slash",
+"speed": 14.0
+}
+]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(24, 40)
+
+[sub_resource type="CircleShape2D" id="interaction_reach"]
+radius = 24.0
+
+[node name="Soldier" type="CharacterBody2D" groups=["human", "playable_character"]]
+texture_filter = 1
+collision_layer = 1
+script = ExtResource("controller")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -14)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("character_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("body_shape")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+position = Vector2(0, -20)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("interaction_reach")
+
+[node name="Combat" type="Node2D" parent="."]
+script = ExtResource("combat")
+
+
+[node name="HeldWeapon" type="Sprite2D" parent="Combat"]
+visible = false
+scale = Vector2(0.65, 0.65)
+
+[node name="SwingSound" type="AudioStreamPlayer2D" parent="Combat"]
+volume_db = -11.0
+
+[node name="ImpactSound" type="AudioStreamPlayer2D" parent="Combat"]
+volume_db = -17.0

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://mw3sutpmakye"]
+
+[ext_resource type="Script" uid="uid://b5lr4xcp832ow" path="res://scripts/rewind/rewind_manager.gd" id="manager"]
+
+[node name="RewindManager" type="Node" unique_id=744234041]
+script = ExtResource("manager")

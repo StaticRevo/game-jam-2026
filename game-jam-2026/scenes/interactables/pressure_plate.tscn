@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/pressure_plate.gd" id="1_s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(36, 12)
+
+[node name="PressurePlate" type="Node2D"]
+script = ExtResource("1_s")
+
+[node name="Plate" type="Node2D" parent="."]
+
+[node name="PlateShape" type="Polygon2D" parent="Plate"]
+color = Color(0.788, 0.706, 0.345, 1)
+polygon = PackedVector2Array(-20.0, -6.0, 20.0, -6.0, 20.0, 0.0, -20.0, 0.0)
+
+[node name="Detector" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_1")

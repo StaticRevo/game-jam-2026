@@ -1,0 +1,111 @@
+extends Control
+
+const InventoryMenu = preload("res://ui/inventory_menu.gd")
+const SettingsMenu = preload("res://ui/settings_menu.gd")
+const MenuSounds = preload("res://ui/menu_sounds.gd")
+
+var game: Node
+var _overlay: Control
+
+func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func _exit_tree() -> void:
+	if _overlay != null:
+		get_tree().paused = false
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_echo() or game.hud.game_over.visible or game.rewind.is_rewinding:
+		return
+	if _overlay is SettingsMenu:
+		return
+	if event.is_action_pressed(&"pause_game"):
+		get_viewport().set_input_as_handled()
+		if _overlay != null:
+			_close()
+		else:
+			_show_pause()
+	elif event.is_action_pressed(&"open_inventory") and (_overlay == null or _overlay is InventoryMenu):
+		get_viewport().set_input_as_handled()
+		if _overlay != null:
+			_close()
+		else:
+			_show_inventory()
+
+func _open(panel: Control) -> void:
+	if _overlay != null:
+		_overlay.hide()
+		_overlay.queue_free()
+	game.rewind.button_held = false
+	get_tree().paused = true
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	_overlay = panel
+	add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func _close() -> void:
+	if _overlay == null:
+		return
+	_overlay.hide()
+	_overlay.queue_free()
+	_overlay = null
+	get_viewport().gui_release_focus()
+	get_tree().paused = false
+
+func _show_inventory() -> void:
+	var inventory := InventoryMenu.new()
+	inventory.live_character = game.human
+	_open(inventory)
+	inventory.closed.connect(_close)
+	inventory.close_button.grab_focus()
+
+func _show_pause() -> void:
+	var center := CenterContainer.new()
+	_open(center)
+	var shade := ColorRect.new()
+	shade.color = Color(0.06, 0.08, 0.12, 0.78)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(shade)
+	move_child(shade, 0)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.visibility_changed.connect(func() -> void:
+		if not center.visible:
+			shade.queue_free()
+	)
+	var panel := PanelContainer.new()
+	center.add_child(panel)
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 8)
+	panel.add_child(rows)
+	var title := Label.new()
+	title.text = "Paused"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.theme_type_variation = &"HeadingLabel"
+	rows.add_child(title)
+	var resume := _button(rows, "Resume", _close)
+	_button(rows, "Settings", _show_settings)
+	_button(rows, "Restart Level", func() -> void:
+		_close()
+		game.restart_level()
+	)
+	_button(rows, "Title Screen", func() -> void:
+		_close()
+		get_tree().change_scene_to_file("res://ui/main_menu.tscn")
+	)
+	resume.grab_focus()
+
+func _show_settings() -> void:
+	var settings := SettingsMenu.new()
+	_open(settings)
+	settings.closed.connect(_show_pause)
+
+func _button(parent: Control, text: String, action: Callable) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(210, 38)
+	parent.add_child(button)
+	MenuSounds.bind(button)
+	button.pressed.connect(action)
+	return button

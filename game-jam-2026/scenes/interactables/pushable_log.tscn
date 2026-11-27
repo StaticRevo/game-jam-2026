@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/pushable_crate.gd" id="1_s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(64, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(76, 16)
+
+[node name="PushableLog" type="CharacterBody2D"]
+script = ExtResource("1_s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Placeholder" type="Polygon2D" parent="."]
+color = Color(0.42, 0.29, 0.169, 1)
+polygon = PackedVector2Array(-32.0, -10.0, 32.0, -10.0, 32.0, 10.0, -32.0, 10.0)
+
+[node name="PushZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PushZone"]
+position = Vector2(0, 0)
+shape = SubResource("RectangleShape2D_2")

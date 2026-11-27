@@ -1,0 +1,276 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/FreeCat/1_Cat_Idle-Sheet.png" id="cat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/soldier/Soldier_Idle.png" id="human"]
+
+[sub_resource type="AtlasTexture" id="cat_icon"]
+atlas = ExtResource("cat")
+region = Rect2(4, 7, 22, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="human_icon"]
+atlas = ExtResource("human")
+region = Rect2(37, 35, 25, 25)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.065, 0.09, 0.12, 0.93)
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.21, 0.25, 0.30, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="StyleBoxFlat" id="health"]
+bg_color = Color(0.88, 0.35, 0.37, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="StyleBoxFlat" id="energy"]
+bg_color = Color(0.35, 0.76, 0.62, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("hud")
+
+[node name="Screen" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RewindTint" type="ColorRect" parent="Screen"]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.19, 0.37, 0.68, 0.20)
+
+[node name="Status" type="PanelContainer" parent="Screen"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 236.0
+offset_bottom = 163.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Rows" type="VBoxContainer" parent="Screen/Status"]
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Soldier" type="HBoxContainer" parent="Screen/Status/Rows"]
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Portrait" type="TextureRect" parent="Screen/Status/Rows/Soldier"]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+mouse_filter = 2
+texture = SubResource("human_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="Screen/Status/Rows/Soldier"]
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Screen/Status/Rows/Soldier/Info"]
+theme_type_variation = &"HeadingLabel"
+text = "Soldier"
+
+[node name="HumanHealth" type="ProgressBar" parent="Screen/Status/Rows/Soldier/Info"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(136, 8)
+mouse_filter = 2
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("health")
+show_percentage = false
+
+[node name="Ginger" type="HBoxContainer" parent="Screen/Status/Rows"]
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Portrait" type="TextureRect" parent="Screen/Status/Rows/Ginger"]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+mouse_filter = 2
+texture = SubResource("cat_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="Screen/Status/Rows/Ginger"]
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Screen/Status/Rows/Ginger/Info"]
+theme_type_variation = &"HeadingLabel"
+text = "Ginger"
+
+[node name="GingerHealth" type="ProgressBar" parent="Screen/Status/Rows/Ginger/Info"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(136, 8)
+mouse_filter = 2
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("health")
+show_percentage = false
+
+[node name="StaminaTitle" type="Label" parent="Screen/Status/Rows"]
+theme_type_variation = &"HeadingLabel"
+unique_name_in_owner = true
+text = "Ginger stamina"
+
+[node name="Stamina" type="ProgressBar" parent="Screen/Status/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(136, 8)
+mouse_filter = 2
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("energy")
+show_percentage = false
+
+[node name="StatsPanel" type="PanelContainer" parent="Screen"]
+unique_name_in_owner = true
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 16.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Rows" type="VBoxContainer" parent="Screen/StatsPanel"]
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="StatsTitle" type="Label" parent="Screen/StatsPanel/Rows"]
+theme_type_variation = &"HeadingLabel"
+unique_name_in_owner = true
+
+[node name="StatsValues" type="Label" parent="Screen/StatsPanel/Rows"]
+unique_name_in_owner = true
+
+[node name="Inventory" type="VBoxContainer" parent="Screen/StatsPanel/Rows"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+
+[node name="Divider" type="HSeparator" parent="Screen/StatsPanel/Rows/Inventory"]
+
+[node name="Title" type="Label" parent="Screen/StatsPanel/Rows/Inventory"]
+theme_type_variation = &"HeadingLabel"
+text = "Inventory"
+
+[node name="InventoryItems" type="Label" parent="Screen/StatsPanel/Rows/Inventory"]
+unique_name_in_owner = true
+text = "Empty"
+autowrap_mode = 3
+
+[node name="Guide" type="PanelContainer" parent="Screen"]
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -88.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Rows" type="VBoxContainer" parent="Screen/Guide"]
+mouse_filter = 2
+
+[node name="RewindControls" type="HBoxContainer" parent="Screen/Guide/Rows"]
+alignment = 1
+theme_override_constants/separation = 12
+mouse_filter = 2
+
+[node name="RewindButton" type="Button" parent="Screen/Guide/Rows/RewindControls"]
+unique_name_in_owner = true
+process_mode = 3
+texture_filter = 1
+focus_mode = 0
+text = "Hold T to rewind"
+tooltip_text = "Hold to reverse the last 10 seconds of gameplay"
+
+[node name="RewindBar" type="ProgressBar" parent="Screen/Guide/Rows/RewindControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 8)
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("energy")
+max_value = 10.0
+step = 0.0
+show_percentage = false
+
+[node name="Hint" type="Label" parent="Screen/Guide/Rows"]
+theme_type_variation = &"HeadingLabel"
+unique_name_in_owner = true
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Controls" type="Label" parent="Screen/Guide/Rows"]
+theme_override_colors/font_color = Color(0.68, 0.75, 0.82, 1)
+text = "A / D  Move     Space  Jump     Shift  Boost     Q  Switch     E  Interact     LMB  Attack     G  Drop     Tab  Stats     R  Restart"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+
+[node name="DeathNotice" type="PanelContainer" parent="Screen"]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -220.0
+offset_right = -16.0
+offset_bottom = -156.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="DeathNoticeText" type="Label" parent="Screen/DeathNotice"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="GameOver" type="CenterContainer" parent="Screen"]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Screen/GameOver"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Title" type="Label" parent="Screen/GameOver/Panel"]
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER"
+horizontal_alignment = 1
+mouse_filter = 2

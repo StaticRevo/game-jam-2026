@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/appearing_platform.gd" id="1_s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(220, 10)
+
+[node name="Rainbow" type="Node2D"]
+script = ExtResource("1_s")
+hidden_alpha = 0.15
+
+[node name="Body" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(110, 5)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Band1" type="Polygon2D" parent="."]
+color = Color(0.906, 0.298, 0.235, 1)
+polygon = PackedVector2Array(0.0, 0.0, 220.0, 0.0, 220.0, 3.0, 0.0, 3.0)
+
+[node name="Band2" type="Polygon2D" parent="."]
+color = Color(0.945, 0.769, 0.059, 1)
+polygon = PackedVector2Array(0.0, 2.5, 220.0, 2.5, 220.0, 5.5, 0.0, 5.5)
+
+[node name="Band3" type="Polygon2D" parent="."]
+color = Color(0.18, 0.8, 0.443, 1)
+polygon = PackedVector2Array(0.0, 5.0, 220.0, 5.0, 220.0, 8.0, 0.0, 8.0)
+
+[node name="Band4" type="Polygon2D" parent="."]
+color = Color(0.204, 0.596, 0.859, 1)
+polygon = PackedVector2Array(0.0, 7.5, 220.0, 7.5, 220.0, 10.5, 0.0, 10.5)
