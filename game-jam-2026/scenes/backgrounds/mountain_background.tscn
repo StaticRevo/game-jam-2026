@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://dixswo7mh68n6"]
+
+[ext_resource type="Texture2D" uid="uid://b0kkugfng6fp4" path="res://assets/background/custom_mountain_layers/clouds.png" id="clouds"]
+[ext_resource type="Texture2D" uid="uid://c3a8jtr5qucab" path="res://assets/background/custom_mountain_layers/distantforest.png" id="distantforest"]
+[ext_resource type="Texture2D" uid="uid://dn7eq5endu3e" path="res://assets/background/custom_mountain_layers/farmountains.png" id="farmountains"]
+[ext_resource type="Texture2D" uid="uid://dv5in3214i1fv" path="res://assets/background/custom_mountain_layers/foothills.png" id="foothills"]
+[ext_resource type="Texture2D" uid="uid://do662hr3f0k7n" path="res://assets/background/custom_mountain_layers/ground.png" id="ground"]
+[ext_resource type="Script" uid="uid://cvr1bxri6ocwg" path="res://scripts/backgrounds/mountain_background.gd" id="layout"]
+[ext_resource type="Texture2D" uid="uid://rvb73f0ncchd" path="res://assets/background/custom_mountain_layers/middlemountains.png" id="middlemountains"]
+[ext_resource type="Texture2D" uid="uid://slm36c1y1efq" path="res://assets/background/custom_mountain_layers/nearmountains.png" id="nearmountains"]
+[ext_resource type="Texture2D" uid="uid://b04hfobh6xrek" path="res://assets/background/custom_mountain_layers/sky.png" id="sky"]
+[ext_resource type="Texture2D" uid="uid://65pi3msvwuao" path="res://assets/background/custom_mountain_layers/trees.png" id="trees"]
+
+[node name="MountainBackground" type="CanvasLayer" unique_id=282510916]
+layer = -1
+script = ExtResource("layout")
+
+[node name="Layers" type="Node2D" parent="." unique_id=989309249]
+texture_filter = 1
+
+[node name="Sky" type="Parallax2D" parent="Layers" unique_id=91441667]
+scroll_scale = Vector2(0.02, 0)
+repeat_size = Vector2(600, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+metadata/bottom = 1.0
+
+[node name="Tile" type="Sprite2D" parent="Layers/Sky" unique_id=1954716835]
+texture = ExtResource("sky")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Layers/Sky" unique_id=960789980]
+position = Vector2(300, 0)
+texture = ExtResource("sky")
+centered = false
+flip_h = true
+
+[node name="Clouds" type="Parallax2D" parent="Layers" unique_id=2078946387]
+scroll_scale = Vector2(0.1, 0)
+repeat_size = Vector2(600, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+metadata/bottom = 0.48
+
+[node name="Tile" type="Sprite2D" parent="Layers/Clouds" unique_id=1287839078]
+texture = ExtResource("clouds")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Layers/Clouds" unique_id=967074545]
+position = Vector2(300, 0)
+texture = ExtResource("clouds")
+centered = false
+flip_h = true
+
+[node name="FarMountains" type="Parallax2D" parent="Layers" unique_id=1152437843]
+scroll_scale = Vector2(0.18, 0)
+repeat_size = Vector2(600, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+metadata/bottom = 0.63
+
+[node name="Tile" type="Sprite2D" parent="Layers/FarMountains" unique_id=1936211788]
+texture = ExtResource("farmountains")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Layers/FarMountains" unique_id=24587501]
+position = Vector2(300, 0)
+texture = ExtResource("farmountains")
+centered = false
+flip_h = true
+
+[node name="MiddleMountains" type="Parallax2D" parent="Layers" unique_id=790389730]
+scroll_scale = Vector2(0.28, 0)
+repeat_size = Vector2(600, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+metadata/bottom = 0.7
+
+[node name="Tile" type="Sprite2D" parent="Layers/MiddleMountains" unique_id=1281891435]
+texture = ExtResource("middlemountains")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Layers/MiddleMountains" unique_id=522807507]
+position = Vector2(300, 0)
+texture = ExtResource("middlemountains")
+centered = false
+flip_h = true
+
+[node name="NearMountains" type="Parallax2D" parent="Layers" unique_id=358327306]
+scroll_scale = Vector2(0.4, 0)
+repeat_size = Vector2(600, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+metadata/bottom = 0.76
+
+[node name="Tile" type="Sprite2D" parent="Layers/NearMountains" unique_id=1635706261]
+texture = ExtResource("nearmountains")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Layers/NearMountains" unique_id=1362975808]
+position = Vector2(300, 0)
+texture = ExtResource("nearmountains")
+centered = false
+flip_h = true
+
+[node name="Foothills" type="Parallax2D" parent="Layers" unique_id=407223789]
+scroll_scale = Vector2(0.51, 0)
+repeat_size = Vector2(600, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+metadata/bottom = 0.81
+
+[node name="Tile" type="Sprite2D" parent="Layers/Foothills" unique_id=1239515188]
+texture = ExtResource("foothills")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Layers/Foothills" unique_id=1263456670]
+position = Vector2(300, 0)
+texture = ExtResource("foothills")
+centered = false
+flip_h = true
+
+[node name="DistantForest" type="Parallax2D" parent="Layers" unique_id=1349861282]
+scroll_scale = Vector2(0.62, 0)
+repeat_size = Vector2(600, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+metadata/bottom = 0.87
+
+[node name="Tile" type="Sprite2D" parent="Layers/DistantForest" unique_id=1656490613]
+texture = ExtResource("distantforest")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Layers/DistantForest" unique_id=1425000973]
+position = Vector2(300, 0)
+texture = ExtResource("distantforest")
+centered = false
+flip_h = true
+
+[node name="Trees" type="Parallax2D" parent="Layers" unique_id=897024960]
+scroll_scale = Vector2(0.78, 0)
+repeat_size = Vector2(600, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+metadata/bottom = 0.96
+
+[node name="Tile" type="Sprite2D" parent="Layers/Trees" unique_id=2038907682]
+texture = ExtResource("trees")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Layers/Trees" unique_id=873150378]
+position = Vector2(300, 0)
+texture = ExtResource("trees")
+centered = false
+flip_h = true
+
+[node name="Ground" type="Parallax2D" parent="Layers" unique_id=1023688270]
+scroll_scale = Vector2(0.9, 0)
+repeat_size = Vector2(600, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+metadata/bottom = 1.0
+
+[node name="Tile" type="Sprite2D" parent="Layers/Ground" unique_id=826634456]
+texture = ExtResource("ground")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Layers/Ground" unique_id=610151093]
+position = Vector2(300, 0)
+texture = ExtResource("ground")
+centered = false
+flip_h = true
