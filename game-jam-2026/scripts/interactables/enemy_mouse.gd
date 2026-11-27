@@ -3,14 +3,16 @@ extends Area2D
 ## Swamp mouse. Patrols back and forth. Touching the human restarts the level.
 ## When Ginger comes close, it panics, runs away and is gone for good,
 ## and can start a chain (Next Links On Scared), e.g. it runs into a hollow log.
-## Needs a CollisionShape2D child (its body) and optionally a Sprite2D / AnimatedSprite2D.
+## Needs a CollisionShape2D child and optionally a Sprite2D / AnimatedSprite2D.
+## Make the CollisionShape2D TALLER than the mouse sprite (about the human's jump height)
+## so the human can't just hop over it. The danger zone is invisible; the sprite stays small.
 
 signal caught_human
 signal scared
 
 ## Patrol between the start position and start + this offset.
 @export var patrol_offset: Vector2 = Vector2(96, 0)
-@export var patrol_speed: float = 40.0
+@export var patrol_speed: float = 60.0
 ## Ginger within this distance scares it.
 @export var scare_radius: float = 56.0
 @export var flee_speed: float = 160.0
@@ -93,13 +95,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _restart_level() -> void:
-	# Developer 4's level manager can own this: add it to group "level_manager"
-	# with a restart_level() method. Otherwise just reload the scene.
-	var manager := get_tree().get_first_node_in_group("level_manager")
-	if manager != null and manager.has_method("restart_level"):
-		manager.restart_level()
-	else:
-		get_tree().reload_current_scene()
+	LevelRestart.restart(get_tree())
 
 
 func _face(left: bool) -> void:

@@ -113,6 +113,15 @@ func _build_world() -> void:
 	_solid(self, Vector2(800, 40), Vector2(1150, FLOOR_Y))
 	_box(self, Vector2(800, 40), ground, Vector2(1150, FLOOR_Y))
 	_box(self, Vector2(120, 30), Color("2f6f9f"), Vector2(1030, FLOOR_Y + 10))  # river
+	for z in [[Vector2(120, 30), Vector2(1030, FLOOR_Y + 14)], [Vector2(3000, 40), Vector2(-500, 700)]]:
+		var hz := HazardZone.new()
+		var hs := CollisionShape2D.new()
+		var hr := RectangleShape2D.new()
+		hr.size = z[0]
+		hs.shape = hr
+		hs.position = z[1] + z[0] / 2.0
+		hz.add_child(hs)
+		add_child(hz)
 	# Walls at both ends.
 	_solid(self, Vector2(20, 400), Vector2(-220, -80))
 	_solid(self, Vector2(20, 400), Vector2(1950, -80))

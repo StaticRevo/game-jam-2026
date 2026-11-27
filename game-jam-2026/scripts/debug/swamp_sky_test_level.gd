@@ -85,6 +85,12 @@ func _rideable(parent: Node, size: Vector2, offset := Vector2.ZERO) -> Animatabl
 	return body
 
 
+func _hazard(size: Vector2, offset: Vector2) -> void:
+	var zone := HazardZone.new()
+	zone.add_child(_shape(size, offset))
+	add_child(zone)
+
+
 func _log_when_fired(link: Node, text: String) -> void:
 	if link.has_signal("triggered"):
 		link.triggered.connect(func(): chain_log.append("> " + text))
@@ -97,6 +103,8 @@ func _build_world() -> void:
 	_solid(self, Vector2(800, 40), Vector2(-200, FLOOR_Y))
 	_box(self, Vector2(800, 40), ground, Vector2(-200, FLOOR_Y))
 	_box(self, Vector2(160, 30), Color("3c5a4a"), Vector2(600, FLOOR_Y + 12))  # swamp water
+	_hazard(Vector2(160, 30), Vector2(600, FLOOR_Y + 14))  # falling in the swamp restarts
+	_hazard(Vector2(3000, 40), Vector2(-500, 700))  # safety net under the whole level
 	_solid(self, Vector2(800, 40), Vector2(760, FLOOR_Y))
 	_box(self, Vector2(800, 40), ground, Vector2(760, FLOOR_Y))
 	_solid(self, Vector2(20, 600), Vector2(-220, -280))
@@ -108,7 +116,8 @@ func _build_swamp() -> void:
 	mouse.name = "Mouse"
 	mouse.position = Vector2(300, FLOOR_Y - 6)
 	mouse.patrol_offset = Vector2(120, 0)
-	mouse.add_child(_shape(Vector2(14, 10), Vector2(-7, -5)))
+	# Tall invisible danger zone so the human can't hop over the mouse.
+	mouse.add_child(_shape(Vector2(18, 60), Vector2(-9, -55)))
 	_box(mouse, Vector2(14, 10), Color("9a9aa8"), Vector2(-7, -5))
 	add_child(mouse)
 	_log_when_fired(mouse, "Ginger scares the mouse away")

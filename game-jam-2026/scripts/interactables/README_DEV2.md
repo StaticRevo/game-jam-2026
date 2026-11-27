@@ -17,8 +17,10 @@ Test rooms (press F6 on each):
 | `falling_object.gd` (FallingObject) | Falling and breakable objects: flowerpot, broom, branch, rolling rock. |
 | `scripted_animal.gd` (ScriptedAnimal) | Scripted bird / squirrel movement along waypoints, no AI. |
 | `gate.gd` (Gate) / `bridge.gd` (Bridge) | Opening gates and lowering bridges. |
-| `enemy_mouse.gd` (EnemyMouse) | Level 2 mice: patrol, touching the human restarts the level, Ginger nearby scares them away for good (can start a chain). |
+| `enemy_mouse.gd` (EnemyMouse) | Level 2 mice: patrol, touching the human restarts the level, Ginger nearby scares them away for good (can start a chain). Make its CollisionShape2D tall (about the human's jump height) so the human can't hop over it. |
 | `moving_platform.gd` (MovingPlatform) | Level 2 floating log, Level 3 hot air balloons. Needs an AnimatableBody2D child; characters ride it. Can loop back and forth. |
+| `hazard_zone.gd` (HazardZone) | Water, swamp, pits: a character falling in restarts the level. Also put one under the whole level as a safety net. |
+| `level_restart.gd` (LevelRestart) | Shared restart used by mice and hazards. |
 | `appearing_platform.gd` (AppearingPlatform) | Level 3 rainbow: invisible and not solid until triggered, then fades in and becomes walkable. |
 
 **Reset:** every object starts from its scene state, so restart = `get_tree().reload_current_scene()` (Developer 4's R key).

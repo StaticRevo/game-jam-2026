@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="game-jam-2026"
-run/main_scene="res://assets/scenes/chicken_nuggets.tscn"
+run/main_scene="res://scenes/debug/swamp_sky_test_level.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]
