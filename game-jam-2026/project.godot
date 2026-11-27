@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="game-jam-2026"
-run/main_scene="res://assets/scenes/chicken_nuggets.tscn"
+run/main_scene="res://scenes/level_3.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]
@@ -25,4 +25,5 @@ window/stretch/aspect="expand"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
