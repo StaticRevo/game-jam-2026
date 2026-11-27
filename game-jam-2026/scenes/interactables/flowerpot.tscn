@@ -24,6 +24,7 @@ polygon = PackedVector2Array(-8.0, -14.0, 8.0, -14.0, 8.0, -8.0, -8.0, -8.0)
 [node name="InteractionZone" type="Area2D" parent="."]
 script = ExtResource("2_s")
 allowed = 1
+hint_text = "Knock over"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone"]
 position = Vector2(-20, -4)

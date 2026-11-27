@@ -24,6 +24,7 @@ polygon = PackedVector2Array(-8.0, 0.0, 8.0, 0.0, 8.0, 6.0, -8.0, 6.0)
 [node name="InteractionZone" type="Area2D" parent="."]
 script = ExtResource("2_s")
 allowed = 0
+hint_text = "Pull"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone"]
 position = Vector2(0, -16)

@@ -84,6 +84,7 @@ func _solid(parent: Node, size: Vector2, offset := Vector2.ZERO) -> StaticBody2D
 
 func _zone(parent: Node, size: Vector2, offset: Vector2, who: InteractionZone.Who) -> InteractionZone:
 	var zone := InteractionZone.new()
+	zone.handles_input_itself = true  # stand-in characters don't call interact()
 	zone.allowed = who
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()

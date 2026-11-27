@@ -10,7 +10,7 @@ Test rooms (press F6 on each):
 | Script | Plan task |
 |---|---|
 | `chain_link.gd` (ChainLink) | Signal-based chain reactions + one-shot guard. Base class for everything below. |
-| `interaction_zone.gd` (InteractionZone) | Reusable interactable system, Human / Ginger / Both restriction, "E" prompt. |
+| `interaction_zone.gd` (InteractionZone) | Reusable interactable, following Developer 1's system: monitorable Area2D on physics layer 3, group `interactable`, `interact(character)`, `can_interact(character)` (Human / Ginger / Both, and not already used), `interaction_hint()` (set **Hint Text** in the Inspector). |
 | `pushable_crate.gd` (PushableCrate) | Pushable crates / logs (human only; Ginger can stand on them). |
 | `pressure_plate.gd` (PressurePlate) | Pressure plates. |
 | `lever.gd` (Lever) | Levers and hanging mechanisms. |
@@ -32,7 +32,9 @@ Test rooms (press F6 on each):
 3. In **Next Links**, add the objects that should react after it. That's the whole chain: no code.
 4. Tweak **Delay Before** for comic timing.
 
-## Agreements needed with other devs
+## Agreements with other devs
+
+- **Developer 1 (agreed):** characters find puzzle objects on layer 3 in group `interactable` and call `can_interact`, `interaction_hint` and `interact`. Characters must stay on physics **layer 1**, because pressure plates, mice and water hazards detect bodies on layer 1.
 
 - **Developer 1:** characters are in group `human` or `ginger` and have `var is_active: bool`.
 - **Developer 4:** if you add a level manager, put it in group `level_manager` with a `restart_level()` method and the mice will use it (otherwise they reload the scene).

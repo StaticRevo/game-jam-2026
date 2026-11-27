@@ -159,6 +159,7 @@ func _build_sky() -> void:
 	handle.rotation_degrees = -40.0
 	lever.add_child(handle)
 	var zone := InteractionZone.new()
+	zone.handles_input_itself = true  # stand-in characters don't call interact()
 	zone.allowed = InteractionZone.Who.HUMAN
 	zone.add_child(_shape(Vector2(40, 40), Vector2(-20, -40)))
 	lever.add_child(zone)
