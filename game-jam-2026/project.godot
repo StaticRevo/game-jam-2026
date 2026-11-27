@@ -53,7 +53,6 @@ restart={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":82)]
 }
-
 speed_boost={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":4194325)]
@@ -62,12 +61,10 @@ toggle_stats={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":4194306)]
 }
-
 rewind={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":84)]
 }
-
 attack={
 "deadzone": 0.2,
 "events": [Object(InputEventMouseButton,"button_index":1)]

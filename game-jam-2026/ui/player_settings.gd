@@ -3,6 +3,7 @@ extends Node
 const CONFIG_PATH := "user://settings.cfg"
 const PENDING_SETTINGS := &"_pending_player_settings"
 const DEFAULT_KEYS := {&"switch_character": KEY_Q, &"interact": KEY_E, &"pause_game": KEY_ESCAPE, &"open_inventory": KEY_I}
+const GAMEPLAY_ACTIONS := [&"move_left", &"move_right", &"jump", &"restart", &"speed_boost", &"toggle_stats", &"rewind", &"drop_weapon"]
 var keys: Dictionary = DEFAULT_KEYS.duplicate()
 var volume := 100.0
 var fullscreen := false
@@ -43,7 +44,7 @@ func _initialize_settings() -> void:
 					if not stored.values().has(fallback):
 						key = fallback
 						break
-			if key <= 0 or stored.values().has(key):
+			if key <= 0 or stored.values().has(key) or _used_by_gameplay(key):
 				stored.clear()
 				break
 			stored[action] = key
@@ -58,11 +59,24 @@ func key_label(action: StringName) -> String:
 	return OS.get_keycode_string(keys[action])
 
 func rebind(action: StringName, key: int) -> bool:
-	if key != keys[action] and keys.values().has(key):
+	if _used_by_gameplay(key) or (key != keys[action] and keys.values().has(key)):
 		return false
 	keys[action] = key
 	_apply_key(action)
 	return true
+
+func _used_by_gameplay(key: int) -> bool:
+	for action in GAMEPLAY_ACTIONS:
+		if not InputMap.has_action(action):
+			continue
+		for binding in InputMap.action_get_events(action):
+			if binding is InputEventKey:
+				var mapped: Key = binding.physical_keycode
+				if mapped != KEY_NONE and DisplayServer.get_name() != "headless":
+					mapped = DisplayServer.keyboard_get_keycode_from_physical(mapped)
+				if key == binding.keycode or key == binding.physical_keycode or key == mapped:
+					return true
+	return false
 
 func reset_keys() -> void:
 	keys = DEFAULT_KEYS.duplicate()

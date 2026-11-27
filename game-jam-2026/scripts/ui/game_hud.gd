@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const GameMenu = preload("res://ui/game_menu.gd")
+const SettingsService = preload("res://ui/player_settings.gd")
 const PlayableCharacter = preload("res://scripts/characters/playable_character.gd")
 
 @onready var ginger_health: ProgressBar = %GingerHealth
@@ -22,6 +24,13 @@ const PlayableCharacter = preload("res://scripts/characters/playable_character.g
 @onready var game_over: Control = %GameOver
 var _notice_tween: Tween
 @onready var _rewind_lock_icon := _create_lock_icon()
+
+func _ready() -> void:
+	var game := get_parent()
+	if game.has_method(&"restart_level"):
+		var menu := GameMenu.new()
+		menu.game = game
+		$Screen.add_child(menu)
 
 func _create_lock_icon() -> ImageTexture:
 	var pixels := [
@@ -103,10 +112,16 @@ func update_status(ginger: PlayableCharacter, human: PlayableCharacter, active: 
 			entries.push_front("Equipped: " + human.combat.equipped_weapon.data.weapon_name)
 		inventory_items.text = "Empty" if entries.is_empty() else "\n".join(entries)
 
+	var settings := SettingsService.for_tree(get_tree()) as SettingsService
+	var use_key := settings.key_label(&"interact")
+	var switch_key := settings.key_label(&"switch_character")
+	var inventory_key := settings.key_label(&"open_inventory")
+	var pause_key := settings.key_label(&"pause_game")
+	$Screen/Guide/Rows/Controls.text = "A / D  Move     Space  Jump     Shift  Boost     %s  Switch     %s  Interact     LMB  Attack     G  Drop     %s  Inventory     %s  Pause     Tab  Stats     R  Restart" % [switch_key, use_key, inventory_key, pause_key]
 	var target := active.get_interaction_target()
 	if target != null:
 		var action: String = target.interaction_hint() if target.has_method(&"interaction_hint") else "Interact"
-		hint.text = "[E]  " + action
+		hint.text = "[%s]  %s" % [use_key, action]
 	elif human_active:
 		hint.text = "Walk into the crate to push it. Look for the lever and the supply pickup."
 	else:

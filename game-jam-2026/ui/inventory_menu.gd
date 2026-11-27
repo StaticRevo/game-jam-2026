@@ -12,6 +12,7 @@ const SLOT_SIZE := 40
 const SLOT_GAP := 4
 const GRID_HEIGHT := GRID_SIDE * SLOT_SIZE + (GRID_SIDE - 1) * SLOT_GAP
 
+var live_character: Node
 var contents: Array[Dictionary] = []
 var buttons: Array[Button] = []
 var selected := -1
@@ -72,7 +73,7 @@ func _ready() -> void:
 		_add_slot(grid, index)
 
 	status = Label.new()
-	status.text = "Drag or select two slots to move an item."
+	status.text = "Use the backpack slots to sort items." if live_character != null else "Drag or select two slots to move an item."
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.custom_minimum_size = Vector2(245, 38)
 	content.add_child(status)
@@ -102,11 +103,19 @@ func reset_inventory() -> void:
 	contents.resize(1 + GRID_SIDE * GRID_SIDE)
 	for index in contents.size():
 		contents[index] = {}
-	contents[1] = {"name": "Coin", "icon": _crop(COINS, Rect2(0, 0, 16, 16))}
-	contents[2] = {"name": "Star", "icon": _crop(ATLAS, Rect2(352, 0, 32, 32))}
+	if live_character == null:
+		contents[1] = {"name": "Coin", "icon": _crop(COINS, Rect2(0, 0, 16, 16))}
+		contents[2] = {"name": "Star", "icon": _crop(ATLAS, Rect2(352, 0, 32, 32))}
+	else:
+		var weapon = live_character.combat.equipped_weapon
+		if weapon != null:
+			contents[MAIN_HAND] = {"name": weapon.data.weapon_name, "icon": weapon.data.texture}
+		for index in mini(live_character.inventory.size(), GRID_SIDE * GRID_SIDE):
+			var item: String = live_character.inventory[index]
+			contents[index + 1] = {"name": item, "icon": _crop(COINS, Rect2(0, 0, 16, 16))}
 	selected = -1
 	if is_instance_valid(status):
-		status.text = "Drag or select two slots to move an item."
+		status.text = "Use the backpack slots to sort items." if live_character != null else "Drag or select two slots to move an item."
 		_update_slots()
 
 func get_main_hand() -> Dictionary:
@@ -143,6 +152,9 @@ func _add_slot(parent: Container, index: int) -> void:
 	buttons.append(slot)
 
 func _select_slot(index: int) -> void:
+	if not can_move_slot(index):
+		status.text = "Equip a weapon in the level to change your main hand."
+		return
 	if selected == index:
 		selected = -1
 		status.text = "Selection cleared."
@@ -154,7 +166,15 @@ func _select_slot(index: int) -> void:
 		status.text = "Selected %s. Choose a destination." % contents[index]["name"]
 	_update_slots()
 
+func can_move_slot(index: int) -> bool:
+	return live_character == null or index != MAIN_HAND
+
 func _move_item(source: int, target: int) -> void:
+	if not can_move_slot(source) or not can_move_slot(target):
+		selected = -1
+		status.text = "Equip a weapon in the level to change your main hand."
+		_update_slots()
+		return
 	var item := contents[source]
 	contents[source] = contents[target]
 	contents[target] = item
@@ -162,6 +182,13 @@ func _move_item(source: int, target: int) -> void:
 	status.text = "Moved %s." % item["name"]
 	if source == MAIN_HAND or target == MAIN_HAND:
 		status.text = "Main hand: %s" % contents[MAIN_HAND].get("name", "Empty")
+	if live_character != null:
+		var sorted_items: Array[String] = []
+		for index in range(1, contents.size()):
+			if not contents[index].is_empty():
+				sorted_items.append(contents[index].name)
+		sorted_items.append_array(live_character.inventory.slice(GRID_SIDE * GRID_SIDE))
+		live_character.inventory = sorted_items
 	MenuSounds.play(get_tree())
 	_update_slots()
 

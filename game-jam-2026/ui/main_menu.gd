@@ -3,7 +3,7 @@ extends Control
 const SettingsMenu = preload("res://ui/settings_menu.gd")
 const MenuSounds = preload("res://ui/menu_sounds.gd")
 
-@export_file("*.tscn") var play_scene := "res://ui/ui_preview.tscn"
+@export_file("*.tscn") var play_scene := "res://scenes/game.tscn"
 
 
 func _ready() -> void:
