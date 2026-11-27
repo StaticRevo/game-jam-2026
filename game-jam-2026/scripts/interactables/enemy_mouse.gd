@@ -7,6 +7,8 @@ extends Area2D
 ## Make the CollisionShape2D TALLER than the mouse sprite (about the human's jump height)
 ## so the human can't just hop over it. The danger zone is invisible; the sprite stays small.
 
+const RestartLevel = preload("res://scripts/interactables/level_restart.gd")
+
 signal caught_human
 signal scared
 
@@ -28,6 +30,7 @@ var _flee_left: float = 0.0
 
 
 func _ready() -> void:
+	set_collision_mask_value(1, true)
 	_start = position
 	body_entered.connect(_on_body_entered)
 
@@ -95,7 +98,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _restart_level() -> void:
-	LevelRestart.restart(get_tree())
+	RestartLevel.restart(get_tree())
 
 
 func _face(left: bool) -> void:

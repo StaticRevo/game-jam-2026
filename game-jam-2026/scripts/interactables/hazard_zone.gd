@@ -4,6 +4,8 @@ extends Area2D
 ## Add a CollisionShape2D covering the water (and one under the whole level
 ## as a safety net for falling off the map).
 
+const RestartLevel = preload("res://scripts/interactables/level_restart.gd")
+
 signal character_fell(body: Node2D)
 
 ## Which characters it affects.
@@ -16,6 +18,7 @@ var _triggered: bool = false
 
 
 func _ready() -> void:
+	set_collision_mask_value(1, true)
 	body_entered.connect(_on_body_entered)
 
 
@@ -29,4 +32,4 @@ func _on_body_entered(body: Node2D) -> void:
 	character_fell.emit(body)
 	if restart_delay > 0.0:
 		await get_tree().create_timer(restart_delay).timeout
-	LevelRestart.restart(get_tree())
+	RestartLevel.restart(get_tree())
