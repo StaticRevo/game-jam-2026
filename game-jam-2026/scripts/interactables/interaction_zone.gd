@@ -58,6 +58,7 @@ func interact(character: Node) -> void:
 		return
 	var target := get_node_or_null(target_path)
 	if target != null and target.has_method("trigger"):
+		StoryState.last_actor = &"ginger" if character.is_in_group("ginger") else (&"human" if character.is_in_group("human") else &"")
 		target.trigger()
 
 
