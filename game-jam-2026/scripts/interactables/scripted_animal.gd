@@ -11,27 +11,28 @@ extends ChainLink
 @export var move_animation: StringName = &"move"
 
 
-func _react() -> void:
+func _reaction_steps() -> Array:
 	var sprite := get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 	if sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(move_animation):
 		sprite.play(move_animation)
 	var start := position
-	var tween := create_tween()
 	var previous := start
+	var steps := []
 	for offset in waypoints:
 		var point := start + offset
-		var going_left := point.x < previous.x
-		tween.tween_callback(_face.bind(going_left))
-		tween.tween_property(self, "position", point, time_per_point) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		var track := Sequence.track(self, ^"position", point, time_per_point, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+		track["from"] = previous
+		steps.append(Sequence.step(time_per_point, [track], _face.bind(point.x < previous.x)))
 		previous = point
-	await tween.finished
+	steps.append(Sequence.step(0.0, [], _finish_anim.bind(sprite)))
+	return steps
+
+func _finish_anim(sprite: AnimatedSprite2D) -> void:
 	if sprite != null:
 		sprite.stop()
 	if disappear_at_end:
-		visible = false
+		hide()
 		set_solid(false)
-
 
 func _face(left: bool) -> void:
 	for child in get_children():

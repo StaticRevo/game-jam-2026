@@ -8,11 +8,10 @@ extends ChainLink
 @export var pull_time: float = 0.25
 
 
-func _react() -> void:
+func _reaction_steps() -> Array:
 	var handle := get_node_or_null("Handle") as Node2D
 	if handle == null:
-		return
-	var tween := create_tween()
-	tween.tween_property(handle, "rotation_degrees", pulled_rotation_degrees, pull_time) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	await tween.finished
+		return []
+	return [Sequence.step(pull_time, [
+		Sequence.track(handle, ^"rotation_degrees", pulled_rotation_degrees, pull_time, Tween.TRANS_BACK, Tween.EASE_OUT),
+	])]

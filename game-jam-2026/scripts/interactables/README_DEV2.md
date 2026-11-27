@@ -17,9 +17,9 @@ Test rooms (press F6 on each):
 | `falling_object.gd` (FallingObject) | Falling and breakable objects: flowerpot, broom, branch, rolling rock. |
 | `scripted_animal.gd` (ScriptedAnimal) | Scripted bird / squirrel movement along waypoints, no AI. |
 | `gate.gd` (Gate) / `bridge.gd` (Bridge) | Opening gates and lowering bridges. |
-| `enemy_mouse.gd` (EnemyMouse) | Level 2 mice: patrol, touching the human restarts the level, Ginger nearby scares them away for good (can start a chain). Make its CollisionShape2D tall (about the human's jump height) so the human can't hop over it. |
+| `enemy_mouse.gd` (EnemyMouse) | Level 2 mice: patrol, touching a visible Human is lethal, while visible Ginger nearby scares them away (can start a chain). Make its CollisionShape2D tall (about the human's jump height) so the human can't hop over it. |
 | `moving_platform.gd` (MovingPlatform) | Level 2 floating log, Level 3 hot air balloons. Needs an AnimatableBody2D child; characters ride it. Can loop back and forth. |
-| `hazard_zone.gd` (HazardZone) | Water, swamp, pits: a character falling in restarts the level. Also put one under the whole level as a safety net. |
+| `hazard_zone.gd` (HazardZone) | Water, swamp, pits: a character falling in dies individually. Also put one under the whole level as a safety net. |
 | `level_restart.gd` (LevelRestart) | Shared restart used by mice and hazards. |
 | `appearing_platform.gd` (AppearingPlatform) | Level 3 rainbow: invisible and not solid until triggered, then fades in and becomes walkable. |
 
@@ -40,3 +40,12 @@ Test rooms (press F6 on each):
 - **Developer 4:** if you add a level manager, put it in group `level_manager` with a `restart_level()` method and the mice will use it (otherwise they reload the scene).
 - **Developer 4:** input actions are named `move_left`, `move_right`, `jump`, `interact`, `switch_character`, `restart`.
 - `scripts/debug/` contains stand-in characters for testing only. Delete them once Developer 1's characters are merged.
+
+
+For an instant lethal hazard, call `character.die()`. For health-based damage use
+`character.change_health(-damage)`. The playable character owns death and the
+level controller handles handoff, rewind lockout, and game over. Use
+`character.is_alive()` when adding new targeting or contact rules. Enemies use
+physics layer 1 as solid cover by default. Add any separate solid obstacle layer
+to the enemy's Vision Mask. Stand-in characters in the legacy puzzle debug
+rooms still use the restart fallback.

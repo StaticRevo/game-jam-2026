@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d1pvqyelaaw66"]
 
+[ext_resource type="Script" uid="uid://bjndgdatxcwh3" path="res://scripts/combat/player_combat.gd" id="combat"]
 [ext_resource type="Script" uid="uid://mnib1hjyaeju" path="res://scripts/characters/playable_character.gd" id="controller"]
 [ext_resource type="Texture2D" uid="uid://cslmt7ln476cd" path="res://assets/sprites/FreeCat/4_Cat_Fall-Sheet.png" id="fall_sheet"]
 [ext_resource type="Texture2D" uid="uid://b5f8mjjcjlh50" path="res://assets/sprites/FreeCat/1_Cat_Idle-Sheet.png" id="idle_sheet"]
@@ -245,7 +246,6 @@ radius = 24.0
 
 [node name="Cat" type="CharacterBody2D" unique_id=1540230337 groups=["ginger", "playable_character"]]
 texture_filter = 1
-collision_layer = 1
 script = ExtResource("controller")
 move_speed = 165.0
 jump_speed = 340.0
@@ -270,3 +270,21 @@ monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1633399436]
 shape = SubResource("interaction_reach")
+
+[node name="Combat" type="Node2D" parent="." unique_id=835797503]
+script = ExtResource("combat")
+unarmed_damage = 12.0
+unarmed_range = 17.0
+unarmed_cooldown = 0.3
+unarmed_duration = 0.22
+unarmed_knockback = 48.0
+
+[node name="HeldWeapon" type="Sprite2D" parent="Combat" unique_id=460372695]
+visible = false
+scale = Vector2(0.65, 0.65)
+
+[node name="SwingSound" type="AudioStreamPlayer2D" parent="Combat" unique_id=913543913]
+volume_db = -11.0
+
+[node name="ImpactSound" type="AudioStreamPlayer2D" parent="Combat" unique_id=63902544]
+volume_db = -17.0

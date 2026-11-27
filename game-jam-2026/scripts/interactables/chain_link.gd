@@ -17,17 +17,62 @@ signal finished
 ## Optional: play this animation on a child AnimationPlayer as the reaction.
 @export var animation_name: StringName = &""
 
-var has_fired: bool = false
+const Sequence = preload("res://scripts/rewind/rewind_sequence.gd")
+const Rewind = preload("res://scripts/rewind/rewind_manager.gd")
 
+var has_fired := false
+var _sequence := Sequence.new()
+var _phase := 0
+var _solid_state := -1
+var _playing_animation := false
+
+func rewind_properties() -> Array:
+	return [&"has_fired", &"_phase", &"_solid_state", &"_playing_animation"]
+
+func capture_rewind_state() -> Array:
+	return _sequence.capture()
+
+func restore_rewind_state(state: Array) -> void:
+	_sequence.restore(state)
+	if _solid_state != -1:
+		_apply_solid(_solid_state == 1, false)
 
 func trigger() -> void:
-	if one_shot and has_fired:
+	if Rewind.blocks_events(self) or _phase != 0 or (one_shot and has_fired):
 		return
 	has_fired = true
 	triggered.emit()
 	if delay_before > 0.0:
-		await get_tree().create_timer(delay_before).timeout
-	await _react()
+		_phase = 1
+		_sequence.start([Sequence.step(delay_before)])
+	else:
+		_start_reaction()
+
+func _physics_process(delta: float) -> void:
+	if _playing_animation:
+		var player := get_node_or_null("AnimationPlayer") as AnimationPlayer
+		if player != null:
+			player.advance(delta)
+	if _phase == 0 or not _sequence.advance(delta):
+		return
+	match _phase:
+		1: _start_reaction()
+		2: _finish_reaction()
+		3: _start_repeat()
+
+func _start_reaction() -> void:
+	_phase = 2
+	_sequence.start(_reaction_steps())
+	if not _sequence.is_running():
+		_finish_reaction()
+
+func _finish_reaction() -> void:
+	if _playing_animation:
+		var player := get_node_or_null("AnimationPlayer") as AnimationPlayer
+		if player != null and player.is_playing():
+			player.pause()
+		_playing_animation = false
+	_phase = 0
 	finished.emit()
 	for path in next_links:
 		var link := get_node_or_null(path)
@@ -35,22 +80,43 @@ func trigger() -> void:
 			link.trigger()
 		else:
 			push_warning("%s: next link '%s' was not found or cannot be triggered" % [name, path])
+	_start_repeat()
 
+func _start_repeat() -> void:
+	var steps := _repeat_steps()
+	if not steps.is_empty():
+		_phase = 3
+		_sequence.start(steps)
+	else:
+		_phase = 0
 
-## Override this in each object type. It may use await.
-func _react() -> void:
+func _repeat_steps() -> Array:
+	return []
+
+func _reaction_steps() -> Array:
 	var player := get_node_or_null("AnimationPlayer") as AnimationPlayer
-	if player != null and animation_name != &"" and player.has_animation(animation_name):
-		player.play(animation_name)
-		await player.animation_finished
-
+	if player == null or animation_name == &"" or not player.has_animation(animation_name):
+		return []
+	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	player.callback_mode_method = AnimationMixer.ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE
+	player.stop(true)
+	player.play(animation_name)
+	player.advance(0.0)
+	_playing_animation = true
+	return [Sequence.step(player.get_animation(animation_name).length)]
 
 ## Turns the solid collision of this object on or off
 ## (only shapes that belong to a physics body, never interaction zones).
 func set_solid(enabled: bool) -> void:
-	for shape in find_children("*", "CollisionShape2D", true, false):
+	_solid_state = int(enabled)
+	_apply_solid(enabled, true)
+
+func _apply_solid(enabled: bool, deferred: bool) -> void:
+	var shapes := find_children("*", "CollisionShape2D", true, false)
+	shapes.append_array(find_children("*", "CollisionPolygon2D", true, false))
+	for shape in shapes:
 		if shape.get_parent() is PhysicsBody2D:
-			shape.set_deferred("disabled", not enabled)
-	for poly in find_children("*", "CollisionPolygon2D", true, false):
-		if poly.get_parent() is PhysicsBody2D:
-			poly.set_deferred("disabled", not enabled)
+			if deferred:
+				shape.set_deferred("disabled", not enabled)
+			else:
+				shape.set("disabled", not enabled)

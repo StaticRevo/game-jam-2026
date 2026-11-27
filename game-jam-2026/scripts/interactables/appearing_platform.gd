@@ -13,8 +13,5 @@ func _ready() -> void:
 	set_solid(false)
 
 
-func _react() -> void:
-	var tween := create_tween()
-	tween.tween_property(self, "modulate:a", 1.0, fade_time)
-	set_solid(true)
-	await tween.finished
+func _reaction_steps() -> Array:
+	return [Sequence.step(fade_time, [Sequence.track(self, ^"modulate:a", 1.0, fade_time)], set_solid.bind(true))]

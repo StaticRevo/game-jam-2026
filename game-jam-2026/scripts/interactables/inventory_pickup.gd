@@ -17,4 +17,8 @@ func interact(character: CharacterBody2D) -> void:
 		return
 	collected = true
 	(character as PlayableCharacter).add_inventory_item(item_name)
-	queue_free()
+	hide()
+	set_deferred("monitorable", false)
+
+func rewind_properties() -> Array:
+	return [&"collected"]

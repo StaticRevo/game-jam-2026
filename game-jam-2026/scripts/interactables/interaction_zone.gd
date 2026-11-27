@@ -22,7 +22,7 @@ const INTERACTABLE_LAYER := 3
 @export var handles_input_itself: bool = false
 @export var interact_action: StringName = &"interact"
 
-var _bodies: Array[Node2D] = []
+const Rewind = preload("res://scripts/rewind/rewind_manager.gd")
 var _prompt: Label
 
 
@@ -32,8 +32,6 @@ func _ready() -> void:
 	collision_layer = 0
 	set_collision_layer_value(INTERACTABLE_LAYER, true)
 	if handles_input_itself:
-		body_entered.connect(_on_body_entered)
-		body_exited.connect(_on_body_exited)
 		_prompt = Label.new()
 		_prompt.position = Vector2(-4, -40)
 		_prompt.visible = false
@@ -54,7 +52,7 @@ func interaction_hint() -> String:
 
 
 func interact(character: Node) -> void:
-	if not can_interact(character):
+	if Rewind.blocks_events(self) or not can_interact(character):
 		return
 	var target := get_node_or_null(target_path)
 	if target != null and target.has_method("trigger"):
@@ -101,17 +99,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func _on_body_entered(body: Node2D) -> void:
-	if not _bodies.has(body):
-		_bodies.append(body)
-
-
-func _on_body_exited(body: Node2D) -> void:
-	_bodies.erase(body)
-
-
 func _get_user() -> Node2D:
-	for body in _bodies:
+	if Rewind.blocks_contacts(self):
+		return null
+	for body in get_overlapping_bodies():
 		if is_instance_valid(body) and is_allowed(body) and is_active_character(body):
 			return body
 	return null

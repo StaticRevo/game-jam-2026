@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/weapons/weapon_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/32x32.png" id="sheet"]
+[ext_resource type="AudioStream" path="res://assets/sounds/dagger_sound.mp3" id="audio"]
+
+[sub_resource type="AtlasTexture" id="weapon_texture"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 2880, 32, 32)
+filter_clip = true
+
+[sub_resource type="Resource" id="profile"]
+script = ExtResource("data")
+weapon_name = "Dagger"
+texture = SubResource("weapon_texture")
+weapon_type = 0
+attack_animation = 0
+damage = 18.0
+attack_range = 21.0
+attack_cooldown = 0.32
+attack_duration = 0.22
+knockback = 50.0
+hand_rotation_degrees = 0.0
+attack_sound = ExtResource("audio")
+
+[node name="Dagger" instance=ExtResource("pickup")]
+data = SubResource("profile")

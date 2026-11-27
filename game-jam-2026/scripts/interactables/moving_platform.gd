@@ -13,6 +13,7 @@ extends ChainLink
 ## Pause at each end before turning back (only when looping).
 @export var pause_at_ends: float = 0.5
 
+var _returning := false
 var _start: Vector2
 var _bodies: Array[AnimatableBody2D] = []
 var _body_offsets: Array[Transform2D] = []
@@ -32,35 +33,38 @@ func _ready() -> void:
 		trigger.call_deferred()
 
 
-func _physics_process(_delta: float) -> void:
+func rewind_properties() -> Array:
+	return super.rewind_properties() + [&"_returning"]
+
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
 	for i in _bodies.size():
 		_bodies[i].global_transform = global_transform * _body_offsets[i]
 
+func _reaction_steps() -> Array:
+	_returning = true
+	return _travel_steps(waypoints)
 
-func _react() -> void:
-	await _travel(waypoints)
-	if loop_back_and_forth:
-		_loop()
+func _repeat_steps() -> Array:
+	if not loop_back_and_forth or waypoints.is_empty():
+		return []
+	var points: Array[Vector2] = []
+	if _returning:
+		for i in range(waypoints.size() - 2, -1, -1):
+			points.append(waypoints[i])
+		points.append(Vector2.ZERO)
+	else:
+		points.assign(waypoints)
+	_returning = not _returning
+	return [Sequence.step(pause_at_ends)] + _travel_steps(points)
 
-
-func _loop() -> void:
-	var back: Array[Vector2] = []
-	for i in range(waypoints.size() - 2, -1, -1):
-		back.append(waypoints[i])
-	back.append(Vector2.ZERO)
-	while is_inside_tree():
-		if pause_at_ends > 0.0:
-			await get_tree().create_timer(pause_at_ends, false, true).timeout
-		await _travel(back)
-		if pause_at_ends > 0.0:
-			await get_tree().create_timer(pause_at_ends, false, true).timeout
-		await _travel(waypoints)
-
-
-func _travel(points: Array[Vector2]) -> void:
-	var tween := create_tween()
-	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+func _travel_steps(points: Array[Vector2]) -> Array:
+	var steps := []
+	var previous := position
 	for offset in points:
-		tween.tween_property(self, "position", _start + offset, time_per_point) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await tween.finished
+		var point := _start + offset
+		var track := Sequence.track(self, ^"position", point, time_per_point, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+		track["from"] = previous
+		steps.append(Sequence.step(time_per_point, [track]))
+		previous = point
+	return steps

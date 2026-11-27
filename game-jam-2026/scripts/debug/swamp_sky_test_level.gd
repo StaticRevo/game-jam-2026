@@ -22,6 +22,8 @@ func _ready() -> void:
 	_build_sky()
 	_build_characters()
 	_build_ui()
+	$RewindManager.register(self, [&"chain_log"])
+	$RewindManager.rewind_frame.connect(func() -> void: _process(0.0))
 
 
 func _ensure_inputs() -> void:
@@ -47,7 +49,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	var active := human if human.is_active else ginger
 	camera.global_position = camera.global_position.lerp(active.global_position, 0.15)
-	status.text = "Active: %s   (Q switch, E interact, R restart)\n%s" % [
+	status.text = "Active: %s   (Q switch, E interact, hold T to rewind, R restart)\n%s" % [
 		"Human" if human.is_active else "Ginger", "\n".join(chain_log)]
 
 

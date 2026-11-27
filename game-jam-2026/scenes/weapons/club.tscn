@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/weapons/weapon_pickup.tscn" id="pickup"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/32x32.png" id="sheet"]
+[ext_resource type="AudioStream" path="res://assets/sounds/punch.mp3" id="audio"]
+
+[sub_resource type="AtlasTexture" id="weapon_texture"]
+atlas = ExtResource("sheet")
+region = Rect2(352, 2912, 32, 32)
+filter_clip = true
+
+[sub_resource type="Resource" id="profile"]
+script = ExtResource("data")
+weapon_name = "Club"
+texture = SubResource("weapon_texture")
+weapon_type = 0
+attack_animation = 1
+damage = 27.0
+attack_range = 26.0
+attack_cooldown = 0.61
+attack_duration = 0.45
+knockback = 112.0
+hand_rotation_degrees = 0.0
+attack_sound = ExtResource("audio")
+
+[node name="Club" instance=ExtResource("pickup")]
+data = SubResource("profile")
