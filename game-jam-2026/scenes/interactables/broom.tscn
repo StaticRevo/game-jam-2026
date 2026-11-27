@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/falling_object.gd" id="1_s"]
+
+[node name="Broom" type="Node2D"]
+script = ExtResource("1_s")
+fall_offset = Vector2(0, 0)
+fall_rotation_degrees = 80.0
+fall_time = 0.5
+
+[node name="Placeholder" type="Polygon2D" parent="."]
+color = Color(0.851, 0.761, 0.478, 1)
+polygon = PackedVector2Array(-2.0, -64.0, 2.0, -64.0, 2.0, -8.0, -2.0, -8.0)
+
+[node name="Bristles" type="Polygon2D" parent="."]
+color = Color(0.608, 0.482, 0.227, 1)
+polygon = PackedVector2Array(-7.0, -10.0, 7.0, -10.0, 7.0, 0.0, -7.0, 0.0)

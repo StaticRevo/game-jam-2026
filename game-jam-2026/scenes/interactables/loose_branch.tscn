@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/falling_object.gd" id="1_s"]
+
+[node name="LooseBranch" type="Node2D"]
+script = ExtResource("1_s")
+fall_offset = Vector2(0, 140)
+fall_rotation_degrees = 25.0
+
+[node name="Placeholder" type="Polygon2D" parent="."]
+color = Color(0.478, 0.353, 0.227, 1)
+polygon = PackedVector2Array(-30.0, -4.0, 30.0, -4.0, 30.0, 4.0, -30.0, 4.0)

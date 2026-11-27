@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/scripted_animal.gd" id="1_s"]
+
+[node name="Bird" type="Node2D"]
+script = ExtResource("1_s")
+waypoints = Array[Vector2]([Vector2(40, -40), Vector2(160, -120)])
+time_per_point = 0.4
+disappear_at_end = true
+
+[node name="Placeholder" type="Polygon2D" parent="."]
+color = Color(0.239, 0.353, 0.502, 1)
+polygon = PackedVector2Array(-7.0, -5.0, 7.0, -5.0, 7.0, 5.0, -7.0, 5.0)
