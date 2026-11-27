@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/ui_preview.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/gameplay_hud.tscn" id="2"]
+[ext_resource type="FontFile" path="res://assets/fonts/PixelOperator8.ttf" id="3"]
+
+[ext_resource type="Script" path="res://ui/storm_backdrop.gd" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="PausePanel"]
+bg_color = Color(0.14, 0.09, 0.07, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.52, 0.37, 0.26, 1)
+
+[sub_resource type="Theme" id="Theme"]
+PanelContainer/styles/panel = SubResource("PausePanel")
+default_font = ExtResource("3")
+default_font_size = 16
+
+[node name="UIPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = SubResource("Theme")
+script = ExtResource("1")
+
+[node name="HUD" parent="." instance=ExtResource("2")]
+
+[node name="StormFloor" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4")
+storm_floor = true
+
+[node name="Menu" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Menu"]
+
+[node name="Margin" type="MarginContainer" parent="Menu/Panel"]
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Items" type="VBoxContainer" parent="Menu/Panel/Margin"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Menu/Panel/Margin/Items"]
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 34
+text = "Paused"
+
+[node name="Primary" type="Button" parent="Menu/Panel/Margin/Items"]
+custom_minimum_size = Vector2(270, 48)
+text = "Resume"
+
+[node name="Restart" type="Button" parent="Menu/Panel/Margin/Items"]
+custom_minimum_size = Vector2(270, 48)
+text = "Restart Room"
+
+[node name="Settings" type="Button" parent="Menu/Panel/Margin/Items"]
+custom_minimum_size = Vector2(270, 48)
+text = "Settings"
+
+[node name="SaveAndExit" type="Button" parent="Menu/Panel/Margin/Items"]
+custom_minimum_size = Vector2(270, 48)
+text = "Save and Exit"
