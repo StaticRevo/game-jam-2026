@@ -1,24 +1,18 @@
-extends Area2D
+class_name Lever
+extends ChainLink
+## A lever or a hanging mechanism. Flips a child node called "Handle".
+## Add an InteractionZone child (allowed = HUMAN) to let the human pull it,
+## or leave it out and trigger it from another link (the broom hitting it).
 
-signal operated(character: CharacterBody2D)
+@export var pulled_rotation_degrees: float = 40.0
+@export var pull_time: float = 0.25
 
-@export var mechanism: StaticBody2D
 
-var is_operated: bool = false
-
-func interaction_hint() -> String:
-	return "Pull lever"
-
-func can_interact(character: CharacterBody2D) -> bool:
-	return character.is_in_group(&"human") and not is_operated
-
-func interact(character: CharacterBody2D) -> void:
-	if not can_interact(character):
+func _react() -> void:
+	var handle := get_node_or_null("Handle") as Node2D
+	if handle == null:
 		return
-
-	is_operated = true
-	$Handle.rotation = PI / 4.0
-	if is_instance_valid(mechanism):
-		mechanism.process_mode = Node.PROCESS_MODE_DISABLED
-		mechanism.hide()
-	operated.emit(character)
+	var tween := create_tween()
+	tween.tween_property(handle, "rotation_degrees", pulled_rotation_degrees, pull_time) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await tween.finished

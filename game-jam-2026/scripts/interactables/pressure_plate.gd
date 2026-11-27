@@ -1,5 +1,5 @@
 class_name PressurePlate
-extends "res://scripts/interactables/chain_link.gd"
+extends ChainLink
 ## Triggers when something heavy enough lands on it.
 ## Needs an Area2D child called "Detector" (with a CollisionShape2D).
 ## Optional child "Plate" (the visual) sinks a little when pressed.
@@ -14,7 +14,6 @@ func _ready() -> void:
 	if detector == null:
 		push_warning("%s: PressurePlate needs an Area2D child called Detector" % name)
 		return
-	detector.set_collision_mask_value(1, true)
 	detector.body_entered.connect(_on_body_entered)
 
 
