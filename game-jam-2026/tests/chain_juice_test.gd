@@ -39,9 +39,12 @@ func _run():
 	check(br.position.distance_to(Vector2(608, 425.5)) < 0.5 and absf(br.rotation) < 0.01 and br.collision_layer == 1, "swamp bridge down")
 	check(absf(l.get_node("Terrain/TunnelRoof").position.y - 314.0) < 0.5, "roots lifted")
 	l.flow = 1
-	l._guide_mouse(l.get_node("Sluice/BurrowMouse"), Vector2(1360, 410.5), true)
-	await frames(200)
-	l._guide_mouse(l.get_node("Sluice/CanopyMouse"), Vector2(1374, 410.5), false)
+	await l._guide_mouse(l.get_node("Sluice/BurrowMouse"), Vector2(1360, 410.5), true)
+	await l._guide_mouse(l.get_node("Sluice/CanopyMouse"), Vector2(1374, 410.5), false)
+	check(not l.boardwalk_open, "mice wait for Ginger to signal")
+	l.active = l.ginger
+	l.ginger.position = l.get_node("Sluice/CanopyMouse").position
+	l._interact()
 	await _wait_chain(l, "boardwalk_open", "l2walk")
 	var w = l.get_node("Sluice/Boardwalk")
 	check(w.position.distance_to(Vector2(1620, 425.5)) < 0.5 and w.collision_layer == 1, "boardwalk up")

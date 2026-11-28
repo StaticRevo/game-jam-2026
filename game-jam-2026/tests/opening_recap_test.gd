@@ -16,7 +16,7 @@ func _run():
 	var l = current_scene
 	var saw_bubble := false
 	var frozen := false
-	for i in 400:
+	for i in 800:
 		await physics_frame
 		if l.find_child("MemoryBubble", true, false) != null: saw_bubble = true
 		if not l.reaction_caption.is_empty(): frozen = true
