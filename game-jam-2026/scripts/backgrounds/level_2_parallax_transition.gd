@@ -15,6 +15,9 @@ func _ready() -> void:
 	for backdrop in [opening, destination]:
 		backdrop.transition_driven = true
 		backdrop.set_process(false)
+		for layer_name in ["GroundTrim", "SwampTrees", "Undergrowth"]:
+			backdrop.composite.get_node(layer_name).hide()
+	destination.composite.get_node("EndingTree").world_anchor = Vector2(right_boundary, 422.0)
 	_apply_sheet(opening, forest_sheet)
 	_apply_sheet(destination, ending_sheet)
 	update_backgrounds()
@@ -33,7 +36,5 @@ func _apply_sheet(backdrop: CanvasLayer, sheet: Texture2D) -> void:
 func _blend(center: Vector2, zoom: Vector2, viewport_size: Vector2, editor_mode: bool) -> void:
 	var half_width := viewport_size.x / (2.0 * zoom.x)
 	var amount := blend_at(center.x + maxf(0.0, half_width - reference_half_width))
-	var tree = destination.composite.get_node("EndingTree")
-	tree.world_anchor = Vector2(right_boundary, center.y + viewport_size.y / (2.0 * zoom.y))
 	opening.present(center, zoom, viewport_size, 1.0 if amount < 1.0 else 0.0, editor_mode)
 	destination.present(center, zoom, viewport_size, amount, editor_mode)
