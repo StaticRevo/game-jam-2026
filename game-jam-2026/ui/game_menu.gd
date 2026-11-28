@@ -1,5 +1,7 @@
 extends Control
 
+const WoodPanel = preload("res://ui/wood_panel.gd")
+const StormBackdrop = preload("res://ui/storm_backdrop.gd")
 const InventoryMenu = preload("res://ui/inventory_menu.gd")
 const SettingsMenu = preload("res://ui/settings_menu.gd")
 const MenuSounds = preload("res://ui/menu_sounds.gd")
@@ -22,18 +24,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	if _overlay is SettingsMenu:
 		return
+	if _overlay == null and game.has_method(&"can_open_game_menu") and not game.can_open_game_menu():
+		return
 	if event.is_action_pressed(&"pause_game"):
 		get_viewport().set_input_as_handled()
 		if _overlay != null:
 			_close()
 		else:
 			_show_pause()
-	elif event.is_action_pressed(&"open_inventory") and (_overlay == null or _overlay is InventoryMenu):
-		get_viewport().set_input_as_handled()
-		if _overlay != null:
-			_close()
-		else:
-			_show_inventory()
 
 func _open(panel: Control) -> void:
 	if _overlay != null:
@@ -76,8 +74,8 @@ func _show_inventory() -> void:
 func _show_pause() -> void:
 	var center := CenterContainer.new()
 	_open(center)
-	var shade := ColorRect.new()
-	shade.color = Color(0.06, 0.08, 0.12, 0.78)
+	var shade := StormBackdrop.new()
+	shade.storm_floor = true
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
 	move_child(shade, 0)
@@ -86,7 +84,7 @@ func _show_pause() -> void:
 		if not center.visible:
 			shade.queue_free()
 	)
-	var panel := PanelContainer.new()
+	var panel := WoodPanel.new()
 	center.add_child(panel)
 	var rows := VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 8)
@@ -95,6 +93,7 @@ func _show_pause() -> void:
 	title.text = "Paused"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"HeadingLabel"
+	title.add_theme_color_override("font_color", WoodPanel.GOLD)
 	rows.add_child(title)
 	var resume := _button(rows, "Resume", _close)
 	_button(rows, "Settings", _show_settings)
@@ -116,7 +115,8 @@ func _show_settings() -> void:
 func _button(parent: Control, text: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
-	button.custom_minimum_size = Vector2(210, 38)
+	button.custom_minimum_size = Vector2(260, 40)
+	WoodPanel.style_button(button)
 	parent.add_child(button)
 	MenuSounds.bind(button)
 	button.pressed.connect(action)

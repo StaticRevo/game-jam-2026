@@ -12,6 +12,11 @@ filter_clip = true
 
 [sub_resource type="Resource" id="profile"]
 script = ExtResource("data")
+item_id = &"hammer"
+category = "Hammer"
+rarity = 3
+ground_scale = 0.68
+description = "A crushing blow that gives up speed for impact."
 weapon_name = "Hammer"
 texture = SubResource("weapon_texture")
 weapon_type = 0

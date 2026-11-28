@@ -1,12 +1,14 @@
 extends Control
 
+const WoodPanel = preload("res://ui/wood_panel.gd")
+const StormBackdrop = preload("res://ui/storm_backdrop.gd")
 const SettingsService = preload("res://ui/player_settings.gd")
 const MenuSounds = preload("res://ui/menu_sounds.gd")
 @onready var player_settings := SettingsService.for_tree(get_tree()) as SettingsService
 
 signal closed
 
-const LABELS := {&"switch_character": "Switch character", &"interact": "Interact", &"pause_game": "Pause", &"open_inventory": "Inventory"}
+const LABELS := {&"switch_character": "Switch character", &"interact": "Interact", &"pause_game": "Pause"}
 var binding_buttons := {}
 var waiting_for: StringName
 var status: Label
@@ -14,8 +16,8 @@ var back: Button
 var save_failed := false
 
 func _ready() -> void:
-	var background := ColorRect.new()
-	background.color = Color("#131f20")
+	var background := StormBackdrop.new()
+	background.storm_floor = true
 	add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
@@ -31,11 +33,15 @@ func _ready() -> void:
 		margin.add_theme_constant_override("margin_" + side, 24)
 	var center := CenterContainer.new()
 	margin.add_child(center)
+	var panel := WoodPanel.new()
+	center.add_child(panel)
 	var content := VBoxContainer.new()
-	center.add_child(content)
+	panel.add_child(content)
 	content.add_theme_constant_override("separation", 12)
 	var title := Label.new()
 	title.text = "Settings"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", WoodPanel.GOLD)
 	title.add_theme_font_size_override("font_size", 32)
 	content.add_child(title)
 
@@ -64,12 +70,14 @@ func _ready() -> void:
 		var button := Button.new()
 		button.custom_minimum_size.y = 34
 		content.add_child(button)
+		WoodPanel.style_button(button)
 		MenuSounds.bind(button)
 		button.pressed.connect(_begin_rebind.bind(action))
 		binding_buttons[action] = button
 	var reset := Button.new()
 	reset.text = "Reset Controls"
 	content.add_child(reset)
+	WoodPanel.style_button(reset)
 	MenuSounds.bind(reset)
 	reset.pressed.connect(func() -> void:
 		waiting_for = &""
@@ -84,6 +92,7 @@ func _ready() -> void:
 	back = Button.new()
 	back.text = "Back"
 	content.add_child(back)
+	WoodPanel.style_button(back)
 	MenuSounds.bind(back)
 	back.pressed.connect(_close)
 	_refresh_bindings()

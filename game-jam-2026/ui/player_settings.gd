@@ -66,6 +66,8 @@ func rebind(action: StringName, key: int) -> bool:
 	return true
 
 func _used_by_gameplay(key: int) -> bool:
+	if key >= KEY_1 and key <= KEY_9:
+		return true
 	for action in GAMEPLAY_ACTIONS:
 		if not InputMap.has_action(action):
 			continue
