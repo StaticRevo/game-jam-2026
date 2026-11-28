@@ -74,10 +74,6 @@ func _process(delta: float) -> void:
 		mote.offset = Vector2(sin(phase * 0.63) * 9.0, cos(phase * 0.87) * 7.0)
 		mote.modulate.a = 0.25 + 0.55 * (0.5 + 0.5 * sin(phase * 1.8))
 
-	var owl: Sprite2D = $CheeseChain/Owl
-	if owl.visible:
-		owl.scale.y = 1.06 + sin(ambient_time * 30.0) * 0.13
-
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.pressed or event.echo:
 		return
@@ -123,7 +119,7 @@ func _drop_cheese() -> void:
 	cheese_started = true
 	var cheese: Node2D = $CheeseChain/Cheese
 	var mouse: Node2D = $CheeseChain/Mouse
-	var owl: Node2D = $CheeseChain/Owl
+	var owl: AnimatedSprite2D = $CheeseChain/Owl
 	var brace: Node2D = $CheeseChain/ShelfBrace
 
 	await present_reaction("Ginger! That cheese was my lunch!", cheese)
@@ -133,8 +129,10 @@ func _drop_cheese() -> void:
 	await _move(mouse, Vector2(451, 411.75), 0.55)
 	cheese.reparent(mouse, true)
 
-	await present_reaction("Look up! That owl's got its eye on the mouse.", owl)
 	owl.show()
+	owl.play(&"idle")
+	await present_reaction("Look up! That owl's got its eye on the mouse.", owl)
+	owl.play(&"fly")
 	var chase := reaction_tween().set_parallel()
 	chase.tween_property(mouse, "position", Vector2(492, 388), 0.8)
 	chase.tween_property(owl, "position", Vector2(488, 379), 0.8)
@@ -147,6 +145,7 @@ func _drop_cheese() -> void:
 	impact.tween_property(brace, "position", Vector2(518, 412), 0.45)
 	impact.tween_property(brace, "rotation", 1.4, 0.45)
 	await impact.finished
+	owl.play(&"idle")
 
 	await present_reaction("There goes the shelf! Wait... we can walk across that.", shelf)
 	await _tip(shelf, Vector2(570, 424), 0.0, 0.7)

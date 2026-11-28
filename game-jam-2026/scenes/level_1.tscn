@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://bg4bhtl1ipeup" path="res://assets/sprites/level_1/lever.png" id="art_lever"]
 [ext_resource type="Texture2D" uid="uid://cupusmec34wuw" path="res://assets/sprites/level_1/logs.png" id="art_logs"]
 [ext_resource type="Texture2D" uid="uid://dymb658olxoje" path="res://assets/sprites/level_1/mouse.png" id="art_mouse"]
-[ext_resource type="Texture2D" uid="uid://bv121r5spxlap" path="res://assets/sprites/level_1/owl.png" id="art_owl"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/level_1/barn_owl_frames.tres" id="art_owl"]
 [ext_resource type="Texture2D" uid="uid://rlcmtk2iciom" path="res://assets/sprites/level_1/shelf.png" id="art_shelf"]
 [ext_resource type="PackedScene" uid="uid://0gm4a3un6qjm" path="res://scenes/level_hud.tscn" id="hud"]
 
@@ -385,10 +385,12 @@ position = Vector2(463, 411.75)
 scale = Vector2(0.78125, 0.625)
 texture = ExtResource("art_mouse")
 
-[node name="Owl" type="Sprite2D" parent="CheeseChain" unique_id=1290095419]
+[node name="Owl" type="AnimatedSprite2D" parent="CheeseChain" unique_id=1290095419]
+texture_filter = 1
 position = Vector2(468, 202)
-scale = Vector2(1.09375, 1.0625)
-texture = ExtResource("art_owl")
+scale = Vector2(0.095, 0.095)
+sprite_frames = ExtResource("art_owl")
+animation = &"idle"
 
 [node name="ShelfBrace" type="Sprite2D" parent="CheeseChain" unique_id=1445955504]
 position = Vector2(494, 390)
