@@ -1,12 +1,11 @@
 class_name ButterflySignal
-extends Node2D
+extends StoryEffect
 ## A small butterfly that flutters up and away when a choice changes the story.
 ## Placeholder art: the artist can swap the polygons for a sprite.
+## Rewinds with time (see StoryEffect).
 
 const COLORS := [Color(1.0, 0.65, 0.2), Color(0.55, 0.8, 1.0), Color(1.0, 0.5, 0.75), Color(0.75, 0.6, 1.0)]
-const LIFETIME := 1.8
 
-var _age := 0.0
 var _start := Vector2.ZERO
 var _drift := 1.0
 var _wings: Node2D
@@ -16,13 +15,14 @@ static func spawn(at: Node2D) -> void:
 	if at == null or not at.is_inside_tree():
 		return
 	var b := ButterflySignal.new()
-	b.global_position = at.global_position + Vector2(0, -14)
+	b._start = at.global_position + Vector2(0, -14)
+	b.position = b._start
 	b.z_index = 50
-	StoryFX.add_effect(at, b)
+	StoryEffect.spawn_effect(at, b)
 
 
 func _ready() -> void:
-	_start = position
+	lifetime = 1.8
 	_drift = [-1.0, 1.0].pick_random()
 	var col: Color = COLORS.pick_random()
 	_wings = Node2D.new()
@@ -34,8 +34,7 @@ func _ready() -> void:
 	body.polygon = PackedVector2Array([Vector2(-0.7, -3), Vector2(0.7, -3), Vector2(0.7, 3), Vector2(-0.7, 3)])
 	body.color = Color(0.15, 0.1, 0.1)
 	add_child(body)
-	scale = Vector2(0.2, 0.2)
-	create_tween().tween_property(self, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_show_at(0.0)
 
 
 func _wing(points: PackedVector2Array, col: Color) -> void:
@@ -45,12 +44,11 @@ func _wing(points: PackedVector2Array, col: Color) -> void:
 	_wings.add_child(w)
 
 
-func _process(delta: float) -> void:
-	_age += delta
-	var k := _age / LIFETIME
-	_wings.scale.x = 0.25 + 0.75 * absf(sin(_age * 18.0))  # flap
-	position = _start + Vector2(_drift * 30.0 * k + sin(_age * 5.0) * 6.0, -60.0 * k + sin(_age * 9.0) * 2.0)
-	rotation = sin(_age * 5.0) * 0.25
+func _show_at(t: float) -> void:
+	var k := t / lifetime
+	var pop := minf(t / 0.25, 1.0)
+	scale = Vector2.ONE * lerpf(0.2, 1.0, ease(pop, 0.4))
+	_wings.scale.x = 0.25 + 0.75 * absf(sin(t * 18.0))  # flap
+	position = _start + Vector2(_drift * 30.0 * k + sin(t * 5.0) * 6.0, -60.0 * k + sin(t * 9.0) * 2.0)
+	rotation = sin(t * 5.0) * 0.25
 	modulate.a = clampf(1.0 - (k - 0.6) / 0.4, 0.0, 1.0)
-	if _age >= LIFETIME:
-		queue_free()
