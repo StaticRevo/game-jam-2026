@@ -23,6 +23,21 @@ var hint := ""
 var hint_time := 0.0
 
 func _ready() -> void:
+	StoryState.begin_level("level_3")
+	if StoryState.happens("mice_help"):
+		ground_pin = true
+		$Machines/DrainPin.modulate = Color("#91e5b9")
+		_hint("The mouse you fed reached the ruins first and released the low switch.", 7.0)
+	elif StoryState.happens("frightened_mouse"):
+		var guard := preload("res://scenes/enemies/demon_monster.tscn").instantiate() as CharacterBody2D
+		guard.name = "SpillwayGuard"
+		guard.position = Vector2(1350, 418)
+		guard.set("patrol_distance", 30.0)
+		guard.set("detect_inactive", false)
+		$Encounter.add_child(guard)
+		_hint("The fleeing mouse woke a guard near the mill pedal.", 7.0)
+	elif StoryState.happens("startled_dog"):
+		_hint("The dog took the low trail. Both mill switches still need to be released.", 7.0)
 	setup_campaign()
 	$HUD/Card/Rows/Header/Title.text = "Chapter 3: Sky Ruins"
 	get_viewport().size_changed.connect(_resize_hud)

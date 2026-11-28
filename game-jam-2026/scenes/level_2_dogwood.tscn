@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_2.tscn" id="base"]
+
+[node name="Level2" instance=ExtResource("base")]
+route_title = "Chapter 2: Dogwood Trail"
