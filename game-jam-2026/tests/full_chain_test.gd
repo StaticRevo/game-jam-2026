@@ -35,7 +35,7 @@ func _run():
 	await frames(120)
 	check(StoryState.happens("owl_helps") and not owlet.visible, "owlet back on its branch")
 
-	# Level 3: the mother owl carries off the first guard
+	# Level 3: the mother owl waits on the tower bell (shortcut)
 	change_scene_to_file("res://scenes/level_3.tscn"); await frames(30)
 	var l3 = current_scene
 	var busy := false
@@ -45,7 +45,7 @@ func _run():
 		if busy and l3.reaction_caption.is_empty(): break
 	check(busy, "level 3 opening shot played")
 	await frames(10)
-	check(l3.get_node_or_null("Encounter/RuinsGuard1") == null, "owl carried the guard away")
+	check(l3.owl_bell and l3.has_node("Machines/BellOwl"), "mother owl waits on the bell")
 	check(l3.human.is_active, "play resumes")
 
 	# Level 3 again, owlet chased: extra guard
