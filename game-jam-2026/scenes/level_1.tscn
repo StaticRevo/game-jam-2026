@@ -21,12 +21,12 @@
 [ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 [ext_resource type="PackedScene" path="res://scenes/backgrounds/level_1_parallax_transition.tscn" id="house_parallax"]
 [ext_resource type="PackedScene" uid="uid://0gm4a3un6qjm" path="res://scenes/level_hud.tscn" id="hud"]
-[ext_resource type="PackedScene" uid="uid://b2a7yfj5a2yrs" path="res://scenes/enemies/mushroom_mob.tscn" id="mushroom"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mushroom_mob.tscn" id="mushroom"]
 [ext_resource type="Texture2D" uid="uid://6vtdodmv6txg" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
 [ext_resource type="Script" uid="uid://bfrkafovei485" path="res://scripts/level_platforming.gd" id="platforming_fix"]
 [ext_resource type="Script" uid="uid://bjnjqesnl3sbp" path="res://scripts/story/level_1_choices.gd" id="story_choices"]
+[ext_resource type="Script" uid="uid://ds8yvn5puyq45" path="res://scripts/story_owl.gd" id="story_owl"]
 [ext_resource type="Script" uid="uid://hngb8bctn46m" path="res://scripts/coin_drop.gd" id="supply"]
-[ext_resource type="Script" path="res://scripts/story_owl.gd" id="story_owl"]
 
 [sub_resource type="RectangleShape2D" id="Box1"]
 size = Vector2(500, 40)
@@ -634,16 +634,6 @@ polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 position = Vector2(814, 403)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4" unique_id=1380860043]
-shape = SubResource("Lift1")
-one_way_collision = true
-
-[node name="Plank" type="Polygon2D" parent="Platforming/Lift4" unique_id=65443497]
-texture_repeat = 2
-texture = ExtResource("overworld_wood")
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
-
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift4" unique_id=696177388]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
@@ -654,11 +644,13 @@ position = Vector2(864, 374)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5" unique_id=432184435]
+position = Vector2(-9, -24)
 shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift5" unique_id=915712076]
 texture_repeat = 2
+position = Vector2(-9, -24)
 texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
@@ -743,10 +735,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PlateSign" type="Label" parent="Wayfinding" unique_id=1622962483]
-offset_left = 825.0
-offset_top = 334.0
-offset_right = 945.0
-offset_bottom = 354.0
+offset_left = 850.0
+offset_top = 385.0
+offset_right = 970.0
+offset_bottom = 405.0
 theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Wayfinding")
 text = "Garden plate"
