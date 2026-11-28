@@ -6,6 +6,8 @@ enum Route { QUIET, GROUND, LOFT, BRIDGE }
 @onready var ginger: CampaignActor = $Characters/Ginger
 @onready var active: CampaignActor = human
 @onready var prompt: Label = $HUD/Card/Rows/Objective
+@onready var wind_pennant: Polygon2D = $Machines/WindRibbon
+@onready var wind_hem: Line2D = $Machines/WindRibbon/Hem
 @onready var last_safe_x := {human: 84.0, ginger: 84.0}
 
 var route := Route.QUIET
@@ -19,6 +21,7 @@ var complete := false
 var reaction_caption := ""
 var reaction_focus: Node2D
 var ambient_time := 0.0
+var _wind_caught := false
 var hint := ""
 var hint_time := 0.0
 
@@ -43,7 +46,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_resize_hud)
 	_resize_hud()
 	$Machines/Mouse.hide()
-	$Machines/WindRibbon.hide()
+	wind_pennant.hide()
 
 func _physics_process(delta: float) -> void:
 	if restarting_after_death:
@@ -89,14 +92,28 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	ambient_time += delta
-	if first_bridge_open or not reaction_caption.is_empty():
+	if _wind_caught:
 		$Machines/WindRotor.rotation += delta * 2.9
 	if ground_pin:
 		$Machines/Gears.rotation += delta * 2.0
 	if loft_pin:
 		$Machines/Pinion.rotation -= delta * 3.0
-	if $Machines/WindRibbon.visible:
-		$Machines/WindRibbon.scale.y = 0.75 + 0.23 * sin(ambient_time * 7.0)
+	if wind_pennant.visible:
+		_flutter_pennant()
+
+func _flutter_pennant() -> void:
+	var phase := ambient_time * 8.0
+	var fold := roundf(sin(phase) * 1.5)
+	var middle := roundf(sin(phase - 0.9) * 2.5)
+	var tip := roundf(sin(phase - 1.8) * 4.0)
+	var hem := PackedVector2Array([Vector2(0, -5), Vector2(-7, -5 + fold), Vector2(-15, -6 + middle), Vector2(-26, -5 + tip)])
+	var outline := hem.duplicate()
+	outline.append_array(PackedVector2Array([
+		Vector2(-21, tip), Vector2(-27, 4 + tip), Vector2(-15, 5 + middle),
+		Vector2(-7, 4 + fold), Vector2(0, 4),
+	]))
+	wind_hem.points = hem
+	wind_pennant.polygon = outline
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.pressed or event.echo:
@@ -189,9 +206,11 @@ func _release_wind() -> void:
 	await _tip(wedge, Vector2(400, 414), 1.2, 0.45)
 	mouse.show()
 	await _move(mouse, Vector2(519, 411.75), 0.72)
-	await present_reaction("It's taking the cloth with it! Feel that wind?", mouse)
-	$Machines/WindRibbon.show()
-	await _move($Machines/WindRibbon, Vector2(537, 375), 0.64)
+	await present_reaction("The mouse loosened a pennant. The wind is lifting it!", mouse)
+	wind_pennant.position = mouse.position + Vector2(-3, -5)
+	wind_pennant.show()
+	await _tip(wind_pennant, Vector2(537, 375), -0.12, 0.64)
+	_wind_caught = true
 	await present_reaction("The rotor's turning! It's pulling up the bridge and the roof together!", bridge)
 	var rise := reaction_tween().set_parallel()
 	rise.tween_property(bridge, "position:y", 425.5, 1.0)
@@ -252,21 +271,21 @@ func _update_prompt() -> void:
 	var character: Label = $HUD/Card/Rows/Header/Character
 	character.text = str(active.name)
 	character.modulate = Color("#ffc890") if active == ginger else Color.WHITE
-	var objective := "Move the crate onto the stone plate."
+	var objective := "Push the cloud block onto the stone plate."
 	if complete:
 		objective = "Ginger sees a light beyond the gate. Follow her!"
 	elif not reaction_caption.is_empty():
 		objective = "Open the sky gate." if second_bridge_open else ("Raise the skybridge." if first_bridge_open else "Release the first span.")
 	elif $Platforming.feedback_time > 0.0:
-		objective = "Use the floating platform to cross the spikes."
+		objective = "Use the cloud platform to cross the spikes."
 	elif hint_time > 0.0:
 		objective = hint
 	elif final_gate_open:
 		objective = "Head through the open gate to the trail sign."
 	elif second_bridge_open:
-		objective = "Cross the floating platforms. Ginger holds the paw seal while the human turns the crank."
+		objective = "Cross the cloud platforms. Ginger holds the paw seal while the human turns the crank."
 	elif first_bridge_open and active.position.x < 825.0:
-		objective = "Follow the floating platforms to the wind dial."
+		objective = "Follow the cloud platforms to the wind dial."
 	elif first_bridge_open:
 		objective = "Use the wind dial and turn on both switches. Switches on: %d/2." % (int(ground_pin) + int(loft_pin))
 	elif hatch_open:
