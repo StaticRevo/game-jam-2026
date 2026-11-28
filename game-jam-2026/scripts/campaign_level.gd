@@ -152,15 +152,8 @@ func _update_coin_label(balance: int) -> void:
 
 func refresh_controls() -> void:
 	var rows := $HUD/Card/Rows
-	var actor: CampaignActor = get("active")
-	rows.get_node("Vitals/Health").value = 100.0 * actor.health / actor.max_health
-	rows.get_node("Vitals/Stamina").value = 100.0 * actor.stamina / actor.max_stamina
 	var mode: Label = rows.get_node("Mode")
 	mode.text = "OBJECTIVE"
-	if actor.speed_potion_time > 0:
-		mode.text += "   Speed %ds" % ceili(actor.speed_potion_time)
-	if actor.shield_potion_time > 0:
-		mode.text += "   Shield %ds" % ceili(actor.shield_potion_time)
 	if get("complete"):
 		mode.text = "LEVEL CLEAR"
 	var caption: String = get("reaction_caption")

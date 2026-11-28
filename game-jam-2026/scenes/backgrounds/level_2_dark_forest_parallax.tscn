@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/background/level_2_dark_forest_background_final_layered_green.png" id="sheet"]
+[ext_resource type="Script" path="res://scripts/backgrounds/atlas_parallax.gd" id="layout"]
+[ext_resource type="Script" path="res://scripts/backgrounds/atlas_parallax_layer.gd" id="layer"]
+
+[sub_resource type="AtlasTexture" id="DistantForest"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 480, 270)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="ForestHaze"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 270, 480, 270)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MidgroundShadows"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 540, 480, 270)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="TallTrunks"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 810, 480, 270)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="OverheadVines"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1080, 480, 270)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="NearBank"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1350, 480, 270)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="SwampTrees"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1620, 480, 270)
+margin = Rect2(36, 0, 72, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Undergrowth"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1890, 480, 270)
+margin = Rect2(24, 0, 48, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="GroundTrim"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 2160, 480, 270)
+filter_clip = true
+
+[node name="DarkForestParallax" type="CanvasLayer"]
+layer = -2
+script = ExtResource("layout")
+source_height = 270
+
+[node name="Display" type="SubViewportContainer" parent="."]
+texture_filter = 1
+mouse_filter = 2
+
+[node name="RenderViewport" type="SubViewport" parent="Display"]
+disable_3d = true
+gui_disable_input = true
+transparent_bg = true
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Composite" type="Node2D" parent="Display/RenderViewport"]
+texture_filter = 1
+
+[node name="DistantForest" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.04, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/DistantForest"]
+texture = SubResource("DistantForest")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/DistantForest"]
+texture = SubResource("DistantForest")
+centered = false
+flip_h = true
+
+[node name="ForestHaze" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.12, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/ForestHaze"]
+texture = SubResource("ForestHaze")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/ForestHaze"]
+texture = SubResource("ForestHaze")
+centered = false
+flip_h = true
+
+[node name="MidgroundShadows" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.2, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/MidgroundShadows"]
+texture = SubResource("MidgroundShadows")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/MidgroundShadows"]
+texture = SubResource("MidgroundShadows")
+centered = false
+flip_h = true
+
+[node name="TallTrunks" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.35, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/TallTrunks"]
+texture = SubResource("TallTrunks")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/TallTrunks"]
+texture = SubResource("TallTrunks")
+centered = false
+flip_h = true
+
+[node name="OverheadVines" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.41, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/OverheadVines"]
+texture = SubResource("OverheadVines")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/OverheadVines"]
+texture = SubResource("OverheadVines")
+centered = false
+flip_h = true
+
+[node name="NearBank" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.45, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/NearBank"]
+texture = SubResource("NearBank")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/NearBank"]
+texture = SubResource("NearBank")
+centered = false
+flip_h = true
+
+[node name="SwampTrees" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.55, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/SwampTrees"]
+texture = SubResource("SwampTrees")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/SwampTrees"]
+texture = SubResource("SwampTrees")
+centered = false
+flip_h = true
+
+[node name="Undergrowth" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.65, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/Undergrowth"]
+texture = SubResource("Undergrowth")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/Undergrowth"]
+texture = SubResource("Undergrowth")
+centered = false
+flip_h = true
+
+[node name="GroundTrim" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.78, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim"]
+texture = SubResource("GroundTrim")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim"]
+texture = SubResource("GroundTrim")
+centered = false
+flip_h = true

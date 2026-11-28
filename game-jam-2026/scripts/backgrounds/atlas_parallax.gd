@@ -6,6 +6,7 @@ const Layer = preload("res://scripts/backgrounds/atlas_parallax_layer.gd")
 @export_range(0.0, 1.0, 0.01) var background_opacity := 1.0
 ## Minimum uniform scale. The artwork fits the full viewport height without stretching its aspect ratio.
 @export_range(1, 8) var minimum_pixel_scale := 1
+@export_range(1, 1024) var source_height := 268
 @export var background_offset := Vector2.ZERO
 @export_range(0.0, 1.0, 0.01) var vertical_parallax_strength := 0.0
 @export var vertical_reference_y := 366.0
@@ -44,7 +45,7 @@ func _process(_delta: float) -> void:
 			present(camera.get_screen_center_position(), camera.zoom, get_viewport().get_visible_rect().size, 1.0)
 
 func editor_layout_key() -> Array:
-	var key := [editor_preview_size, editor_camera_center, editor_camera_zoom, minimum_pixel_scale, background_offset, background_opacity, vertical_parallax_strength, vertical_reference_y]
+	var key := [editor_preview_size, editor_camera_center, editor_camera_zoom, minimum_pixel_scale, source_height, background_offset, background_opacity, vertical_parallax_strength, vertical_reference_y]
 	for child in composite.get_children():
 		if child is Layer:
 			key.append_array([child.repeat_horizontally, child.placement_offset, child.world_anchor, child.use_world_anchor, child.source_pivot, child.scroll_scale])
@@ -62,7 +63,7 @@ func present(center: Vector2, zoom: Vector2, viewport_size: Vector2, blend: floa
 		_size = viewport_size
 		render_viewport.size = Vector2i(viewport_size).max(Vector2i.ONE)
 		display.size = viewport_size
-		_pixel_scale = maxf(float(minimum_pixel_scale), _size.y / 268.0)
+		_pixel_scale = maxf(float(minimum_pixel_scale), _size.y / float(source_height))
 	for child in composite.get_children():
 		var scenery := child as Layer
 		if scenery == null:

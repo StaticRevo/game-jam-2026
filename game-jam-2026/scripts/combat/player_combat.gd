@@ -88,7 +88,7 @@ func _physics_process(delta: float) -> void:
 		if _drop_requested:
 			drop_weapon()
 		var started := false
-		if _attack_requested and _cooldown == 0.0 and not is_attacking():
+		if _attack_requested and _cooldown == 0.0 and not is_attacking() and not actor.is_using_consumable():
 			_begin_attack()
 			started = true
 		if is_attacking() and not started:
@@ -245,7 +245,7 @@ func _reset_pose() -> void:
 func _sync_weapon() -> void:
 	var pickup := equipped_weapon
 	var drawn_blade: bool = is_attacking() and _uses_sword_clip() and actor.sprite.frame > 0
-	held_sprite.visible = actor.is_alive() and pickup != null and not drawn_blade
+	held_sprite.visible = actor.is_alive() and pickup != null and not drawn_blade and not actor.is_using_consumable()
 	if pickup == null:
 		held_sprite.texture = null
 		return
