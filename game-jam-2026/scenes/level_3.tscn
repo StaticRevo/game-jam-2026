@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
+
 [ext_resource type="Script" path="res://scripts/level_3.gd" id="logic"]
 [ext_resource type="Script" path="res://scripts/level_platforming.gd" id="platforming"]
 [ext_resource type="PackedScene" path="res://scenes/level_hud.tscn" id="hud"]
@@ -809,6 +811,9 @@ scale = Vector2(1, 0.4375)
 texture_repeat = 2
 region_enabled = true
 region_rect = Rect2(0, 0, 142, 32)
+
+[node name="CatMerchant" parent="." instance=ExtResource("cat_shop")]
+position = Vector2(1138, 418)
 
 [node name="Characters" type="Node2D" parent="."]
 z_index = 3

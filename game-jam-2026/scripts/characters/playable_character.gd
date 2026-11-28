@@ -28,6 +28,11 @@ var boost_time_remaining: float = 0.0
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var sprite_rest_position: Vector2 = $AnimatedSprite2D.position
 
+var coins := 0
+var potions := {"Health": 0, "Speed": 0, "Shield": 0, "Berries": 0}
+var speed_potion_time := 0.0
+var shield_potion_time := 0.0
+
 var inventory: Array[String] = []
 var inventory_data: Dictionary = {}
 var selected_inventory_slot := 0
@@ -68,6 +73,8 @@ func advance_movement(delta: float) -> void:
 	if _dead:
 		return
 
+	speed_potion_time = maxf(0, speed_potion_time - delta)
+	shield_potion_time = maxf(0, shield_potion_time - delta)
 	interaction_motion.advance(delta)
 	boost_time_remaining = maxf(0.0, boost_time_remaining - delta)
 	var direction := 0.0
@@ -82,7 +89,7 @@ func advance_movement(delta: float) -> void:
 		elif grounded and boost_time_remaining == 0.0:
 			stamina = minf(max_stamina, stamina + stamina_recovery * delta)
 
-	var speed := move_speed * BOOST_MULTIPLIER if boost_time_remaining > 0.0 else move_speed
+	var speed := move_speed * BOOST_MULTIPLIER if boost_time_remaining > 0.0 or speed_potion_time > 0.0 else move_speed
 	if direction != 0.0:
 		velocity.x = direction * speed
 	elif grounded:
@@ -168,7 +175,7 @@ func is_alive() -> bool:
 	return not _dead
 
 func change_health(amount: float) -> void:
-	if _dead:
+	if _dead or (amount < 0 and shield_potion_time > 0):
 		return
 	health = clampf(health + amount, 0.0, max_health)
 	if health == 0.0:

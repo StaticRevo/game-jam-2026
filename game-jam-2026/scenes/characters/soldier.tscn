@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://co16dt04am7qk"]
 
 [ext_resource type="Script" path="res://scripts/characters/playable_character.gd" id="controller"]
 [ext_resource type="Script" path="res://scripts/combat/player_combat.gd" id="combat"]
@@ -369,14 +369,13 @@ animations = [
 ]
 
 [sub_resource type="RectangleShape2D" id="body_shape"]
-size = Vector2(24, 40)
+size = Vector2(14, 18)
 
 [sub_resource type="CircleShape2D" id="interaction_reach"]
 radius = 24.0
 
-[node name="Soldier" type="CharacterBody2D" groups=["human", "playable_character"]]
+[node name="Soldier" type="CharacterBody2D" unique_id=1912264082 groups=["human", "playable_character"]]
 texture_filter = 1
-collision_layer = 1
 script = ExtResource("controller")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -385,29 +384,29 @@ sprite_frames = SubResource("character_frames")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -20)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1117696666]
+position = Vector2(0, -16)
 shape = SubResource("body_shape")
 
-[node name="InteractionArea" type="Area2D" parent="."]
-position = Vector2(0, -20)
+[node name="InteractionArea" type="Area2D" parent="." unique_id=287189231]
+position = Vector2(0, -15)
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=65067646]
+position = Vector2(0, -1)
 shape = SubResource("interaction_reach")
 
-[node name="Combat" type="Node2D" parent="."]
+[node name="Combat" type="Node2D" parent="." unique_id=524067606]
 script = ExtResource("combat")
 
-
-[node name="HeldWeapon" type="Sprite2D" parent="Combat"]
+[node name="HeldWeapon" type="Sprite2D" parent="Combat" unique_id=895523536]
 visible = false
 scale = Vector2(0.65, 0.65)
 
-[node name="SwingSound" type="AudioStreamPlayer2D" parent="Combat"]
+[node name="SwingSound" type="AudioStreamPlayer2D" parent="Combat" unique_id=1061856472]
 volume_db = -11.0
 
-[node name="ImpactSound" type="AudioStreamPlayer2D" parent="Combat"]
+[node name="ImpactSound" type="AudioStreamPlayer2D" parent="Combat" unique_id=1545821018]
 volume_db = -17.0

@@ -1,0 +1,53 @@
+﻿[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cat_merchant.gd" id="merchant"]
+[ext_resource type="Texture2D" path="res://assets/sprites/FreeCat/1_Cat_Idle-Sheet.png" id="cat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/32x32.png" id="items"]
+
+[sub_resource type="RectangleShape2D" id="reach"]
+size = Vector2(24, 23)
+
+[node name="CatMerchant" type="Area2D" groups=["interactable"]]
+texture_filter = 1
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+z_index = 2
+script = ExtResource("merchant")
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+position = Vector2(0, -13)
+shape = SubResource("reach")
+
+[node name="Posts" type="Line2D" parent="."]
+points = PackedVector2Array(-21,0,-21,-40,21,-40,21,0)
+width = 3.0
+default_color = Color(0.43,0.30,0.25,1)
+
+[node name="Awning" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-25,-32,-20,-45,20,-45,25,-32,24,-29,17,-31,12,-29,6,-31,0,-29,-6,-31,-12,-29,-18,-31,-24,-29)
+color = Color(0.18,0.43,0.4,1)
+
+[node name="Sign" type="Label" parent="."]
+offset_left = -23
+offset_right = 23
+offset_top = -45
+offset_bottom = -31
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1,0.9,0.64,1)
+text = "SHOP"
+
+[node name="Cat" type="Sprite2D" parent="."]
+position = Vector2(-4,-14)
+scale = Vector2(1.25,1.25)
+self_modulate = Color(0.70,0.91,1,1)
+texture = ExtResource("cat")
+hframes = 8
+
+[node name="Bottle" type="Sprite2D" parent="."]
+position = Vector2(14,-6)
+scale = Vector2(0.40,0.40)
+texture = ExtResource("items")
+region_enabled = true
+region_rect = Rect2(160,992,32,32)

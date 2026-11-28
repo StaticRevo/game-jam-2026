@@ -55,6 +55,22 @@ func _close() -> void:
 	get_viewport().gui_release_focus()
 	get_tree().paused = false
 
+func show_potion_shop() -> void:
+	if _overlay != null or not game.can_shop() or game.active.get_interaction_target() != game.get_node("CatMerchant"):
+		return
+	var shop := preload("res://ui/potion_shop.gd").new()
+	shop.wallet = game.human
+	shop.drinker = game.active
+	_open(shop)
+	shop.closed.connect(_close)
+
+func _show_inventory() -> void:
+	var inventory := InventoryMenu.new()
+	inventory.live_character = game.human
+	_open(inventory)
+	inventory.closed.connect(_close)
+	inventory.close_button.grab_focus()
+
 func _show_pause() -> void:
 	var center := CenterContainer.new()
 	_open(center)

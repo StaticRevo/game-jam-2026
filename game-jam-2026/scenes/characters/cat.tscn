@@ -256,7 +256,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="body_shape"]
-size = Vector2(12, 14)
+size = Vector2(6, 7)
 
 [sub_resource type="CircleShape2D" id="interaction_reach"]
 radius = 24.0
