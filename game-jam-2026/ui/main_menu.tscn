@@ -3,11 +3,10 @@
 [ext_resource type="Script" uid="uid://yehj461wbkhx" path="res://ui/main_menu.gd" id="1"]
 [ext_resource type="FontFile" uid="uid://wktpqf22ey0m" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2"]
 [ext_resource type="Script" path="res://ui/forest_loop.gd" id="3"]
-[ext_resource type="Texture2D" path="res://assets/AssetsChris/country-platform-files/country-platform-preview.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/AssetsChris/Free Pixel Art Forest/Preview/Background.png" id="4"]
 [ext_resource type="AudioStream" path="res://assets/AssetsChris/Music/Menu Music.ogg" id="5"]
 [ext_resource type="Script" path="res://ui/wood_panel.gd" id="6"]
 [ext_resource type="AudioStream" path="res://assets/SFX/UI/sci_fi_select.wav" id="7"]
-[ext_resource type="Texture2D" path="res://assets/AssetsChris/country-platform-files/layers/country-platform-back.png" id="8"]
 
 [sub_resource type="Theme" id="Theme"]
 default_font = ExtResource("2")
@@ -42,7 +41,6 @@ clip_contents = true
 mouse_filter = 2
 script = ExtResource("3")
 forest_texture = ExtResource("4")
-clean_sky_texture = ExtResource("8")
 
 [node name="Center" type="CenterContainer" parent="." unique_id=2059632345]
 layout_mode = 0
