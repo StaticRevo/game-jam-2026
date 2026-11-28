@@ -54,11 +54,6 @@ atlas = ExtResource("sheet")
 region = Rect2(0, 2412, 480, 268)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="GroundTrim"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 2680, 480, 268)
-filter_clip = true
-
 [node name="OpenAreaParallax" type="CanvasLayer" unique_id=234552762]
 process_mode = 3
 process_priority = 1100
@@ -290,26 +285,5 @@ centered = false
 position = Vector2(769, 0)
 scale = Vector2(2.41875, 2.41875)
 texture = SubResource("Pines")
-centered = false
-flip_h = true
-
-[node name="GroundTrim" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=976988953]
-scroll_scale = Vector2(0.86, 0.15)
-repeat_size = Vector2(2880, 0)
-follow_viewport = false
-ignore_camera_scroll = true
-screen_offset = Vector2(-576, 0)
-script = ExtResource("layer")
-
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim" unique_id=1458021360]
-position = Vector2(-495, 0)
-scale = Vector2(2.41875, 2.41875)
-texture = SubResource("GroundTrim")
-centered = false
-
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim" unique_id=361123368]
-position = Vector2(666, 0)
-scale = Vector2(2.41875, 2.41875)
-texture = SubResource("GroundTrim")
 centered = false
 flip_h = true

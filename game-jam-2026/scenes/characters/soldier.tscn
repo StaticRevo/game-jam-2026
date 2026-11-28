@@ -180,6 +180,12 @@ animations = [{
 "speed": 13.0
 },
 {
+"frames": [{"duration": 1.0, "texture": SubResource("run_3")}, {"duration": 1.0, "texture": SubResource("run_4")}],
+"loop": true,
+"name": &"push",
+"speed": 6.0
+},
+{
 "frames": [{"duration": 1.0, "texture": SubResource("jump_0")}, {"duration": 1.0, "texture": SubResource("jump_1")}, {"duration": 1.0, "texture": SubResource("jump_2")}, {"duration": 1.0, "texture": SubResource("jump_3")}],
 "loop": false,
 "name": &"jump",

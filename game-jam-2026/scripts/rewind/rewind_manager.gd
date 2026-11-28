@@ -208,6 +208,12 @@ func lock_for_attempt() -> void:
 		_resume_without_restore()
 		# The death handler selects the survivor and updates presentation.
 
+func reset_after_respawn() -> void:
+	checkpoint()
+	locked = false
+	button_held = false
+	_contacts_resume_frame = Engine.get_physics_frames() + 1
+
 func _finish() -> void:
 	_apply(_history[_cursor_index].states)
 	if locked:

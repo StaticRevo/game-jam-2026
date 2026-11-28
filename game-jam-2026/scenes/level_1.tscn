@@ -21,6 +21,9 @@
 [ext_resource type="PackedScene" path="res://scenes/weapons/sword.tscn" id="campaign_weapon"]
 [ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 [ext_resource type="PackedScene" path="res://scenes/backgrounds/level_1_parallax_transition.tscn" id="house_parallax"]
+[ext_resource type="Texture2D" path="res://assets/background/level_1_open_area_background_final_aseprite-Sheet.png" id="pine_atlas"]
+[ext_resource type="Texture2D" path="res://assets/background/level_1_broken_house_background_final_aseprite-Sheet.png" id="house_atlas"]
+[ext_resource type="PackedScene" path="res://scenes/backgrounds/level_1_ruined_wall.tscn" id="ruined_wall"]
 [ext_resource type="PackedScene" uid="uid://0gm4a3un6qjm" path="res://scenes/level_hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/mushroom_mob.tscn" id="mushroom"]
 [ext_resource type="Texture2D" uid="uid://6vtdodmv6txg" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
@@ -28,6 +31,26 @@
 [ext_resource type="Script" uid="uid://bjnjqesnl3sbp" path="res://scripts/story/level_1_choices.gd" id="story_choices"]
 [ext_resource type="Script" uid="uid://ds8yvn5puyq45" path="res://scripts/story_owl.gd" id="story_owl"]
 [ext_resource type="Script" uid="uid://hngb8bctn46m" path="res://scripts/coin_drop.gd" id="supply"]
+
+[sub_resource type="AtlasTexture" id="Cottage"]
+atlas = ExtResource("house_atlas")
+region = Rect2(2, 2836, 101, 94)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="ShortPine"]
+atlas = ExtResource("pine_atlas")
+region = Rect2(171, 2624, 27, 36)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="TallPine"]
+atlas = ExtResource("pine_atlas")
+region = Rect2(324, 2551, 75, 107)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MediumPine"]
+atlas = ExtResource("pine_atlas")
+region = Rect2(86, 2567, 65, 91)
+filter_clip = true
 
 [sub_resource type="RectangleShape2D" id="Box1"]
 size = Vector2(500, 40)
@@ -37,6 +60,12 @@ size = Vector2(440, 40)
 
 [sub_resource type="RectangleShape2D" id="Box3"]
 size = Vector2(240, 40)
+
+[sub_resource type="WorldBoundaryShape2D" id="LeftEdge"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="RightEdge"]
+normal = Vector2(-1, 0)
 
 [sub_resource type="RectangleShape2D" id="Box5"]
 size = Vector2(115, 12)
@@ -80,8 +109,9 @@ size = Vector2(40, 8)
 [node name="Level1" type="Node2D" unique_id=477391387]
 texture_filter = 1
 script = ExtResource("1")
+keep_gameplay_camera_height = true
 progression_milestones = Dictionary[StringName, String]({
-&"cheese_finished": "Shelf lowered",
+&"cheese_finished": "Timber bridge ready",
 &"garden_latch_open": "Garden unlocked",
 &"pot_finished": "Log bridge ready"
 })
@@ -245,6 +275,16 @@ polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
 [node name="Terrain" type="Node2D" parent="." unique_id=481756987]
 
+[node name="EdgeBarriers" type="StaticBody2D" parent="Terrain"]
+collision_mask = 0
+
+[node name="LeftEdge" type="CollisionShape2D" parent="Terrain/EdgeBarriers"]
+shape = SubResource("LeftEdge")
+
+[node name="RightEdge" type="CollisionShape2D" parent="Terrain/EdgeBarriers"]
+position = Vector2(1440, 0)
+shape = SubResource("RightEdge")
+
 [node name="HouseFloor" type="StaticBody2D" parent="Terrain" unique_id=2127417904]
 position = Vector2(250, 438)
 
@@ -257,6 +297,38 @@ scale = Vector2(1, 1.25)
 texture = ExtResource("art_ground")
 region_enabled = true
 region_rect = Rect2(0, 0, 500, 32)
+
+[node name="Cottage" type="Sprite2D" parent="Terrain/HouseFloor"]
+z_index = -3
+position = Vector2(-142, -16)
+scale = Vector2(1.2, 1.2)
+texture = SubResource("Cottage")
+centered = false
+offset = Vector2(-50, -94)
+
+[node name="GroundedPine1" type="Sprite2D" parent="Terrain/HouseFloor"]
+z_index = -2
+position = Vector2(-25, -18)
+scale = Vector2(1.2, 1.2)
+texture = SubResource("TallPine")
+centered = false
+offset = Vector2(-37.5, -107)
+
+[node name="GroundedPine2" type="Sprite2D" parent="Terrain/HouseFloor"]
+z_index = -2
+position = Vector2(48, -18)
+scale = Vector2(1.1, 1.1)
+texture = SubResource("ShortPine")
+centered = false
+offset = Vector2(-13.5, -36)
+
+[node name="GroundedPine3" type="Sprite2D" parent="Terrain/HouseFloor"]
+z_index = -2
+position = Vector2(205, -18)
+scale = Vector2(1.05, 1.05)
+texture = SubResource("MediumPine")
+centered = false
+offset = Vector2(-32.5, -91)
 
 [node name="GardenFloor" type="StaticBody2D" parent="Terrain" unique_id=143890153]
 position = Vector2(860, 438)
@@ -271,6 +343,30 @@ texture = ExtResource("art_ground")
 region_enabled = true
 region_rect = Rect2(0, 0, 440, 32)
 
+[node name="GroundedPine4" type="Sprite2D" parent="Terrain/GardenFloor"]
+z_index = -2
+position = Vector2(-106, -18)
+scale = Vector2(1.2, 1.2)
+texture = SubResource("MediumPine")
+centered = false
+offset = Vector2(-32.5, -91)
+
+[node name="GroundedPine5" type="Sprite2D" parent="Terrain/GardenFloor"]
+z_index = -2
+position = Vector2(17, -18)
+scale = Vector2(1.1, 1.1)
+texture = SubResource("ShortPine")
+centered = false
+offset = Vector2(-13.5, -36)
+
+[node name="GroundedPine6" type="Sprite2D" parent="Terrain/GardenFloor"]
+z_index = -2
+position = Vector2(171, -18)
+scale = Vector2(1, 1)
+texture = SubResource("TallPine")
+centered = false
+offset = Vector2(-37.5, -107)
+
 [node name="ExitFloor" type="StaticBody2D" parent="Terrain" unique_id=1739159305]
 position = Vector2(1320, 438)
 
@@ -283,6 +379,22 @@ scale = Vector2(1, 1.25)
 texture = ExtResource("art_ground")
 region_enabled = true
 region_rect = Rect2(0, 0, 240, 32)
+
+[node name="GroundedPine7" type="Sprite2D" parent="Terrain/ExitFloor"]
+z_index = -2
+position = Vector2(-64, -18)
+scale = Vector2(1.15, 1.15)
+texture = SubResource("TallPine")
+centered = false
+offset = Vector2(-37.5, -107)
+
+[node name="GroundedPine8" type="Sprite2D" parent="Terrain/ExitFloor"]
+z_index = -2
+position = Vector2(69, -18)
+scale = Vector2(1.1, 1.1)
+texture = SubResource("ShortPine")
+centered = false
+offset = Vector2(-13.5, -36)
 
 [node name="CheeseShelf" type="StaticBody2D" parent="Terrain" unique_id=786189849]
 position = Vector2(420, 279)
@@ -362,6 +474,9 @@ texture = ExtResource("art_crate")
 
 [node name="CheeseChain" type="Node2D" parent="." unique_id=1649702556]
 
+[node name="RuinedWall" parent="CheeseChain" instance=ExtResource("ruined_wall")]
+position = Vector2(228, 276)
+
 [node name="Cheese" type="Sprite2D" parent="CheeseChain" unique_id=1051735493]
 position = Vector2(435, 264.75)
 scale = Vector2(0.6875, 0.6875)
@@ -379,12 +494,14 @@ scale = Vector2(0.095, 0.095)
 script = ExtResource("story_owl")
 
 [node name="ShelfBrace" type="Sprite2D" parent="CheeseChain" unique_id=1445955504]
-position = Vector2(494, 390)
+position = Vector2(483, 399)
 scale = Vector2(0.875, 0.875)
 texture = ExtResource("art_brace")
 
 [node name="CollapsingShelf" type="StaticBody2D" parent="CheeseChain" unique_id=2006096047]
-position = Vector2(514, 367)
+position = Vector2(477, 346)
+rotation = 1.5707963
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CheeseChain/CollapsingShelf" unique_id=2008539348]
 position = Vector2(-0.25, 0.25)
@@ -516,7 +633,7 @@ polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -1
 color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
-[node name="Lift1" type="AnimatableBody2D" parent="Platforming" unique_id=545435622 groups=["level_floaters"]]
+[node name="Lift1" type="StaticBody2D" parent="Platforming" unique_id=545435622]
 position = Vector2(192, 391)
 collision_mask = 0
 
@@ -556,7 +673,7 @@ polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -1
 color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
-[node name="Lift2" type="AnimatableBody2D" parent="Platforming" unique_id=1893317690 groups=["level_floaters"]]
+[node name="Lift2" type="StaticBody2D" parent="Platforming" unique_id=1893317690]
 position = Vector2(230, 361)
 collision_mask = 0
 

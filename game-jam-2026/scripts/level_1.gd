@@ -48,38 +48,37 @@ func _ready() -> void:
 	_resize_hud()
 	$CheeseChain/Mouse.hide()
 	$CheeseChain/Owl.hide()
-	shelf.rotation = PI / 2.0
-	shelf.position = Vector2(495, 335)
-	# The shelf and logs must finish moving before supporting a player.
-	shelf.collision_layer = 0
+	# The loose wall timber and logs must settle before supporting a player.
 	log_bridge.hide()
 	log_bridge.collision_layer = 0
 
 func _physics_process(delta: float) -> void:
-	var can_move := not complete and reaction_caption.is_empty() and not restarting_after_death
+	if restarting_after_death:
+		return
+	var can_move := not complete and reaction_caption.is_empty()
 	human.is_active = active == human and can_move
 	ginger.is_active = active == ginger and can_move
 	var push := Vector2(human.movement_axis() * human.move_speed * delta, 0.0) if can_move else Vector2.ZERO
+	var pushing_crate := false
 	if active == human and not push.is_zero_approx():
 		var bump := human.move_and_collide(push, true)
 		if bump and bump.get_collider() in $Crates.get_children():
 			var crate := bump.get_collider() as CharacterBody2D
+			pushing_crate = bump.get_normal().x * signf(push.x) < -0.7
 			# Leave enough room to recover either crate at the edge of its floor.
 			var limits := Vector2(108, 448) if crate == $Crates/FirstCrate else Vector2(691, 1030)
 			if crate.position.x + push.x >= limits.x and crate.position.x + push.x <= limits.y:
 				crate.move_and_collide(push * 0.75)
 
 	for actor: CampaignActor in [human, ginger]:
-		actor.advance_movement(delta)
+		actor.advance_movement(delta, actor == human and pushing_crate)
 		if actor.position.y > 560:
-			get_tree().reload_current_scene()
+			actor.die()
+		if restarting_after_death:
 			return
 
-	var camera: Camera2D = $Camera2D
-	var half_width := get_viewport_rect().size.x / (camera.zoom.x * 2.0)
 	var focus := reaction_focus if is_instance_valid(reaction_focus) else active
-	camera.position.x = clampf(focus.global_position.x, minf(half_width, 720.0), maxf(1440.0 - half_width, 720.0))
-	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
+	follow_campaign_camera(focus, 1440.0, delta)
 
 	if can_move and pot_finished and not $StoryChoices.next_scene.is_empty() and $Exit.overlaps_body(active):
 		complete = true
@@ -146,33 +145,33 @@ func _drop_cheese() -> void:
 	var mouse: Node2D = $CheeseChain/Mouse
 	var owl := $CheeseChain/Owl as StoryOwl
 	var brace: Node2D = $CheeseChain/ShelfBrace
+	var mouse_start := $CheeseChain/RuinedWall/MouseHole/MouseStart as Marker2D
 
 	# Ginger nudges the cheese: it teeters, then drops.
 	await present_reaction("Ginger! That cheese was my lunch!", cheese)
 	await ReactionJuice.wobble(self, cheese, 0.25)
-	await ReactionJuice.fall(self, cheese, Vector2(451, 410), 1.4, 0.5, 0.5)
+	await ReactionJuice.fall(self, cheese, Vector2(450, 411), 1.4, 0.5, 0.5)
 
-	# A mouse darts out and grabs it.
-	await present_reaction("Well, it's the mouse's lunch now.", mouse)
-	mouse.position = Vector2(400, 411.75)
+	# The sound draws the mouse out of its hole in the cottage wall.
+	await present_reaction("Something heard that behind the wall.", mouse_start)
+	mouse.global_position = mouse_start.global_position
 	mouse.show()
-	await ReactionJuice.scurry(self, mouse, Vector2(451, 411.75), 0.5)
+	await ReactionJuice.scurry(self, mouse, Vector2(447, 411.75), 0.5)
 	cheese.reparent(mouse, true)
 	await ReactionJuice.startle(self, mouse, 6.0)
 
-	# Hold on the mouse so the audience sees the owl enter the shot.
-	await present_reaction("The mouse is out in the open. Look over the garden wall!", mouse)
+	await present_reaction("The owl spotted the mouse out in the open!", mouse)
 	owl.enter_from_offscreen(mouse.global_position.y - 116.0, true)
-	var contact := brace.position + Vector2(5,-10)
+	var contact := brace.position + Vector2(2, -7)
 	var entrance := owl.position
 	var dive := reaction_tween().set_parallel()
-	dive.tween_property(mouse, "position", Vector2(492, 398), 0.95)
+	dive.tween_property(mouse, "position", Vector2(477, 410), 0.95)
 	dive.tween_method(func(t: float) -> void:
 		owl.position = entrance.bezier_interpolate(entrance + Vector2(-60,-10), contact + Vector2(60,-62), contact, t)
 	, 0.0, 1.0, 1.2)
 	await dive.finished
 
-	# Contact! Feathers burst, the brace snaps off and the mouse scampers back.
+	# The mouse ducks below the dive. The owl hits the timber brace instead.
 	ReactionJuice.hitstop(self, 0.09)
 	StoryFX.shards(owl, Color(0.55, 0.38, 0.22), 9)
 	StoryFX.shake(self, 2.5, 0.2)
@@ -187,9 +186,9 @@ func _drop_cheese() -> void:
 		owl.global_position = bounce_from.bezier_interpolate(bounce_from + Vector2(30, 24), gone + Vector2(-140, 60), gone, t)
 		owl.rotation = sin(t * PI) * 0.35
 	, 0.0, 1.0, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	await present_reaction("Its wing clipped the brace! The shelf is tipping!", brace)
+	await present_reaction("Its wing broke the brace! The wall timber is coming down.", shelf)
 
-	# Without its brace, the shelf creaks and crashes down: a bridge.
+	# The loose timber falls across the gap and becomes a bridge.
 	await ReactionJuice.wobble(self, shelf, 0.06, 2)
 	await ReactionJuice.fall(self, shelf, Vector2(570, 424), 0.0, 0.7, 1.8)
 	shelf.collision_layer = 1
@@ -282,7 +281,7 @@ func _update_prompt() -> void:
 		prompt.text = "Next stop: Deepwood Swamp."
 		return
 	if not reaction_caption.is_empty():
-		prompt.text = "Open the garden gate." if cheese_finished else "Make a bridge from the fallen shelf."
+		prompt.text = "Open the garden gate." if cheese_finished else "Watch the loose timber."
 		return
 	var objective := "Push the first crate under the shelf. Then park the human on the orange pedal."
 	if pot_finished:
@@ -292,7 +291,7 @@ func _update_prompt() -> void:
 			objective = "Your route is set. Cross the log bridge and leave through the gate."
 	elif cheese_finished:
 		if not garden_latch_open:
-			objective = "Cross the fallen shelf. Push the second crate onto the orange garden plate."
+			objective = "Cross the fallen timber. Push the second crate onto the orange garden plate."
 		elif active == ginger and _near($PotChain/Flowerpot):
 			objective = "%s Knock down the flowerpot" % settings.key_label(&"interact")
 		else:
@@ -304,7 +303,7 @@ func _update_prompt() -> void:
 	elif active == ginger:
 		objective = "The human must stay on the orange pedal to uncover the cheese."
 	if $Platforming.feedback_time > 0.0:
-		objective = "Watch the spikes. Jump onto the floating platform to cross."
+		objective = "Watch the spikes. Use the ledges to get across."
 	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective
 
 func puzzle_interaction_prompt() -> Dictionary:
