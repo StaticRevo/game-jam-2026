@@ -28,6 +28,7 @@ var message_seconds := 0.0
 
 func _ready() -> void:
 	setup_campaign()
+	silent_reactions = true  # show, don't tell
 	$HUD/Card/Rows/Header/Title.text = "Chapter 2: Deepwood Swamp"
 	get_viewport().size_changed.connect(_resize_hud)
 	_resize_hud()
@@ -141,30 +142,49 @@ func _start_crossing() -> void:
 	var latch: Node2D = $Crossing/Catch
 	var bridge: StaticBody2D = $Crossing/Bridge
 
+	# The mouse pops out and scampers off.
 	await present_reaction("Out pops the mouse! Ginger, give the poor thing some room.", mouse)
-	await _move(mouse, Vector2(589, 411.75), 0.55)
+	await ReactionJuice.startle(self, mouse, 8.0)
+	await ReactionJuice.scurry(self, mouse, Vector2(589, 411.75), 0.5, 5.0)
+
+	# The scamper wakes a fairy in the moss.
 	await present_reaction("Was that moss snoring? The mouse just woke a fairy!", fairy)
 	fairy.show()
-	await _move(fairy, Vector2(638, 263), 0.7)
+	StoryFX.sparkles(fairy, 8)
+	await ReactionJuice.swoop(self, fairy, Vector2(638, 263), 0.8, -50.0, false)
+	StoryFX.sparkles(fairy, 6)
+
+	# She lands on a rotten branch. It snaps.
 	await present_reaction("Easy on that branch, little fairy. It's rotten!", branch)
-	await _tip(branch, Vector2(667, 333), 0.65, 0.65)
+	await ReactionJuice.wobble(self, branch, 0.08, 2)
+	StoryFX.shards(branch, Color(0.45, 0.32, 0.2), 6)
+	await ReactionJuice.fall(self, branch, Vector2(667, 333), 0.65, 0.55, 0.8)
+
+	# The branch knocks a stone loose. It rolls down and hits the catch.
 	await present_reaction("That branch knocked a stone loose. It's picking up speed!", stone)
-	await _move(stone, Vector2(680, 322), 0.4)
-	await _tip(stone, latch.position, TAU, 0.7)
+	await ReactionJuice.fall(self, stone, Vector2(680, 322), 0.0, 0.35, 0.6)
+	await ReactionJuice.roll(self, stone, latch.position, TAU, 0.65)
+
 	await present_reaction("There goes the catch! Stand clear of the bridge!", latch)
-	await _move(latch, Vector2(796, 463), 0.5)
+	StoryFX.shards(latch, Color(0.6, 0.6, 0.65), 6)
+	ReactionJuice.roll(self, stone, Vector2(835, 404), TAU, 0.4)
+	await ReactionJuice.fall(self, latch, Vector2(796, 463), 1.2, 0.45, 0.6)
 	latch.hide()
-	await _tip(stone, Vector2(835, 404), TAU, 0.32)
+
+	# The bridge slams down.
 	await present_reaction("Down comes the bridge. Oh, thank you, fairy! I can fit under those roots now.", bridge)
-	await _tip(bridge, Vector2(710, 425.5), 0.0, 0.75)
+	await ReactionJuice.fall(self, bridge, Vector2(710, 425.5), 0.0, 0.6, 2.2)
 	bridge.collision_layer = 1
+
+	# A second fairy lifts the roots out of the way.
 	var roots: StaticBody2D = $Terrain/TunnelRoof
 	var second_fairy: Node2D = $Crossing/SecondFairy
 	second_fairy.show()
-	var lift := reaction_tween().set_parallel()
-	lift.tween_property(roots, "position:y", 314.0, 0.65)
-	lift.tween_property(second_fairy, "position", Vector2(580, 294), 0.65)
-	await lift.finished
+	StoryFX.sparkles(second_fairy, 8)
+	ReactionJuice.swoop(self, second_fairy, Vector2(580, 294), 0.7, -30.0, false)
+	await ReactionJuice.heave(self, roots, Vector2(roots.position.x, 314.0), 0.7)
+	StoryFX.sparkles(second_fairy, 6)
+	await ReactionJuice.reveal(self, bridge)
 	bridge_open = true
 	reaction_caption = ""
 	reaction_focus = null
@@ -211,9 +231,11 @@ func _turn_wheel() -> void:
 
 func _guide_mouse(mouse: Sprite2D, destination: Vector2, from_burrow: bool) -> void:
 	await present_reaction("Easy, Ginger. Let the mouse follow you to the hanging rock.", mouse)
+	await ReactionJuice.startle(self, mouse, 6.0)
 	if not from_burrow:
-		await _move(mouse, Vector2(1320, 316), 0.3)
-	await _move(mouse, destination, 0.9)
+		await ReactionJuice.swoop(self, mouse, Vector2(1320, 316), 0.35, -14.0)
+		await ReactionJuice.fall(self, mouse, Vector2(1320, 410.5), 0.0, 0.35, 0.4)
+	await ReactionJuice.scurry(self, mouse, destination, 0.8, 5.0)
 	if from_burrow:
 		burrow_home = true
 	else:
@@ -228,16 +250,28 @@ func _guide_mouse(mouse: Sprite2D, destination: Vector2, from_burrow: bool) -> v
 func _raise_boardwalk() -> void:
 	var weight: Node2D = $Sluice/Counterweight
 	var walkway: StaticBody2D = $Sluice/Boardwalk
+	# Both mice heave on the rope together... it snaps and the weight drops.
 	await present_reaction("Both mice pulled together... they did it! The weight's falling!", weight)
-	var pull := reaction_tween().set_parallel()
-	for mouse: Sprite2D in [$Sluice/BurrowMouse, $Sluice/CanopyMouse]:
-		pull.tween_property(mouse, "position:x", mouse.position.x - 13.0, 0.36)
-	await pull.finished
+	for i in 2:
+		var tug := reaction_tween().set_parallel()
+		for mouse: Sprite2D in [$Sluice/BurrowMouse, $Sluice/CanopyMouse]:
+			tug.tween_property(mouse, "position:x", mouse.position.x - 7.0, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		await tug.finished
+		var ease_back := reaction_tween().set_parallel()
+		for mouse: Sprite2D in [$Sluice/BurrowMouse, $Sluice/CanopyMouse]:
+			ease_back.tween_property(mouse, "position:x", mouse.position.x + 3.0, 0.12)
+		await ease_back.finished
+	StoryFX.shards($Sluice/Rope, Color(0.75, 0.62, 0.4), 6)
 	$Sluice/Rope.hide()
-	await _move(weight, Vector2(1384, 404), 0.7)
+	await ReactionJuice.fall(self, weight, Vector2(1384, 404), 0.0, 0.5, 1.8)
+
+	# The boardwalk surges up out of the water.
 	await present_reaction("Look what's coming out of the water. It's a wooden bridge!", walkway)
-	await _move(walkway, Vector2(1485, 425.5), 1.1)
+	StoryFX.dust(self, ReactionJuice.feet(walkway), 10, Color(0.55, 0.75, 0.9, 0.9))
+	await ReactionJuice.heave(self, walkway, Vector2(1485, 425.5), 1.0)
+	StoryFX.dust(self, ReactionJuice.feet(walkway), 8, Color(0.55, 0.75, 0.9, 0.9))
 	walkway.collision_layer = 1
+	await ReactionJuice.reveal(self, walkway)
 	boardwalk_open = true
 
 func _process(delta: float) -> void:

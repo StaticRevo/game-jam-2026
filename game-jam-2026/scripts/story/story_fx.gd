@@ -7,6 +7,8 @@ const GROUP := &"story_fx"
 
 static var HEART := PackedVector2Array([Vector2(0, 3), Vector2(-3, 0), Vector2(-3, -1.5), Vector2(-1.5, -3), Vector2(0, -1.5), Vector2(1.5, -3), Vector2(3, -1.5), Vector2(3, 0)])
 static var SHARD := PackedVector2Array([Vector2(-2, -1), Vector2(2, -2), Vector2(1, 2)])
+static var PUFF := PackedVector2Array([Vector2(-2, -1), Vector2(-1, -2), Vector2(1, -2), Vector2(2, -1), Vector2(2, 1), Vector2(1, 2), Vector2(-1, 2), Vector2(-2, 1)])
+static var TWINKLE := PackedVector2Array([Vector2(0, -3), Vector2(0.8, -0.8), Vector2(3, 0), Vector2(0.8, 0.8), Vector2(0, 3), Vector2(-0.8, 0.8), Vector2(-3, 0), Vector2(-0.8, -0.8)])
 
 
 ## A few hearts float up from a node.
@@ -52,6 +54,57 @@ static func shake(from: Node, strength: float = 3.0, time: float = 0.25) -> void
 	from.get_tree().current_scene.add_child(s)
 
 
+## A puff of dust where something lands (pos is in world space).
+static func dust(at: Node, pos: Vector2, count: int = 7, col: Color = Color(0.86, 0.8, 0.68, 0.9)) -> void:
+	for i in count:
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var d := _Particle.new()
+		d.setup(PUFF, col, pos + Vector2(randf_range(-4, 4), 0), Vector2(side * randf_range(10, 26), randf_range(-10, -3)),
+			randf_range(-2, 2), randf_range(0.0, 0.06), randf_range(0.35, 0.55), Tween.TRANS_QUAD)
+		d.grow = randf_range(1.4, 2.2)
+		d.z_index = 30
+		StoryEffect.spawn_effect(at, d)
+
+
+## Little twinkles around a node (fairies, magic).
+static func sparkles(at: Node2D, count: int = 5, col: Color = Color(1.0, 0.95, 0.6)) -> void:
+	for i in count:
+		var s := _Particle.new()
+		s.setup(TWINKLE, col, at.global_position + Vector2(randf_range(-8, 8), randf_range(-8, 4)),
+			Vector2(randf_range(-8, 8), randf_range(-16, -6)), randf_range(-3, 3), i * 0.06, 0.6, Tween.TRANS_SINE)
+		s.z_index = 45
+		StoryEffect.spawn_effect(at, s)
+
+
+## A "!" pops above a node: look here, something is about to happen.
+static func exclaim(at: Node2D, height: float = 26.0) -> void:
+	var e := _Exclaim.new()
+	e.position = at.global_position + Vector2(0, -height)
+	e.z_index = 60
+	StoryEffect.spawn_effect(at, e)
+
+
+class _Exclaim extends StoryEffect:
+	func _init() -> void:
+		lifetime = 0.9
+		for part in [[Vector2(-1.6, -9), Vector2(1.6, -9), Vector2(1.1, 1), Vector2(-1.1, 1)], [Vector2(-1.5, 3), Vector2(1.5, 3), Vector2(1.5, 6), Vector2(-1.5, 6)]]:
+			var shadow := Polygon2D.new()
+			shadow.polygon = PackedVector2Array(part)
+			shadow.color = Color(0.15, 0.1, 0.1, 0.8)
+			shadow.position = Vector2(1, 1)
+			add_child(shadow)
+			var p := Polygon2D.new()
+			p.polygon = PackedVector2Array(part)
+			p.color = Color(1.0, 0.84, 0.3)
+			add_child(p)
+
+	func _show_at(t: float) -> void:
+		var pop := minf(t / 0.12, 1.0)
+		var settle := 1.0 + 0.35 * sin(minf(t / 0.3, 1.0) * PI)
+		scale = Vector2.ONE * pop * settle * 1.4
+		modulate.a = clampf((lifetime - t) / 0.2, 0.0, 1.0)
+
+
 ## One heart or shard: moves by `travel`, spins by `spin`, fades near the end.
 class _Particle extends StoryEffect:
 	var start: Vector2
@@ -60,6 +113,7 @@ class _Particle extends StoryEffect:
 	var delay := 0.0
 	var move_time := 0.5
 	var trans := Tween.TRANS_LINEAR
+	var grow := 1.0
 
 	func setup(points: PackedVector2Array, col: Color, from: Vector2, by: Vector2, turn: float, wait: float, dur: float, transition: int) -> void:
 		var p := Polygon2D.new()
@@ -76,6 +130,7 @@ class _Particle extends StoryEffect:
 		var eased: float = Tween.interpolate_value(0.0, 1.0, k, 1.0, trans, Tween.EASE_OUT)
 		position = start + travel * eased
 		rotation = spin * k
+		scale = Vector2.ONE * lerpf(1.0, grow, k)
 		modulate.a = 0.0 if t < delay else clampf((1.0 - k) / 0.4, 0.0, 1.0)
 
 
