@@ -1,6 +1,8 @@
 extends CharacterBody2D
 ## Ground enemy with a rewindable patrol, telegraphed attack, and damage states.
 
+signal defeated
+
 enum Detection { BOTH, HUMAN, GINGER, DISABLED }
 
 const Rewind = preload("res://scripts/rewind/rewind_manager.gd")
@@ -81,6 +83,7 @@ func take_damage(amount: float, impulse := Vector2.ZERO) -> void:
 	sprite.modulate = Color(1.0, 0.5, 0.5)
 	if health == 0.0:
 		collision_layer = 0
+		defeated.emit()
 	_set_state(&"death" if health == 0.0 else &"hurt")
 
 func _physics_process(delta: float) -> void:

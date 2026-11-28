@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_spawner.gd" id="spawn"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/slime_green.tscn" id="green"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/slime_purple.tscn" id="purple"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mushroom_mob.tscn" id="mushroom"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/demon_monster.tscn" id="demon"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/enemy_mouse.tscn" id="mouse"]
+
+[node name="EnemySpawner" type="Marker2D"]
+script = ExtResource("spawn")
+enemy_pool = Array[PackedScene]([ExtResource("green"), ExtResource("purple"), ExtResource("mushroom"), ExtResource("demon"), ExtResource("mouse")])
+enemy_weights = PackedFloat32Array(45, 25, 20, 5, 5)

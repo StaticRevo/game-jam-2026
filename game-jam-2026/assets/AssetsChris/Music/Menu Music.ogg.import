@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ctccgypg55q11"
+path="res://.godot/imported/Menu Music.ogg-7690042572b75587c4466e135d70ef6f.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/AssetsChris/Music/Menu Music.ogg"
+dest_files=["res://.godot/imported/Menu Music.ogg-7690042572b75587c4466e135d70ef6f.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
