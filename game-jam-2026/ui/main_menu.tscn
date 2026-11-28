@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://7ngdpqotx4u" path="res://ui/forest_loop.gd" id="3"]
 [ext_resource type="Texture2D" uid="uid://cy3hvtu6lhe7e" path="res://assets/AssetsChris/Free Pixel Art Forest/Preview/Background.png" id="4"]
 [ext_resource type="AudioStream" uid="uid://ctccgypg55q11" path="res://assets/AssetsChris/Music/Menu Music.ogg" id="5"]
+[ext_resource type="Script" path="res://ui/wood_panel.gd" id="6"]
+[ext_resource type="AudioStream" path="res://assets/SFX/UI/sci_fi_select.wav" id="7"]
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
 content_margin_left = 22.0
@@ -21,7 +23,6 @@ border_color = Color(0.54, 0.42, 0.33, 1)
 [sub_resource type="Theme" id="Theme"]
 default_font = ExtResource("2")
 default_font_size = 16
-PanelContainer/styles/panel = SubResource("Panel")
 
 [node name="MainMenu" type="Control" unique_id=857715839]
 texture_filter = 1
@@ -39,6 +40,11 @@ play_scene = "res://scenes/prologue.tscn"
 stream = ExtResource("5")
 autoplay = true
 
+[node name="HoverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7")
+volume_db = -24.0
+pitch_scale = 1.2
+
 [node name="Forest" type="Control" parent="." unique_id=1227898696]
 clip_contents = true
 anchors_preset = 0
@@ -55,6 +61,8 @@ anchor_bottom = 1.0
 
 [node name="Panel" type="PanelContainer" parent="Center" unique_id=1725672226]
 layout_mode = 2
+script = ExtResource("6")
+title_board = true
 
 [node name="Items" type="VBoxContainer" parent="Center/Panel" unique_id=1917682174]
 layout_mode = 2
@@ -70,7 +78,7 @@ horizontal_alignment = 1
 
 [node name="Play" type="Button" parent="Center/Panel/Items" unique_id=1426494197]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(270, 52)
+custom_minimum_size = Vector2(288, 48)
 layout_mode = 2
 text = "Play"
 

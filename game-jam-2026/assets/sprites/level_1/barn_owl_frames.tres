@@ -1,0 +1,80 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/level_1/barn_owl_sheet.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="Owl0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 443, 443)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Owl1"]
+atlas = ExtResource("1")
+region = Rect2(443, 0, 443, 443)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Owl2"]
+atlas = ExtResource("1")
+region = Rect2(887, 0, 443, 443)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Owl3"]
+atlas = ExtResource("1")
+region = Rect2(1330, 0, 443, 443)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Owl4"]
+atlas = ExtResource("1")
+region = Rect2(0, 443, 443, 443)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Owl5"]
+atlas = ExtResource("1")
+region = Rect2(443, 443, 443, 443)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Owl6"]
+atlas = ExtResource("1")
+region = Rect2(887, 443, 443, 443)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Owl7"]
+atlas = ExtResource("1")
+region = Rect2(1330, 443, 443, 443)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 8.0,
+"texture": SubResource("Owl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Owl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Owl2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Owl3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Owl4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Owl5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Owl6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Owl7")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 10.0
+}]
