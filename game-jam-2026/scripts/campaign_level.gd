@@ -1,6 +1,7 @@
 extends Node2D
 
 const CampaignActor = preload("res://scripts/characters/playable_character.gd")
+const CoinDrop = preload("res://scripts/coin_drop.gd")
 const GameMenu = preload("res://ui/game_menu.gd")
 const Settings = preload("res://ui/player_settings.gd")
 const ENTRY_BAG := &"campaign_entry_bag"
@@ -9,6 +10,7 @@ const ENTRY_BAG := &"campaign_entry_bag"
 
 @onready var rewind = $RewindManager
 var puzzle_checkpoint: Array = []
+var coin_label := Label.new()
 var restarting_after_death := false
 
 func setup_campaign() -> void:
@@ -31,6 +33,9 @@ func setup_campaign() -> void:
 	for enemy in $Encounter.get_children():
 		if enemy.is_in_group(&"enemy"):
 			enemy.detection_area.collision_mask = 2
+			var drop := CoinDrop.new()
+			add_child(drop)
+			enemy.defeated.connect(drop.release.bind(enemy))
 	for body in find_children("*", "CharacterBody2D", true, false):
 		if not body.has_method("rewind_properties"):
 			rewind.register(body)
@@ -39,9 +44,15 @@ func setup_campaign() -> void:
 	var menu := GameMenu.new()
 	menu.game = self
 	$HUD.add_child(menu)
+	$HUD/Card/Rows/Vitals.add_child(coin_label)
+	coin_label.add_theme_font_size_override("font_size", 12)
+	coin_label.modulate = Color("#ffd990")
+	$CatMerchant.shop_requested.connect(menu.show_potion_shop)
 	var entry: Dictionary = get_tree().get_meta(ENTRY_BAG, {})
 	if scene_file_path == entry.get("scene", ""):
 		$Characters/Human.inventory.assign(entry.items)
+		$Characters/Human.coins = entry.get("coins", 0)
+		$Characters/Human.potions.merge(entry.get("potions", {}), true)
 	elif get_tree().has_meta(ENTRY_BAG):
 		get_tree().remove_meta(ENTRY_BAG)
 
@@ -49,7 +60,7 @@ func restart_level() -> void:
 	get_tree().reload_current_scene()
 
 func continue_campaign(next_scene: String) -> void:
-	get_tree().set_meta(ENTRY_BAG, {"scene": next_scene, "items": $Characters/Human.inventory.duplicate()})
+	get_tree().set_meta(ENTRY_BAG, {"scene": next_scene, "items": $Characters/Human.inventory.duplicate(), "coins": $Characters/Human.coins, "potions": $Characters/Human.potions.duplicate()})
 	get_tree().change_scene_to_file(next_scene)
 
 func _toggle_controls(expanded: bool) -> void:
@@ -76,7 +87,12 @@ func refresh_controls() -> void:
 	rows.get_node("Vitals/Health").value = 100.0 * actor.health / actor.max_health
 	rows.get_node("Vitals/Stamina").value = 100.0 * actor.stamina / actor.max_stamina
 	var mode: Label = rows.get_node("Mode")
+	coin_label.text = "%d coins" % $Characters/Human.coins
 	mode.text = "OBJECTIVE"
+	if actor.speed_potion_time > 0:
+		mode.text += "   Speed %ds" % ceili(actor.speed_potion_time)
+	if actor.shield_potion_time > 0:
+		mode.text += "   Shield %ds" % ceili(actor.shield_potion_time)
 	if get("complete"):
 		mode.text = "LEVEL CLEAR"
 	var caption: String = get("reaction_caption")
@@ -86,6 +102,9 @@ func refresh_controls() -> void:
 	$HUD/Card/Rows/Controls.text = "A/D Move   Space Jump   %s Switch   %s Interact   %s Bag   %s Pause   R Restart   Click Attack   G Drop   T Rewind   %s Boost" % [
 		settings.key_label(&"switch_character"), settings.key_label(&"interact"),
 		settings.key_label(&"open_inventory"), settings.key_label(&"pause_game"), InputMap.action_get_events("speed_boost")[0].as_text()]
+
+func can_shop() -> bool:
+	return not get("complete") and str(get("reaction_caption")).is_empty() and not restarting_after_death and not rewind.is_rewinding
 
 func near_supply(actor: CharacterBody2D) -> bool:
 	return $Supply.can_interact(actor) and actor.position.distance_to($Supply.position) <= 30.0
