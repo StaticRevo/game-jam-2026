@@ -8,6 +8,7 @@ var catalog := Consumable.catalog()
 var feedback := Label.new()
 var feedback_tween: Tween
 var _sound := AudioStreamPlayer.new()
+const SHOP_MUSIC = preload("res://assets/AssetsChris/Music/Shop Music.ogg")
 const BUY_SOUND = preload("res://assets/sounds/coin.wav")
 const USE_SOUND = preload("res://assets/sounds/power_up.wav")
 var wallet: Actor
@@ -25,6 +26,16 @@ var panel := PanelContainer.new()
 func _ready() -> void:
 	_sound.volume_db = -14.0
 	add_child(_sound)
+	var music := AudioStreamPlayer.new()
+	music.name = "ShopMusic"
+	music.stream = SHOP_MUSIC
+	music.volume_db = -16.0
+	music.autoplay = true
+	add_child(music)
+	visibility_changed.connect(func() -> void:
+		if not is_visible_in_tree():
+			music.stop()
+	)
 	color = Color("#10171ce0")
 	add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)

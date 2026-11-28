@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cwi5pu6sg404u"
+path="res://.godot/imported/Speed power up.ogg-01d1249ef462a81143351cc4ea978665.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/AssetsChris/Music/Speed power up.ogg"
+dest_files=["res://.godot/imported/Speed power up.ogg-01d1249ef462a81143351cc4ea978665.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -167,6 +167,7 @@ func _begin_attack() -> void:
 	_duration = _profile.attack_duration if _profile != null else unarmed_duration
 	_cooldown = _profile.attack_cooldown if _profile != null else unarmed_cooldown
 	_remaining = _duration
+	actor.update_facing(actor.movement_axis())
 	_direction = -1.0 if actor.sprite.flip_h else 1.0
 	_hit_done = false
 	_impact_points.clear()

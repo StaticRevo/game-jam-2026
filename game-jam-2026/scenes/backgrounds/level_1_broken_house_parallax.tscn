@@ -54,11 +54,6 @@ atlas = ExtResource("sheet")
 region = Rect2(0, 536, 480, 268)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="GroundTrim"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 2948, 480, 268)
-filter_clip = true
-
 [sub_resource type="AtlasTexture" id="BrokenHouse"]
 atlas = ExtResource("sheet")
 region = Rect2(2, 2836, 101, 94)
@@ -271,21 +266,3 @@ texture = SubResource("BrokenHouse")
 centered = false
 visible = false
 flip_h = true
-
-[node name="GroundTrim" type="Parallax2D" parent="Display/RenderViewport/Composite"]
-scroll_scale = Vector2(0.86, 0.15)
-follow_viewport = false
-ignore_camera_scroll = true
-script = ExtResource("layer")
-repeat_horizontally = true
-
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim"]
-texture = SubResource("GroundTrim")
-centered = false
-
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim"]
-texture = SubResource("GroundTrim")
-centered = false
-position = Vector2(480, 0)
-flip_h = true
-

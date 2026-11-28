@@ -8,6 +8,7 @@ const BOOST_MULTIPLIER: float = 1.5
 const BOOST_STAMINA_COST: float = 25.0
 
 const HeavyCrate = preload("res://scripts/interactables/heavy_crate.gd")
+const Settings = preload("res://ui/player_settings.gd")
 
 @export var allow_arrow_keys := false
 @export var move_speed: float = 130.0
@@ -22,6 +23,7 @@ const HeavyCrate = preload("res://scripts/interactables/heavy_crate.gd")
 var is_active: bool = false
 var death_floor_y := INF
 var _dead := false
+var _death_pose_tween: Tween
 var boost_time_remaining: float = 0.0
 
 @onready var health: float = max_health
@@ -48,6 +50,7 @@ var grounded := false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var combat = $Combat
+@onready var _settings := Settings.for_tree(get_tree()) as Settings
 
 func _ready() -> void:
 	for peer in get_tree().get_nodes_in_group(&"playable_character"):
@@ -73,7 +76,17 @@ func movement_axis() -> float:
 		return Input.get_axis("ui_left", "ui_right")
 	return axis
 
-func advance_movement(delta: float) -> void:
+func update_facing(movement_direction: float, pushing := false) -> void:
+	if not is_active:
+		return
+	var facing := movement_direction
+	if _settings.face_mouse and not pushing:
+		var mouse_offset := get_global_mouse_position().x - global_position.x
+		facing = signf(mouse_offset) if absf(mouse_offset) > 2.0 else 0.0
+	if not is_zero_approx(facing):
+		sprite.flip_h = facing < 0.0
+
+func advance_movement(delta: float, pushing_crate: bool = false) -> void:
 	if _dead:
 		return
 
@@ -113,12 +126,15 @@ func advance_movement(delta: float) -> void:
 			var crate := collision.get_collider() as HeavyCrate
 			if crate != null and collision.get_normal().x * direction < -0.7:
 				crate.push(self, Vector2(direction * move_speed * 0.5 * delta, 0.0))
+				pushing_crate = true
 				break
 
+	var pushing: bool = pushing_crate and grounded and direction != 0.0 and not combat.is_attacking() and sprite.sprite_frames.has_animation(&"push")
+	sprite.skew = direction * 0.16 if pushing else 0.0
 	if combat.is_attacking():
 		return
-	if direction != 0.0:
-		sprite.flip_h = direction < 0.0
+	if not interaction_motion.is_running():
+		update_facing(direction, pushing)
 	var animation := &"idle"
 	if not is_on_floor():
 		var airborne_animation := &"jump" if velocity.y < 0.0 else &"fall"
@@ -127,11 +143,13 @@ func advance_movement(delta: float) -> void:
 				airborne_animation = &"fall_start"
 		if sprite.sprite_frames.has_animation(airborne_animation):
 			animation = airborne_animation
+	elif pushing:
+		animation = &"push"
 	elif absf(get_real_velocity().x) > 2.0:
 		animation = &"run" if speed > move_speed and sprite.sprite_frames.has_animation(&"run") else move_animation
 	var moving := is_on_floor() and animation != &"idle"
 	var reference_speed := speed if animation == &"run" and move_animation != &"run" else move_speed
-	var cadence := clampf(absf(get_real_velocity().x) / maxf(reference_speed, 1.0), 0.45, 2.0) if moving else 1.0
+	var cadence := clampf(absf(get_real_velocity().x) / maxf(reference_speed, 1.0), 0.45, 2.0) if moving and not pushing else 1.0
 	if sprite.animation != animation or (moving and not is_equal_approx(sprite.get_playing_speed(), cadence)):
 		sprite.play(animation, cadence)
 
@@ -204,6 +222,7 @@ func die() -> void:
 	interaction_area.set_deferred("monitoring", false)
 	combat.cancel_attack()
 	_cancel_interaction_animation()
+	sprite.skew = 0.0
 	if sprite.sprite_frames.has_animation(&"death"):
 		sprite.play(&"death")
 	elif is_in_group(&"human"):
@@ -211,10 +230,10 @@ func die() -> void:
 		sprite.set_frame_and_progress(0, 0.0)
 		sprite.pause()
 		var side := -1.0 if sprite.flip_h else 1.0
-		var collapse := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		collapse.tween_property(sprite, "rotation", side * PI / 2.0, 0.20)
-		collapse.tween_property(sprite, "position", sprite_rest_position + Vector2(-side * 5.0, 10.0), 0.20)
-		collapse.tween_property(sprite, "modulate", Color(0.65, 0.69, 0.74, 0.9), 0.20)
+		_death_pose_tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		_death_pose_tween.tween_property(sprite, "rotation", side * PI / 2.0, 0.20)
+		_death_pose_tween.tween_property(sprite, "position", sprite_rest_position + Vector2(-side * 5.0, 10.0), 0.20)
+		_death_pose_tween.tween_property(sprite, "modulate", Color(0.65, 0.69, 0.74, 0.9), 0.20)
 	else:
 		sprite.pause()
 		sprite.rotation = -PI / 2.0 if sprite.flip_h else PI / 2.0
@@ -224,6 +243,28 @@ func die() -> void:
 	if manager != null:
 		manager.lock_for_attempt()
 	died.emit(self)
+
+func respawn_at(checkpoint_position: Vector2, layers: Vector2i) -> void:
+	if _death_pose_tween != null:
+		_death_pose_tween.kill()
+		_death_pose_tween = null
+	_dead = false
+	global_position = checkpoint_position
+	velocity = Vector2.ZERO
+	grounded = false
+	health = max_health
+	stamina = max_stamina
+	boost_time_remaining = 0.0
+	collision_layer = layers.x
+	collision_mask = layers.y
+	interaction_area.monitoring = true
+	combat.cancel_attack()
+	_cancel_interaction_animation()
+	sprite.position = sprite_rest_position
+	sprite.rotation = 0.0
+	sprite.skew = 0.0
+	sprite.modulate = Color.WHITE
+	sprite.play(&"idle")
 
 func _item_quantities() -> Dictionary:
 	var quantities := {}

@@ -31,17 +31,24 @@ func _ready() -> void:
 	$Machines/WindRibbon.hide()
 
 func _physics_process(delta: float) -> void:
-	var can_move := not complete and reaction_caption.is_empty() and not restarting_after_death
+	if restarting_after_death:
+		return
+	var can_move := not complete and reaction_caption.is_empty()
 	human.is_active = active == human and can_move
 	ginger.is_active = active == ginger and can_move
 	var push := Vector2(human.movement_axis() * human.move_speed * delta, 0.0) if can_move else Vector2.ZERO
+	var pushing_crate := false
 	if active == human and not push.is_zero_approx():
 		var bump := human.move_and_collide(push, true)
-		if bump and bump.get_collider() == $Crate and $Crate.position.x + push.x >= 95.0 and $Crate.position.x + push.x <= 280.0:
-			$Crate.move_and_collide(push * 0.75)
+		if bump and bump.get_collider() == $Crate:
+			pushing_crate = bump.get_normal().x * signf(push.x) < -0.7
+			if $Crate.position.x + push.x >= 95.0 and $Crate.position.x + push.x <= 280.0:
+				$Crate.move_and_collide(push * 0.75)
 
 	for actor: CampaignActor in [human, ginger]:
-		actor.advance_movement(delta)
+		actor.advance_movement(delta, actor == human and pushing_crate)
+		if restarting_after_death:
+			return
 		if actor.position.y > 575.0:
 			actor.position = Vector2(84.0, 370.0)
 			if first_bridge_open and last_safe_x[actor] > 780.0:
@@ -54,11 +61,8 @@ func _physics_process(delta: float) -> void:
 			elif actor.position.x >= 825.0 and actor.position.x < 1410.0:
 				last_safe_x[actor] = 835.0
 
-	var camera: Camera2D = $Camera2D
-	var half_width := get_viewport_rect().size.x / (camera.zoom.x * 2.0)
 	var focus := reaction_focus if is_instance_valid(reaction_focus) else active
-	camera.position.x = clampf(focus.position.x, minf(half_width, 1100.0), maxf(2200.0 - half_width, 1100.0))
-	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
+	follow_campaign_camera(focus, 2200.0, delta)
 
 	if can_move and ((final_gate_open and $Exit.overlaps_body(active)) or $SideTrail.at_exit(active)):
 		complete = true

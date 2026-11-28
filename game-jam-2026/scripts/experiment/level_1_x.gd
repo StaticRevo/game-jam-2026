@@ -144,29 +144,31 @@ func _build_barrel() -> void:
 # --- Frame update --------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
-	var can_move := not complete and reaction_caption.is_empty() and not restarting_after_death
+	if restarting_after_death:
+		return
+	var can_move := not complete and reaction_caption.is_empty()
 	human.is_active = active == human and can_move
 	ginger.is_active = active == ginger and can_move
 	var push := Vector2(human.movement_axis() * human.move_speed * delta, 0.0) if can_move else Vector2.ZERO
+	var pushing_crate := false
 	if active == human and not push.is_zero_approx():
 		var bump := human.move_and_collide(push, true)
 		if bump and bump.get_collider() in [house_crate, garden_crate]:
 			var crate := bump.get_collider() as CharacterBody2D
+			pushing_crate = bump.get_normal().x * signf(push.x) < -0.7
 			var limits := Vector2(60, 455) if crate == house_crate else Vector2(684, 1030)
 			if crate.position.x + push.x >= limits.x and crate.position.x + push.x <= limits.y:
 				crate.move_and_collide(push * 0.75)
 
 	for actor: CampaignActor in [human, ginger]:
-		actor.advance_movement(delta)
+		actor.advance_movement(delta, actor == human and pushing_crate)
 		if actor.position.y > 560:
-			get_tree().reload_current_scene()
+			actor.die()
+		if restarting_after_death:
 			return
 
-	var camera: Camera2D = $Camera2D
-	var half_width := get_viewport_rect().size.x / (camera.zoom.x * 2.0)
 	var focus := reaction_focus if is_instance_valid(reaction_focus) else active
-	camera.position.x = clampf(focus.global_position.x, minf(half_width, 720.0), maxf(1440.0 - half_width, 720.0))
-	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
+	follow_campaign_camera(focus, 1440.0, delta)
 
 	if can_move and chain_b_done and $Exit.overlaps_body(active):
 		complete = true

@@ -55,8 +55,10 @@ func _ready() -> void:
 	$Crossing/Bridge.rotation = -PI / 2.0
 
 func _physics_process(delta: float) -> void:
+	if restarting_after_death:
+		return
 	message_seconds -= delta
-	var can_move := not complete and reaction_caption.is_empty() and not restarting_after_death
+	var can_move := not complete and reaction_caption.is_empty()
 	human.is_active = active == human and can_move
 	ginger.is_active = active == ginger and can_move
 	var push := Vector2(human.movement_axis() * human.move_speed * delta, 0.0) if can_move else Vector2.ZERO
@@ -68,14 +70,12 @@ func _physics_process(delta: float) -> void:
 	for actor: CampaignActor in [human, ginger]:
 		actor.advance_movement(delta)
 		if actor.position.y > 560:
-			get_tree().reload_current_scene()
+			actor.die()
+		if restarting_after_death:
 			return
 
-	var camera: Camera2D = $Camera2D
-	var half_width := get_viewport_rect().size.x / (camera.zoom.x * 2.0)
 	var focus := reaction_focus if is_instance_valid(reaction_focus) else active
-	camera.position.x = clampf(focus.position.x, minf(half_width, 965.0), maxf(1930.0 - half_width, 965.0))
-	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
+	follow_campaign_camera(focus, 1930.0, delta)
 
 	if can_move and ((boardwalk_open and $Exit.overlaps_body(active)) or $SideTrail.at_exit(active)):
 		complete = true

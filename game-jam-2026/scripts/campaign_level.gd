@@ -5,8 +5,11 @@ const CoinDrop = preload("res://scripts/coin_drop.gd")
 const GameMenu = preload("res://ui/game_menu.gd")
 const Settings = preload("res://ui/player_settings.gd")
 const ENTRY_BAG := &"campaign_entry_bag"
+const LEVEL_MUSIC = preload("res://assets/AssetsChris/Music/Level 1 music.ogg")
+const SPEED_MUSIC = preload("res://assets/AssetsChris/Music/Speed power up.ogg")
 
 @export_range(1, 99) var chapter_number := 1
+@export var keep_gameplay_camera_height := false
 ## Keys are persistent boolean objective properties on the level script.
 ## Enter the milestones in story order. Reaching the exit counts as the final step.
 @export var progression_milestones: Dictionary[StringName, String] = {}
@@ -17,6 +20,15 @@ const ENTRY_BAG := &"campaign_entry_bag"
 var puzzle_checkpoint: Array = []
 var coin_label := Label.new()
 var restarting_after_death := false
+var _game_menu: GameMenu
+var _music: AudioStreamPlayer
+var _level_music_position := 0.0
+var _spawn_collision: Dictionary[CampaignActor, Vector2i]
+var _safe_positions: Dictionary[CampaignActor, Vector2]
+var _checkpoint_positions: Dictionary[CampaignActor, Vector2]
+var _checkpoint_actor: CampaignActor
+var _checkpoint_progress: Dictionary
+var _checkpoint_name := "Chapter start"
 var _shown_caption := ""
 var _caption_tween: Tween
 ## Show, don't tell: when true, reactions play with camera beats and a "!" pop
@@ -31,6 +43,15 @@ var _base_zoom := Vector2.ZERO
 func setup_campaign() -> void:
 	# All three campaign banks end at this world-space height.
 	$Camera2D.limit_bottom = 458
+	if keep_gameplay_camera_height:
+		$Camera2D.position.y = _gameplay_camera_y($Camera2D)
+		$Camera2D.reset_smoothing()
+	_music = AudioStreamPlayer.new()
+	_music.name = "CampaignMusic"
+	_music.stream = LEVEL_MUSIC
+	_music.volume_db = -16.0
+	_music.autoplay = true
+	add_child(_music)
 	$HUD/Card/Rows/Help.toggled.connect(_toggle_controls)
 	for actor in [$Characters/Human, $Characters/Ginger]:
 		# The puzzle coordinates use body centers. The shared character scenes use feet.
@@ -44,6 +65,10 @@ func setup_campaign() -> void:
 		actor.interaction_area.position.y = 0.0
 		actor.set_physics_process(false)
 		actor.died.connect(_on_campaign_death)
+		_spawn_collision[actor] = Vector2i(actor.collision_layer, actor.collision_mask)
+		_safe_positions[actor] = actor.global_position
+	_checkpoint_positions = _safe_positions.duplicate()
+	_checkpoint_actor = $Characters/Human
 	$Characters/Human.is_active = true
 	for enemy in $Encounter.get_children():
 		if enemy.is_in_group(&"enemy"):
@@ -56,15 +81,15 @@ func setup_campaign() -> void:
 			rewind.register(body)
 	rewind.rewind_frame.connect(_restore_active)
 	rewind.rewind_finished.connect(_restore_active)
-	var menu := GameMenu.new()
-	menu.game = self
-	$HUD.add_child(menu)
+	_game_menu = GameMenu.new()
+	_game_menu.game = self
+	$HUD.add_child(_game_menu)
 	$Characters/Human.coins_changed.connect(_update_coin_label)
 	_update_coin_label($Characters/Human.coins)
 	$HUD/Card/Rows/Vitals.add_child(coin_label)
 	coin_label.add_theme_font_size_override("font_size", 12)
 	coin_label.modulate = Color("#ffd990")
-	$CatMerchant.shop_requested.connect(menu.show_potion_shop)
+	$CatMerchant.shop_requested.connect(_game_menu.show_potion_shop)
 	var entry: Dictionary = get_tree().get_meta(ENTRY_BAG, {})
 	if scene_file_path == entry.get("scene", ""):
 		$Characters/Human.inventory.assign(entry.items)
@@ -216,31 +241,96 @@ func _restore_active() -> void:
 		set("active", $Characters/Ginger if $Characters/Ginger.is_active else $Characters/Human)
 		$Camera2D.position.x = get("active").position.x
 
+func follow_campaign_camera(focus: Node2D, level_width: float, delta: float) -> void:
+	var camera := $Camera2D as Camera2D
+	var half_width := get_viewport_rect().size.x / (camera.zoom.x * 2.0)
+	var midpoint := level_width * 0.5
+	camera.position.x = clampf(focus.position.x, minf(half_width, midpoint), maxf(level_width - half_width, midpoint))
+	if keep_gameplay_camera_height and not is_instance_valid(get("reaction_focus")):
+		camera.position.y = _gameplay_camera_y(camera)
+		return
+	var target_y := focus.global_position.y - 50.0
+	if focus == $Characters/Ginger and not $Characters/Ginger.grounded:
+		# Don't pull the parallax with every jump. Follow longer climbs and falls.
+		const JUMP_DEAD_ZONE := 82.0
+		const FALL_DEAD_ZONE := 35.0
+		target_y = clampf(camera.position.y, target_y - FALL_DEAD_ZONE, target_y + JUMP_DEAD_ZONE)
+	camera.position.y = lerpf(camera.position.y, target_y, 1.0 - exp(-12.0 * delta))
+
+func _gameplay_camera_y(camera: Camera2D) -> float:
+	return camera.limit_bottom - get_viewport_rect().size.y / (2.0 * camera.zoom.y)
+
 func sync_campaign_state(flags: Array) -> void:
+	_update_campaign_music()
 	var busy: bool = get("complete") or not str(get("reaction_caption")).is_empty() or restarting_after_death
 	if busy != rewind.recording_suspended or flags != puzzle_checkpoint:
 		rewind.checkpoint()
 		puzzle_checkpoint = flags
 	rewind.recording_suspended = busy
+	if not busy:
+		_update_respawn_checkpoint()
 	for enemy in $Encounter.get_children():
 		if enemy.is_in_group(&"enemy"):
 			enemy.set_physics_process(not busy)
+
+func _update_campaign_music() -> void:
+	var speed_active: bool = $Characters/Human.speed_potion_time > 0.0 or $Characters/Ginger.speed_potion_time > 0.0
+	if speed_active and _music.stream == LEVEL_MUSIC:
+		_level_music_position = _music.get_playback_position()
+		_music.stream = SPEED_MUSIC
+		_music.play()
+	elif not speed_active and _music.stream == SPEED_MUSIC:
+		_music.stream = LEVEL_MUSIC
+		_music.play(_level_music_position)
+
+func _update_respawn_checkpoint() -> void:
+	# Keep puzzle and inventory progress. Save only safe places to put the party back.
+	for actor: CampaignActor in _safe_positions:
+		if not actor.grounded:
+			continue
+		for index in actor.get_slide_collision_count():
+			var contact := actor.get_slide_collision(index)
+			if contact.get_normal().y < -0.7 and contact.get_collider() is StaticBody2D:
+				_safe_positions[actor] = actor.global_position
+				break
+
+	var label := ""
+	for flag in progression_milestones:
+		if get(flag) == true and not _checkpoint_progress.has(flag):
+			_checkpoint_progress[flag] = true
+			label = progression_milestones[flag]
+	if label.is_empty():
+		return
+
+	_checkpoint_positions = _safe_positions.duplicate()
+	_checkpoint_actor = get("active")
+	_checkpoint_name = label
 
 func _on_campaign_death(_actor: CharacterBody2D) -> void:
 	if restarting_after_death:
 		return
 	restarting_after_death = true
 	_update_hud_presentation("")
-	var notice := Label.new()
-	notice.text = "Partner down. Restarting the puzzle…"
-	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	notice.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	notice.theme_type_variation = &"HeadingLabel"
-	notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	$HUD/StoryLayer.add_child(notice)
-	notice.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	await get_tree().create_timer(1.1, false).timeout
-	restart_level()
+	_game_menu.show_death_screen.call_deferred(_checkpoint_name, _retry_checkpoint)
+
+func _retry_checkpoint() -> void:
+	for actor: CampaignActor in _checkpoint_positions:
+		actor.respawn_at(_checkpoint_positions[actor], _spawn_collision[actor])
+		actor.is_active = actor == _checkpoint_actor
+	_safe_positions = _checkpoint_positions.duplicate()
+	set("active", _checkpoint_actor)
+	var camera := $Camera2D as Camera2D
+	camera.global_position = _checkpoint_actor.global_position + Vector2(0.0, -50.0)
+	if keep_gameplay_camera_height:
+		camera.position.y = _gameplay_camera_y(camera)
+	camera.reset_smoothing()
+	camera.force_update_scroll()
+	rewind.reset_after_respawn()
+	restarting_after_death = false
+	var caption: String = get("reaction_caption")
+	_update_hud_presentation(caption)
+	if caption.is_empty():
+		_set_gameplay_hud(true)
 
 
 ## Letterbox bars and a gentle zoom while a chain reaction plays.

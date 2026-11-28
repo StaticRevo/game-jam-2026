@@ -5,3 +5,7 @@
 
 [node name="Level1" instance=ExtResource("base")]
 script = ExtResource("experiment")
+progression_milestones = Dictionary[StringName, String]({
+&"chain_a_done": "Shelf lowered",
+&"chain_b_done": "Log bridge ready"
+})
