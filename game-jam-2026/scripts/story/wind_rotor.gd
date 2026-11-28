@@ -1,7 +1,7 @@
 extends Node2D
 ## Level 3 wind rotor: a little windmill instead of a lone cog.
-## When Ginger releases the wedge, gusts of wind (the old blue bar) blow
-## out of the wall vent into the sails, the windmill spins up, and its
+## When Ginger releases the wedge, the pennant flies up and gusts of wind
+## blow out of the wall vent into the sails, the windmill spins up, and its
 ## rope winds in to lift the first bridge.
 
 const STREAKS := 6
@@ -11,7 +11,7 @@ const WIND := Color(0.75, 0.9, 0.95, 1)
 
 var level: Node
 var rotor: Node2D
-var ribbon: Polygon2D
+var ribbon: Node2D
 var bridge: Node2D
 var rope: Line2D
 var streaks: Array[Line2D] = []
@@ -24,8 +24,6 @@ func setup(owner_level: Node) -> void:
 	ribbon = level.get_node("Machines/WindRibbon")
 	bridge = level.get_node("Machines/FirstBridge")
 	_build_windmill()
-	# The blue bar is now an invisible marker; the gusts show the wind instead.
-	ribbon.self_modulate.a = 0.0
 	var machines := rotor.get_parent()
 	rope = Line2D.new()
 	rope.name = "RotorRope"

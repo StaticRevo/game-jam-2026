@@ -6,6 +6,7 @@ const ARRIVAL := 4.5
 const DOG = preload("res://assets/sprites/level_1/dog.png")
 const MOUSE = preload("res://assets/sprites/level_1/mouse.png")
 const OWL = preload("res://scripts/story_owl.gd")
+const SKY = preload("res://scenes/backgrounds/level_3_sky_ruins_parallax.tscn")
 
 ## Three endings, decided by everything you did in the whole game.
 const ENDINGS := {
@@ -20,6 +21,7 @@ var ginger: AnimatedSprite2D
 var ending := "home"
 var guests: Array[Node2D] = []
 var guest_spots: Array[Vector2] = []
+var sky: CanvasLayer
 
 ## Kind choices minus unkind ones, across Levels 1 and 2.
 static func kindness() -> int:
@@ -43,6 +45,11 @@ func _ready() -> void:
 	human = walking_sprite(HUMAN, "walk")
 	ginger = walking_sprite(GINGER, "run")
 	ending = ending_for(kindness())
+	# Same sunset sky as the Sky Ruins (Level 3), drifting slowly behind the house.
+	sky = SKY.instantiate()
+	add_child(sky)
+	if ending == "empty":
+		sky.get_node("Display").modulate = Color(0.42, 0.45, 0.6)  # grey, rainy evening
 	# The animals you helped are already waiting at the house.
 	if StoryState.happens("dog_follows"):
 		_add_guest(_still(DOG), Vector2(-52, -10))
@@ -85,7 +92,7 @@ func _process(delta: float) -> void:
 	var doorstep := Vector2(size.x * 0.62, size.y * 0.64)
 	human.scale = Vector2.ONE * unit * 1.6
 	ginger.scale = Vector2.ONE * unit
-	human.position = doorstep + Vector2(lerpf(-191, -13, progress), -12) * unit
+	human.position = doorstep + Vector2(lerpf(-191, -25, progress), -20) * unit
 	ginger.position = doorstep + Vector2(lerpf(-164, 4, minf(progress * 1.12, 1)), -11) * unit
 	for i in guests.size():
 		var guest := guests[i]
@@ -99,11 +106,10 @@ func _process(delta: float) -> void:
 		$Caption/Margin/Rows/Story.text = "%s\n%s" % ENDINGS[ending]
 		$Caption/Margin/Rows/Continue.show()
 		$Caption/Margin/Rows/Continue.grab_focus()
+	sky.present(Vector2(elapsed * 14.0, 0.0), Vector2.ONE, size, 1.0)
 	queue_redraw()
 
 func _draw() -> void:
-	var sky := {"full": Color("#7a7fb0"), "home": Color("#686e99"), "empty": Color("#3f4259")}[ending] as Color
-	draw_rect(Rect2(Vector2.ZERO, size), sky)
 	if ending == "empty":
 		for i in 40:
 			var rx := fposmod(i * 37.0 + elapsed * 40.0, size.x)
@@ -111,12 +117,6 @@ func _draw() -> void:
 			draw_line(Vector2(rx, ry), Vector2(rx - 3, ry + 12), Color(0.75, 0.8, 0.95, 0.35), 1.0)
 	var unit := minf(size.x / 480, size.y / 270)
 	draw_set_transform(Vector2(size.x * 0.62, size.y * 0.64), 0, Vector2.ONE * unit)
-	draw_circle(Vector2(-105,-96), 22, Color("#ffe1ac"))
-	for i in 12:
-		var x := fposmod(i * 61.0 + elapsed * 2, 590) - 345
-		var y := -105 + i * 23 % 140
-		draw_rect(Rect2(x,y,49,3), Color("#bbadbb"))
-		draw_rect(Rect2(x+8,y-3,24,3), Color("#bbadbb"))
 	for i in 5:
 		var x := -205 + i * 45
 		draw_rect(Rect2(x,-26,8,26), Color("#767588"))
