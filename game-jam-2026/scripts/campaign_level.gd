@@ -31,8 +31,7 @@ var _checkpoint_progress: Dictionary
 var _checkpoint_name := "Chapter start"
 var _shown_caption := ""
 var _caption_tween: Tween
-## Show, don't tell: when true, reactions play with camera beats and a "!" pop
-## instead of the caption box. The caption text is still kept for reference.
+## Adds a camera beat and butterfly trail to the reaction caption.
 var silent_reactions := false
 var _cinematic := false
 var _cine_tween: Tween
@@ -120,6 +119,40 @@ func _toggle_controls(expanded: bool) -> void:
 	$HUD/Card/Rows/Controls.visible = expanded
 	$HUD/Card/Rows/Help.text = "Hide controls" if expanded else "Show controls"
 
+var waiting_at_exit := ""
+
+func party_at_exit(main_open: bool, side_exit: Node = null) -> bool:
+	var human := $Characters/Human as CampaignActor
+	var ginger := $Characters/Ginger as CampaignActor
+	var human_ready: bool = (main_open and human.is_on_floor() and $Exit.overlaps_body(human)) or (side_exit != null and side_exit.at_exit(human))
+	var cat_ready: bool = (main_open and ginger.is_on_floor() and $Exit.overlaps_body(ginger)) or (side_exit != null and side_exit.at_exit(ginger))
+	waiting_at_exit = ""
+	if human_ready != cat_ready:
+		waiting_at_exit = "Bring Ginger to the exit." if human_ready else "Bring the human to the exit."
+	return human_ready and cat_ready
+
+func run_offscreen() -> void:
+	set("complete", true)
+	set_physics_process(false)
+	rewind.lock_for_attempt()
+	_set_gameplay_hud(false)
+	$Encounter.process_mode = Node.PROCESS_MODE_DISABLED
+	var camera := $Camera2D as Camera2D
+	camera.reset_smoothing()
+	camera.force_update_scroll()
+	var right_edge := get_canvas_transform().affine_inverse() * get_viewport_rect().end
+	var run := create_tween().set_parallel()
+	for actor: CampaignActor in [$Characters/Human, $Characters/Ginger]:
+		actor.is_active = false
+		actor.velocity = Vector2.ZERO
+		actor.collision_layer = 0
+		actor.sprite.flip_h = false
+		actor.sprite.play(&"run" if actor.sprite.sprite_frames.has_animation(&"run") else actor.move_animation)
+		var speed := 115.0 if actor == $Characters/Human else 145.0
+		var destination := right_edge.x + 40.0
+		run.tween_property(actor, "global_position:x", destination, maxf(0.1, (destination - actor.global_position.x) / speed))
+	await run.finished
+
 func finish_after_pause(next_scene: String) -> void:
 	await create_tween().tween_interval(2.25).finished
 	continue_campaign(next_scene)
@@ -132,8 +165,6 @@ func present_reaction(caption: String, subject: Node2D) -> void:
 	set("reaction_focus", subject)
 	_update_hud_presentation(caption)
 	if silent_reactions:
-		# Show, don't tell: a butterfly carries the cause to its effect,
-		# the effect flashes and a "!" pops, then the animation does the talking.
 		var from: Node2D = _last_subject if is_instance_valid(_last_subject) else get("active")
 		_last_subject = subject
 		if from != subject:
@@ -141,7 +172,7 @@ func present_reaction(caption: String, subject: Node2D) -> void:
 			await create_tween().tween_interval(0.4).finished
 		ReactionJuice.flash(self, subject, 0.35)
 		StoryFX.exclaim(subject)
-		await create_tween().tween_interval(0.4).finished
+		await create_tween().tween_interval(clampf(caption.split(" ", false).size() / 5.0, 1.2, 3.0)).finished
 		return
 	# Hold the camera on the cause before its animation reveals the effect.
 	var reading_time := clampf(caption.split(" ", false).size() / 5.0, 1.0, 3.0)
@@ -173,10 +204,7 @@ func _set_gameplay_hud(shown: bool) -> void:
 func _update_hud_presentation(caption: String) -> void:
 	var box := $HUD/StoryLayer/ReactionBox as PanelContainer
 	if silent_reactions and not restarting_after_death:
-		box.hide()
-		_set_gameplay_hud(caption.is_empty())
 		_set_cinematic(not caption.is_empty())
-		return
 	if restarting_after_death:
 		if _caption_tween != null:
 			_caption_tween.kill()
@@ -224,6 +252,8 @@ func puzzle_interaction_prompt() -> Dictionary:
 	return {}
 
 func campaign_objective(actor: CharacterBody2D, objective: String) -> String:
+	if not waiting_at_exit.is_empty():
+		return waiting_at_exit
 	if has_node("SideTrail") and $SideTrail.on_trail(actor):
 		return $SideTrail.destination_hint()
 	return objective

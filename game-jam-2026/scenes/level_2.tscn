@@ -1,22 +1,14 @@
-[gd_scene format=3 uid="uid://dirravn31ou33"]
-
-[ext_resource type="PackedScene" path="res://scenes/backgrounds/level_2_forest_transition.tscn" id="swamp_parallax"]
-[ext_resource type="Theme" path="res://ui/world_sign_theme.tres" id="sign_theme"]
-[ext_resource type="Script" path="res://scripts/story/level_2_choices.gd" id="story_choices"]
-
-[ext_resource type="Texture2D" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
-
-[ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
-
-[ext_resource type="PackedScene" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
+[gd_scene format=4 uid="uid://dirravn31ou33"]
 
 [ext_resource type="Texture2D" uid="uid://j1ifuxwr3jxb" path="res://assets/sprites/level_2/amber.png" id="amber"]
 [ext_resource type="PackedScene" uid="uid://d1pvqyelaaw66" path="res://scenes/characters/cat.tscn" id="campaign_cat"]
+[ext_resource type="PackedScene" uid="uid://bvqqtlhv2hykw" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
 [ext_resource type="PackedScene" uid="uid://mw3sutpmakye" path="res://scenes/rewind/rewind_manager.tscn" id="campaign_rewind"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/slime_green.tscn" id="campaign_slime_green"]
+[ext_resource type="PackedScene" uid="uid://dqw01yaex7l1e" path="res://scenes/enemies/slime_green.tscn" id="campaign_slime_green"]
 [ext_resource type="PackedScene" uid="uid://bg6bia8sng8y7" path="res://scenes/enemies/slime_purple.tscn" id="campaign_slime_purple"]
-[ext_resource type="PackedScene" path="res://scenes/characters/soldier.tscn" id="campaign_soldier"]
+[ext_resource type="PackedScene" uid="uid://co16dt04am7qk" path="res://scenes/characters/soldier.tscn" id="campaign_soldier"]
 [ext_resource type="PackedScene" path="res://scenes/weapons/bow.tscn" id="campaign_weapon"]
+[ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 [ext_resource type="Texture2D" uid="uid://c7ygndjrtu4ia" path="res://assets/sprites/level_2/exit_sign.png" id="exit_sign"]
 [ext_resource type="Texture2D" uid="uid://x6ymtw48xtc2" path="res://assets/sprites/level_2/fairy.png" id="fairy"]
 [ext_resource type="Texture2D" uid="uid://cv60coq08vodw" path="res://assets/sprites/level_2/fern.png" id="fern"]
@@ -26,9 +18,13 @@
 [ext_resource type="Script" uid="uid://nmu5w1gucn4w" path="res://scripts/level_2.gd" id="logic"]
 [ext_resource type="Texture2D" uid="uid://3vo4khpvjrs1" path="res://assets/sprites/level_2/logs.png" id="logs"]
 [ext_resource type="Texture2D" uid="uid://bqwfox8o2lwec" path="res://assets/sprites/level_2/mouse.png" id="mouse"]
+[ext_resource type="Texture2D" uid="uid://6vtdodmv6txg" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
 [ext_resource type="Script" uid="uid://bfrkafovei485" path="res://scripts/level_platforming.gd" id="platforming_fix"]
+[ext_resource type="Theme" uid="uid://b7cprhc7jne8p" path="res://ui/world_sign_theme.tres" id="sign_theme"]
 [ext_resource type="Texture2D" uid="uid://b6823ssl3ug47" path="res://assets/sprites/level_2/stone.png" id="stone"]
-[ext_resource type="Script" path="res://scripts/coin_drop.gd" id="supply"]
+[ext_resource type="Script" uid="uid://c4usski7m8w6n" path="res://scripts/story/level_2_choices.gd" id="story_choices"]
+[ext_resource type="Script" uid="uid://hngb8bctn46m" path="res://scripts/coin_drop.gd" id="supply"]
+[ext_resource type="PackedScene" path="res://scenes/backgrounds/level_2_forest_transition.tscn" id="swamp_parallax"]
 [ext_resource type="Texture2D" uid="uid://ojghl8tj3g6l" path="res://assets/sprites/level_2/teal.png" id="teal"]
 [ext_resource type="Texture2D" uid="uid://b1dkym0e7ud6c" path="res://assets/sprites/level_2/violet.png" id="violet"]
 [ext_resource type="Texture2D" uid="uid://ctl36o4c3ifkn" path="res://assets/sprites/level_2/wheel.png" id="wheel"]
@@ -78,30 +74,31 @@ size = Vector2(24, 6)
 [sub_resource type="RectangleShape2D" id="Lift2"]
 size = Vector2(40, 8)
 
-[sub_resource type="RectangleShape2D" id="SwampLog"]
-size = Vector2(25, 6)
-
 [sub_resource type="RectangleShape2D" id="Runoff0"]
 size = Vector2(64, 6)
+
+[sub_resource type="RectangleShape2D" id="SwampLog"]
+size = Vector2(25, 6)
 
 [sub_resource type="RectangleShape2D" id="Runoff1"]
 size = Vector2(60, 6)
 
 [sub_resource type="AudioStreamWAV" id="MushroomTone"]
-format = 0
-mix_rate = 16000
 data = PackedByteArray("AAAAAQEBAgMDBAUFBgYHBwcHBgYFBAMCAP/9+/r49vXz8vHw7+/u7+/w8fP19/n8/wIFCAsOEBMVFxkaGxwcGxoZFxQSDgsHA//79vLu6ufj4d/e3d3d3uDi5ejr7/P3/AAFCQ0RFRgbHR8hIiIiIR8eGxgVEQ4JBQH9+PTw7enn5OLh4N/f4OHj5ejr7vL2+v4CBgoOEhUYGhweHyAgHx4cGhgVEg4LBwP/+/fz8Ozq5+Xj4uLi4uPk5ujr7vH1+fwABAgLDxIVFxobHB0dHRwbGRcVEg8MCAQB/fn28u/s6ujm5eTk5OTm5+nr7vH09/v+AgYJDA8SFRcZGhsbGxsaGBcVEg8MCQYC//v49fLv7erp5+bm5ubn6Ors7vHz9vr9AAQHCg0QEhQWGBkZGRkYFxYUEhANCgcEAP369/Tx7+3r6ujo6Ojo6ers7vDz9vn8/wIFCAsNEBIUFRYXGBgXFhUUEhANCwgFAv/8+fb08e/t7Ovq6enq6uvt7vDz9fj7/QADBgkLDhASExQVFhYWFRQTERANCwkGAwD++/j28/Hv7u3s6+vr6+zt7/Hz9ff6/P8CBAcJDA4QERITFBQUFBMSEQ8NCwkHBAL//Pr49fPx8O7t7ezs7e3u7/Hz9ff5+/4AAwUICgwODxESEhMTExIREA8NDAkHBQMA/vv59/Xz8vDv7u7u7u7v8PHz9Pb4+/3/AgQGCAoMDg8QERESEhEREA8NDAoIBgQB//37+ff18/Lx8O/v7+/w8fLz9Pb4+vz+AAMFBwkKDA0ODxAQEBAQDw4NCwoIBgQCAP78+vj29fTy8fHw8PDx8fLz9fb4+vv9/wEDBQcJCgwNDg8PDw8PDg4NCwoIBwUDAf/9+/r49vX08/Ly8fHy8vP09fb4+fv9/wACBAYHCQoLDA0ODg4ODg0MCwoJBwUEAgD+/Pv5+Pb19PPz8vLy8/P09fb3+fr8/gABAwUGCAkKCwwNDQ0NDQwMCwoJBwYEAwH//vz6+fj29fX09PPz9PT19fb3+fr8/f8AAgQFBggJCgsLDAwMDAwLCgoJBwYFAwIA/v37+vn49/b19fT09PX19vf4+fr7/f4AAQMEBQcICQoKCwsLCwsLCgkIBwYFBAIB//78+/r5+Pf29vX19fX29vf4+fr7/P7/AAIDBAYHCAkJCgoLCwoKCgkIBwYFBAMBAP/9/Pv6+fj39/b29vb29/f4+fr7/P3+AAECBAUGBwgICQkKCgoKCQkIBwYFBAMCAf/+/fz7+vn49/f39/f39/f4+fr7/P3+/wACAwQFBgcHCAkJCQkJCQgIBwYFBAMCAQD//v38+/r5+Pj39/f39/j4+fr7+/3+/wABAgMEBQYHBwgICAkICAgIBwYFBQQDAgD//v38+/v6+fn4+Pj4+Pj5+fr7+/z9/v8AAQIDBAUGBgcHCAgICAgHBwYFBQQDAgEA//79/Pv7+vn5+fj4+Pn5+fr7+/z9/v8AAQIDBAQFBgYHBwcHBwcHBgYFBQQDAgEA///+/fz7+/r6+fn5+fn5+vr7+/z9/v//AAECAwQEBQYGBgcHBwcHBgYFBQQDAgIBAP/+/f38+/v6+vr5+fn6+vr7+/z9/f7/AAECAgMEBAUFBgYGBgYGBgYFBQQDAwIBAP///v38/Pv7+vr6+vr6+vv7+/z9/f7/AAABAgMDBAQFBQYGBgYGBgUFBQQDAwIBAQD//v79/Pz7+/v6+vr6+vv7+/z9/f7+/wABAQIDAwQEBQUFBQYFBQUFBAQDAwICAQAA//7+/fz8/Pv7+/v7+/v7/Pz9/f7+/wAAAQICAwMEBAUFBQUFBQUFBAQDAwICAQEA///+/f38/Pz7+/v7+/v7/Pz9/f7+//8AAQECAgMDBAQEBQUFBQUEBAQDAwICAQEAAP/+/v39/Pz8/Pv7+/z8/Pz9/f3+//8AAAEBAgIDAwQEBAQEBAQEBAQDAwMCAgEAAP///v79/f38/Pz8/Pz8/Pz9/f3+/v//AAEBAgIDAwMEBAQEBAQEBAQDAwMCAgEBAAD///7+/f39/Pz8/Pz8/Pz9/f3+/v//AAABAQICAwMDAwQEBAQEBAMDAwMCAgEBAAD///7+/v39/f38/Pz8/P39/f3+/v//AAAAAQECAgMDAwMDBAQEAwMDAwMCAgEBAQAA///+/v79/f39/f39/f39/f3+/v///wAAAQEBAgICAwMDAwMDAwMDAwMCAgIBAQAA/////v7+/f39/f39/f39/f7+/v7//wAAAAEBAgICAgMDAwMDAwMDAwICAgIBAQAAAP////7+/v39/f39/f39/f7+/v7///8AAAEBAQICAgIDAwMDAwMDAwICAgIBAQEAAAD////+/v7+/f39/f39/f7+/v7///8AAAABAQECAgICAgMDAwMDAgICAgIBAQEAAAD////+/v7+/v79/f39/v7+/v7///8AAAABAQEBAgICAgICAgICAgICAgIBAQEBAAAA/////v7+/v7+/v7+/v7+/v7/////AAAAAQEBAQICAgICAgICAgICAgIBAQEBAAAA//////7+/v7+/v7+/v7+/v7/////AAAAAAEBAQECAgICAgICAgICAgIBAQEBAAAAAP/////+/v7+/v7+/v7+/v7/////AAAAAAEBAQEBAgICAgICAgICAgIBAQEBAQAAAAD//////v7+/v7+/v7+/v7//////wAAAAABAQEBAQICAgICAgICAgIBAQEBAQAAAAD////////+/v7+/v7+/v7//////wAAAAAAAQEBAQECAgICAgICAgEBAQEBAQAAAAAA/////////v7+/v7+/v///////wAAAAAAAQEBAQEBAQICAgICAgEBAQEBAQEAAAAAAP/////////+/v7+//////////8AAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAP////////////////////////8AAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAD///////////////////////8AAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAA////////////////////////AAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAA////////////////////////AAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAP//////////////////////AAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAD/////////////////////AAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAA////////////////////AAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAP//////////////////AAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAD/////////////////AAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAA////////////////AAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAP//////////////AAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAD/////////////AAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAA////////////AAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAP////////8AAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAA/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==")
+mix_rate = 16000
 
 [node name="Level2" type="Node2D" unique_id=386521954]
 texture_filter = 1
 script = ExtResource("logic")
 chapter_number = 2
 progression_milestones = Dictionary[StringName, String]({
-&"bridge_open": "Swamp bridge ready",
-&"boardwalk_open": "Boardwalk opened"
+&"boardwalk_open": "Boardwalk opened",
+&"bridge_open": "Swamp bridge ready"
 })
 
-[node name="ForestParallax" parent="." instance=ExtResource("swamp_parallax")]
+[node name="ForestParallax" parent="." unique_id=1329905845 instance=ExtResource("swamp_parallax")]
+process_mode = 3
+process_priority = 1110
 
 [node name="Scenery" type="Node2D" parent="." unique_id=1100228706]
 z_index = -2
@@ -162,56 +159,52 @@ color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-15, -1, 15, -1, 15, 1, -15, 1)
 
 [node name="StartingSign" type="Label" parent="Scenery" unique_id=1705984259]
-mouse_filter = 2
+z_index = 3
+z_as_relative = false
 offset_left = 19.5
-offset_top = 305
-text = "Deepwood Swamp"
+offset_top = 305.0
 offset_right = 170.5
-offset_bottom = 325
+offset_bottom = 325.0
+theme = ExtResource("sign_theme")
+text = "Deepwood Swamp"
 horizontal_alignment = 1
 vertical_alignment = 1
-theme = ExtResource("sign_theme")
-z_as_relative = false
-z_index = 3
 
 [node name="Relief" type="Label" parent="Scenery" unique_id=124189389]
-mouse_filter = 2
-offset_left = 106
-offset_top = 336
+z_index = 3
+z_as_relative = false
+offset_left = 106.0
+offset_top = 336.0
+offset_right = 198.0
+offset_bottom = 358.0
+theme = ExtResource("sign_theme")
 text = "Melody stone"
-offset_right = 198
-offset_bottom = 358
 horizontal_alignment = 1
 vertical_alignment = 1
-theme = ExtResource("sign_theme")
-z_as_relative = false
-z_index = 3
 
 [node name="PedalSign" type="Label" parent="Scenery" unique_id=494228214]
-mouse_filter = 2
-offset_left = 399
-offset_top = 319
-text = "Human pedal"
-offset_right = 511
-offset_bottom = 339
+z_index = 3
+z_as_relative = false
+offset_left = 399.0
+offset_top = 319.0
+offset_right = 511.0
+offset_bottom = 339.0
+theme = ExtResource("sign_theme")
+text = "Orange button"
 horizontal_alignment = 1
 vertical_alignment = 1
-theme = ExtResource("sign_theme")
-z_as_relative = false
-z_index = 3
 
 [node name="RootSign" type="Label" parent="Scenery" unique_id=677808580]
-mouse_filter = 2
-offset_left = 521
-offset_top = 319
+z_index = 3
+z_as_relative = false
+offset_left = 521.0
+offset_top = 319.0
+offset_right = 641.0
+offset_bottom = 339.0
+theme = ExtResource("sign_theme")
 text = "Mouse tunnel"
-offset_right = 641
-offset_bottom = 339
 horizontal_alignment = 1
 vertical_alignment = 1
-theme = ExtResource("sign_theme")
-z_as_relative = false
-z_index = 3
 
 [node name="Terrain" type="Node2D" parent="." unique_id=1166110306]
 
@@ -268,7 +261,7 @@ texture = ExtResource("ground")
 region_enabled = true
 region_rect = Rect2(0, 0, 74, 32)
 
-[node name="CatMerchant" parent="." instance=ExtResource("cat_shop")]
+[node name="CatMerchant" parent="." unique_id=901526365 instance=ExtResource("cat_shop")]
 position = Vector2(1150, 418)
 
 [node name="Characters" type="Node2D" parent="." unique_id=408732512]
@@ -320,8 +313,12 @@ texture = ExtResource("teal")
 
 [node name="Pedal" type="Polygon2D" parent="Crossing" unique_id=1428491458]
 position = Vector2(458, 416)
-color = Color(0.79, 0.47, 0.29, 1)
-polygon = PackedVector2Array(-18.5, -2, 18.5, -2, 18.5, 2, -18.5, 2)
+color = Color(0.22, 0.18, 0.17, 1)
+polygon = PackedVector2Array(-13, -2, -10, -5, 10, -5, 13, -2, 13, 2, -13, 2)
+
+[node name="Cap" type="Polygon2D" parent="Crossing/Pedal" unique_id=1619087171]
+color = Color(1, 0.48, 0.12, 1)
+polygon = PackedVector2Array(-9, -5, -9, -9, -6, -12, 6, -12, 9, -9, 9, -5)
 
 [node name="Mouse" type="Sprite2D" parent="Crossing" unique_id=35917208]
 position = Vector2(581, 411.75)
@@ -471,56 +468,63 @@ position = Vector2(1384, 310)
 texture = ExtResource("stone")
 
 [node name="WheelSign" type="Label" parent="Sluice" unique_id=1893578179]
-mouse_filter = 2
-offset_left = 899
-offset_top = 346
+z_index = 3
+z_as_relative = false
+offset_left = 899.0
+offset_top = 346.0
+offset_right = 1011.0
+offset_bottom = 366.0
+theme = ExtResource("sign_theme")
 text = "Water wheel"
-offset_right = 1011
-offset_bottom = 366
 horizontal_alignment = 1
 vertical_alignment = 1
-theme = ExtResource("sign_theme")
-z_as_relative = false
-z_index = 3
 
 [node name="RootMark" type="Label" parent="Sluice" unique_id=2035395472]
-mouse_filter = 2
-offset_left = 1029
-offset_top = 346
+z_index = 3
+z_as_relative = false
+offset_left = 1029.0
+offset_top = 346.0
+offset_right = 1129.0
+offset_bottom = 366.0
+theme = ExtResource("sign_theme")
 text = "Mouse hole"
-offset_right = 1129
-offset_bottom = 366
 horizontal_alignment = 1
 vertical_alignment = 1
-theme = ExtResource("sign_theme")
-z_as_relative = false
-z_index = 3
 
 [node name="CanopyMark" type="Label" parent="Sluice" unique_id=1603431283]
-mouse_filter = 2
+z_index = 3
+z_as_relative = false
 offset_left = 1249.5
-offset_top = 225
-text = "Tree ledge"
+offset_top = 225.0
 offset_right = 1354.5
-offset_bottom = 245
+offset_bottom = 245.0
+theme = ExtResource("sign_theme")
+text = "Tree ledge"
 horizontal_alignment = 1
 vertical_alignment = 1
-theme = ExtResource("sign_theme")
-z_as_relative = false
-z_index = 3
 
 [node name="TrailMark" type="Label" parent="Sluice" unique_id=808393517]
-mouse_filter = 2
-offset_left = 1769
-offset_top = 335
+z_index = 3
+z_as_relative = false
+offset_left = 1769.0
+offset_top = 335.0
+offset_right = 1881.0
+offset_bottom = 355.0
+theme = ExtResource("sign_theme")
 text = "Forest trail"
-offset_right = 1881
-offset_bottom = 355
 horizontal_alignment = 1
 vertical_alignment = 1
-theme = ExtResource("sign_theme")
-z_as_relative = false
-z_index = 3
+
+[node name="Beam" type="Line2D" parent="Sluice" unique_id=875886940]
+z_index = -1
+points = PackedVector2Array(1404, 418, 1404, 272, 1384, 272)
+width = 5.0
+default_color = Color(0.45, 0.33, 0.24, 1)
+
+[node name="Rope" type="Line2D" parent="Sluice" unique_id=585566019]
+points = PackedVector2Array(1367, 410, 1381, 272, 1384, 272, 1384, 301)
+width = 2.0
+default_color = Color(0.77, 0.65, 0.42, 1)
 
 [node name="CanopyScenery" type="Node2D" parent="." unique_id=1675847984]
 z_index = -1
@@ -964,11 +968,11 @@ color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
 [node name="Lift1" type="AnimatableBody2D" parent="Platforming" unique_id=996779152 groups=["level_floaters"]]
-metadata/crossing = 1
-collision_layer = 0
 visible = false
 position = Vector2(660, 405)
+collision_layer = 0
 collision_mask = 0
+metadata/crossing = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift1" unique_id=2077680958]
 shape = SubResource("Lift1")
@@ -977,8 +981,8 @@ one_way_collision = true
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift1" unique_id=535063711]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift1" unique_id=1532286434]
 visible = false
@@ -1005,11 +1009,11 @@ color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
 [node name="Lift2" type="AnimatableBody2D" parent="Platforming" unique_id=1605274582 groups=["level_floaters"]]
-metadata/crossing = 1
-collision_layer = 0
 visible = false
 position = Vector2(723, 392)
+collision_layer = 0
 collision_mask = 0
+metadata/crossing = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift2" unique_id=1009948308]
 shape = SubResource("Lift2")
@@ -1018,13 +1022,207 @@ one_way_collision = true
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift2" unique_id=538440716]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift2" unique_id=1677929395]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Spikes3" type="Area2D" parent="Platforming" unique_id=404635817]
+position = Vector2(1630, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 1598.0
+metadata/right_safe_x = 1662.0
+
+[node name="Spikes4" type="Area2D" parent="Platforming" unique_id=177804079]
+position = Vector2(1769, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 1737.0
+metadata/right_safe_x = 1801.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes4" unique_id=582712561]
+position = Vector2(0, -3)
+shape = SubResource("Spikes1")
+
+[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes4" unique_id=2043201760]
+color = Color(0.92, 0.48, 0.43, 1)
+polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
+
+[node name="Base" type="Polygon2D" parent="Platforming/Spikes4" unique_id=1662565568]
+color = Color(0.32, 0.21, 0.29, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
+
+[node name="Lift3" type="AnimatableBody2D" parent="Platforming" unique_id=1694604157 groups=["level_floaters"]]
+visible = false
+position = Vector2(785, 403)
+collision_layer = 0
+collision_mask = 0
+metadata/crossing = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift3" unique_id=2086723638]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift3" unique_id=1085896068]
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift3" unique_id=1188101223]
+visible = false
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift4" type="AnimatableBody2D" parent="Platforming" unique_id=346344878 groups=["level_floaters"]]
+visible = false
+position = Vector2(1424, 405)
+collision_layer = 0
+collision_mask = 0
+metadata/crossing = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4" unique_id=2098509884]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift4" unique_id=579776670]
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift4" unique_id=1223495417]
+visible = false
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift5" type="AnimatableBody2D" parent="Platforming" unique_id=1065123456 groups=["level_floaters"]]
+visible = false
+position = Vector2(1487, 393)
+collision_layer = 0
+collision_mask = 0
+metadata/crossing = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5" unique_id=1743696689]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift5" unique_id=53988869]
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift5" unique_id=1350017472]
+visible = false
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift6" type="AnimatableBody2D" parent="Platforming" unique_id=1304269781 groups=["level_floaters"]]
+visible = false
+position = Vector2(1551, 402)
+collision_layer = 0
+collision_mask = 0
+metadata/crossing = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift6" unique_id=63880492]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift6" unique_id=1502797508]
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift6" unique_id=691518899]
+visible = false
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="ShallowPool0" type="Area2D" parent="Platforming" unique_id=1346297166]
+position = Vector2(398, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 353.0
+metadata/right_safe_x = 443.0
+metadata/runoff = true
+metadata/calm_only = true
+
+[node name="Water" type="Polygon2D" parent="Platforming/ShallowPool0" unique_id=1870051156]
+color = Color(0.13, 0.39, 0.48, 1)
+polygon = PackedVector2Array(-32, 0, -32, -4, -24, -6, -4, -4, 8, -6, 24, -5, 32, -4, 32, 0, 32, 6, -32, 6)
+
+[node name="Foam" type="Line2D" parent="Platforming/ShallowPool0" unique_id=1045539450]
+points = PackedVector2Array(-32, -4, -24, -6, -4, -4, 8, -6, 24, -5, 32, -4, 32, 0)
+width = 1.5
+default_color = Color(0.63, 0.84, 0.77, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowPool0" unique_id=1180051976]
+position = Vector2(0, -3)
+shape = SubResource("Runoff0")
+
+[node name="ShallowLog0" type="AnimatableBody2D" parent="Platforming" unique_id=1063602582]
+z_index = 1
+position = Vector2(398, 401)
+collision_mask = 0
+metadata/float_offset = Vector2(2, -5)
+metadata/float_duration = 1.7
+metadata/calm_only = true
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowLog0" unique_id=1915140806]
+shape = SubResource("SwampLog")
+one_way_collision = true
+
+[node name="Bark" type="Polygon2D" parent="Platforming/ShallowLog0" unique_id=1453798669]
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+polygon = PackedVector2Array(-12.5, -3, 12.5, -3, 10.5, 3, -10.5, 3)
+uv = PackedVector2Array(0, 0, 25, 0, 23, 31, 2, 31)
+
+[node name="ShallowPool1" type="Area2D" parent="Platforming" unique_id=1376503149]
+position = Vector2(1019, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 976.0
+metadata/right_safe_x = 1062.0
+metadata/runoff = true
+metadata/calm_only = true
+
+[node name="Water" type="Polygon2D" parent="Platforming/ShallowPool1" unique_id=263799681]
+color = Color(0.13, 0.39, 0.48, 1)
+polygon = PackedVector2Array(-30, 0, -30, -4, -22, -6, -4, -4, 8, -6, 22, -5, 30, -4, 30, 0, 30, 6, -30, 6)
+
+[node name="Foam" type="Line2D" parent="Platforming/ShallowPool1" unique_id=545385812]
+points = PackedVector2Array(-30, -4, -22, -6, -4, -4, 8, -6, 22, -5, 30, -4, 30, 0)
+width = 1.5
+default_color = Color(0.63, 0.84, 0.77, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowPool1" unique_id=1918730947]
+position = Vector2(0, -3)
+shape = SubResource("Runoff1")
+
+[node name="ShallowLog1" type="AnimatableBody2D" parent="Platforming" unique_id=1049470495]
+z_index = 1
+position = Vector2(1019, 400)
+collision_mask = 0
+metadata/float_offset = Vector2(2, -5)
+metadata/float_duration = 1.7
+metadata/calm_only = true
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowLog1" unique_id=1115060646]
+shape = SubResource("SwampLog")
+one_way_collision = true
+
+[node name="Bark" type="Polygon2D" parent="Platforming/ShallowLog1" unique_id=1868605057]
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+polygon = PackedVector2Array(-12.5, -3, 12.5, -3, 10.5, 3, -10.5, 3)
+uv = PackedVector2Array(0, 0, 25, 0, 23, 31, 2, 31)
 
 [node name="HUD" parent="." unique_id=1310112405 instance=ExtResource("hud")]
 
@@ -1035,7 +1233,6 @@ collision_mask = 3
 script = ExtResource("supply")
 amount = 1
 
-
 [node name="RewindManager" parent="." unique_id=34265383 instance=ExtResource("campaign_rewind")]
 
 [node name="Encounter" type="Node2D" parent="." unique_id=1321696835]
@@ -1044,259 +1241,60 @@ amount = 1
 position = Vector2(94, 418)
 
 [node name="Patrol1" parent="Encounter" unique_id=1882338750 instance=ExtResource("campaign_slime_green")]
-position = Vector2(417, 418)
-patrol_distance = 48.0
+position = Vector2(300, 418)
+patrol_distance = 45.0
+stay_in_patrol_range = true
 detect_inactive = false
 
 [node name="Patrol2" parent="Encounter" unique_id=1509873745 instance=ExtResource("campaign_slime_purple")]
-position = Vector2(1134, 418)
-patrol_distance = 48.0
+position = Vector2(1156, 418)
+patrol_distance = 15.0
+stay_in_patrol_range = true
 detect_inactive = false
 
-[node name="Beam" type="Line2D" parent="Sluice"]
-z_index = -1
-points = PackedVector2Array(1404, 418, 1404, 272, 1384, 272)
-width = 5.0
-default_color = Color(0.45, 0.33, 0.24, 1)
-
-[node name="Rope" type="Line2D" parent="Sluice"]
-points = PackedVector2Array(1384, 272, 1384, 301)
-width = 2.0
-default_color = Color(0.77, 0.65, 0.42, 1)
-
-[node name="Spikes3" type="Area2D" parent="Platforming"]
-position = Vector2(1630, 418)
-collision_layer = 0
-collision_mask = 2
-metadata/left_safe_x = 1598.0
-metadata/right_safe_x = 1662.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes3"]
-position = Vector2(0, -3)
-shape = SubResource("Spikes1")
-
-[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes3"]
-color = Color(0.92, 0.48, 0.43, 1)
-polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
-
-[node name="Base" type="Polygon2D" parent="Platforming/Spikes3"]
-color = Color(0.32, 0.21, 0.29, 1)
-polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
-
-[node name="Spikes4" type="Area2D" parent="Platforming"]
-position = Vector2(1769, 418)
-collision_layer = 0
-collision_mask = 2
-metadata/left_safe_x = 1737.0
-metadata/right_safe_x = 1801.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes4"]
-position = Vector2(0, -3)
-shape = SubResource("Spikes1")
-
-[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes4"]
-color = Color(0.92, 0.48, 0.43, 1)
-polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
-
-[node name="Base" type="Polygon2D" parent="Platforming/Spikes4"]
-color = Color(0.32, 0.21, 0.29, 1)
-polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
-
-[node name="Lift3" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-metadata/crossing = 1
-collision_layer = 0
-visible = false
-position = Vector2(785, 403)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift3"]
-shape = SubResource("Lift1")
-one_way_collision = true
-
-[node name="Plank" type="Polygon2D" parent="Platforming/Lift3"]
-texture_repeat = 2
-texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-
-[node name="Rim" type="Polygon2D" parent="Platforming/Lift3"]
-visible = false
-color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
-
-[node name="Lift4" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-metadata/crossing = 2
-collision_layer = 0
-visible = false
-position = Vector2(1424, 405)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4"]
-shape = SubResource("Lift1")
-one_way_collision = true
-
-[node name="Plank" type="Polygon2D" parent="Platforming/Lift4"]
-texture_repeat = 2
-texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-
-[node name="Rim" type="Polygon2D" parent="Platforming/Lift4"]
-visible = false
-color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
-
-[node name="Lift5" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-metadata/crossing = 2
-collision_layer = 0
-visible = false
-position = Vector2(1487, 393)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5"]
-shape = SubResource("Lift1")
-one_way_collision = true
-
-[node name="Plank" type="Polygon2D" parent="Platforming/Lift5"]
-texture_repeat = 2
-texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-
-[node name="Rim" type="Polygon2D" parent="Platforming/Lift5"]
-visible = false
-color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
-
-[node name="Lift6" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-metadata/crossing = 2
-collision_layer = 0
-visible = false
-position = Vector2(1551, 402)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift6"]
-shape = SubResource("Lift1")
-one_way_collision = true
-
-[node name="Plank" type="Polygon2D" parent="Platforming/Lift6"]
-texture_repeat = 2
-texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-
-[node name="Rim" type="Polygon2D" parent="Platforming/Lift6"]
-visible = false
-color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
-
-[node name="RuinsGuard1" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
+[node name="RuinsGuard1" parent="Encounter" unique_id=348349141 instance=ExtResource("campaign_demon_monster")]
 position = Vector2(897, 418)
-detect_inactive = false
+movement_speed = 42.0
 patrol_distance = 42.0
-
-[node name="RuinsGuard2" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
-position = Vector2(1660, 418)
+detection_radius = 100.0
 detect_inactive = false
+chase_speed = 66.0
+pursuit_range = 160.0
+jump_speed = 0.0
+safe_drop = 24.0
+search_duration = 1.5
+aggression = 0.5
+
+[node name="RuinsGuard2" parent="Encounter" unique_id=1392786134 instance=ExtResource("campaign_demon_monster")]
+position = Vector2(1659, 418)
+movement_speed = 42.0
 patrol_distance = 42.0
+detection_radius = 100.0
+detect_inactive = false
+chase_speed = 66.0
+pursuit_range = 160.0
+jump_speed = 0.0
+safe_drop = 24.0
+search_duration = 1.5
+aggression = 0.5
 
-[node name="ShallowPool0" type="Area2D" parent="Platforming"]
-position = Vector2(398.0, 418)
-collision_layer = 0
-collision_mask = 2
-metadata/left_safe_x = 353.0
-metadata/right_safe_x = 443.0
-metadata/runoff = true
-metadata/calm_only = true
-
-[node name="Water" type="Polygon2D" parent="Platforming/ShallowPool0"]
-color = Color(0.13, 0.39, 0.48, 1)
-polygon = PackedVector2Array(-32, 0, -32, -4, -24, -6, -4, -4, 8, -6, 24, -5, 32, -4, 32, 0, 32, 6, -32, 6)
-
-[node name="Foam" type="Line2D" parent="Platforming/ShallowPool0"]
-width = 1.5
-default_color = Color(0.63, 0.84, 0.77, 1)
-points = PackedVector2Array(-32, -4, -24, -6, -4, -4, 8, -6, 24, -5, 32, -4, 32, 0)
-
-[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowPool0"]
-position = Vector2(0, -3.0)
-shape = SubResource("Runoff0")
-
-[node name="ShallowLog0" type="AnimatableBody2D" parent="Platforming"]
-position = Vector2(398, 401)
-z_index = 1
-collision_mask = 0
-metadata/float_offset = Vector2(2, -5)
-metadata/float_duration = 1.7
-metadata/calm_only = true
-
-[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowLog0"]
-shape = SubResource("SwampLog")
-one_way_collision = true
-
-[node name="Bark" type="Polygon2D" parent="Platforming/ShallowLog0"]
-texture_repeat = 2
-texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 25, 0, 23, 31, 2, 31)
-polygon = PackedVector2Array(-12.5, -3, 12.5, -3, 10.5, 3, -10.5, 3)
-
-[node name="ShallowPool1" type="Area2D" parent="Platforming"]
-position = Vector2(1019.0, 418)
-collision_layer = 0
-collision_mask = 2
-metadata/left_safe_x = 976.0
-metadata/right_safe_x = 1062.0
-metadata/runoff = true
-metadata/calm_only = true
-
-[node name="Water" type="Polygon2D" parent="Platforming/ShallowPool1"]
-color = Color(0.13, 0.39, 0.48, 1)
-polygon = PackedVector2Array(-30, 0, -30, -4, -22, -6, -4, -4, 8, -6, 22, -5, 30, -4, 30, 0, 30, 6, -30, 6)
-
-[node name="Foam" type="Line2D" parent="Platforming/ShallowPool1"]
-width = 1.5
-default_color = Color(0.63, 0.84, 0.77, 1)
-points = PackedVector2Array(-30, -4, -22, -6, -4, -4, 8, -6, 22, -5, 30, -4, 30, 0)
-
-[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowPool1"]
-position = Vector2(0, -3.0)
-shape = SubResource("Runoff1")
-
-[node name="ShallowLog1" type="AnimatableBody2D" parent="Platforming"]
-position = Vector2(1019, 400)
-z_index = 1
-collision_mask = 0
-metadata/float_offset = Vector2(2, -5)
-metadata/float_duration = 1.7
-metadata/calm_only = true
-
-[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowLog1"]
-shape = SubResource("SwampLog")
-one_way_collision = true
-
-[node name="Bark" type="Polygon2D" parent="Platforming/ShallowLog1"]
-texture_repeat = 2
-texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 25, 0, 23, 31, 2, 31)
-polygon = PackedVector2Array(-12.5, -3, 12.5, -3, 10.5, 3, -10.5, 3)
-
-[node name="StoryChoices" type="Node" parent="."]
+[node name="StoryChoices" type="Node" parent="." unique_id=1722232866]
 script = ExtResource("story_choices")
 
-[node name="MushroomTone" type="AudioStreamPlayer" parent="."]
+[node name="MushroomTone" type="AudioStreamPlayer" parent="." unique_id=1340369588]
 stream = SubResource("MushroomTone")
 volume_db = -6.0
 
-[node name="MelodyStone" type="Polygon2D" parent="."]
-position = Vector2(152, 405)
+[node name="MelodyStone" type="Polygon2D" parent="." unique_id=607375507]
 z_index = -1
+position = Vector2(152, 405)
 color = Color(0.24, 0.31, 0.31, 1)
 polygon = PackedVector2Array(-11, 11, -12, -5, -8, -12, 6, -13, 12, -7, 12, 11)
 
-[node name="Face" type="Polygon2D" parent="MelodyStone"]
+[node name="Face" type="Polygon2D" parent="MelodyStone" unique_id=909695166]
 color = Color(0.54, 0.65, 0.59, 1)
 polygon = PackedVector2Array(-9, 7, -10, -4, -6, -10, 5, -11, 9, -6, 9, 7)
 
-[node name="Note" type="Polygon2D" parent="MelodyStone"]
+[node name="Note" type="Polygon2D" parent="MelodyStone" unique_id=1951357779]
 color = Color(0.12, 0.2, 0.21, 1)
 polygon = PackedVector2Array(-4, 2, -1, 1, -1, -7, 5, -6, 5, -3, 1, -4, 1, 3, -1, 5, -4, 5)

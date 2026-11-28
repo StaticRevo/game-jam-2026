@@ -1,10 +1,15 @@
 extends Node
 ## The first animal interaction selects the next chapter for this attempt.
 
+const HIGH_WATER := "res://scenes/level_2_high_water.tscn"
 const REACH := 34.0
 
 @onready var level: Node2D = get_parent()
 var next_scene := ""
+
+
+func exit_scene() -> String:
+	return HIGH_WATER if next_scene.is_empty() else next_scene
 
 
 func _ready() -> void:
@@ -61,11 +66,13 @@ func _mouse(mouse: Node2D, is_human: bool) -> void:
 	if is_human:
 		next_scene = "res://scenes/level_2.tscn"
 		StoryState.set_choice("l1_mouse", "mice_help", 1.0, "You shared your lunch with a hungry mouse, so the swamp mice came to help you.")
+		_explain("The mouse tucked away a crumb. I think it will remember us.", mouse)
 		StoryFX.hearts(mouse)
 		StoryFX.hop(mouse, 6.0, 2)
 	else:
-		next_scene = "res://scenes/level_2_high_water.tscn"
+		next_scene = HIGH_WATER
 		StoryState.set_choice("l1_mouse", "frightened_mouse", 1.0, "The fleeing mouse knocked the spillway wide open and woke a guard in the ruins.")
+		_explain("Oh no, that pounce sent the mouse racing toward the spillway!", mouse)
 		var t := mouse.create_tween()
 		t.tween_property(mouse, "position:x", mouse.position.x - 120.0, 0.6)
 		t.parallel().tween_property(mouse, "modulate:a", 0.0, 0.6)
@@ -76,8 +83,14 @@ func _dog(dog: Node2D) -> void:
 	ButterflySignal.spawn(dog)
 	next_scene = "res://scenes/level_2_flash_flood.tscn"
 	StoryState.set_choice("l1_dog", "startled_dog", 1.0, "The dog bolted through the spillway gate. A flash flood swept the low trail.")
+	_explain("Oh no, Ginger's hiss sent the dog bolting toward the floodgate!", dog)
 	StoryFX.shake(dog, 2.0, 0.2)
 	var t := dog.create_tween()
 	t.tween_property(dog, "position:x", dog.position.x + 220.0, 0.8)
 	t.parallel().tween_property(dog, "modulate:a", 0.0, 0.8)
 	t.tween_callback(dog.hide)
+
+func _explain(line: String, subject: Node2D) -> void:
+	await level.present_reaction(line, subject)
+	level.set("reaction_caption", "")
+	level.set("reaction_focus", null)

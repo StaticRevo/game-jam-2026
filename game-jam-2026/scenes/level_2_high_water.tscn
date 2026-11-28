@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b1rpovu35rrrt"]
+[gd_scene format=3 uid="uid://b1jptfyno4bde"]
 
 [ext_resource type="PackedScene" uid="uid://dirravn31ou33" path="res://scenes/level_2.tscn" id="base"]
 [ext_resource type="Texture2D" uid="uid://j1ifuxwr3jxb" path="res://assets/sprites/level_2/amber.png" id="cap_amber"]
@@ -27,33 +27,9 @@ size = Vector2(69, 12)
 flood_stage = 1
 melody = Array[StringName]([&"Amber", &"Teal", &"Violet", &"Fern", &"Rose", &"Pearl", &"Blue"])
 
-[node name="ForestParallax" parent="." index="0"]
-process_mode = 3
-process_priority = 1110
+[node name="ForestParallax" parent="." index="0" unique_id=1329905845]
 forest_sheet = ExtResource("forest_route")
 ending_sheet = ExtResource("ending_route")
-
-[node name="StartingSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="11" unique_id=1705984259]
-offset_top = 305.0
-offset_bottom = 325.0
-
-[node name="Relief" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="12" unique_id=124189389]
-offset_left = 106.0
-offset_top = 336.0
-offset_right = 198.0
-offset_bottom = 358.0
-
-[node name="PedalSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="13" unique_id=494228214]
-offset_left = 399.0
-offset_top = 319.0
-offset_right = 511.0
-offset_bottom = 339.0
-
-[node name="RootSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="14" unique_id=677808580]
-offset_left = 521.0
-offset_top = 319.0
-offset_right = 641.0
-offset_bottom = 339.0
 
 [node name="Fern" type="Sprite2D" parent="Mushrooms" parent_id_path=PackedInt32Array(1255184241) index="3" unique_id=1988041451]
 self_modulate = Color(0.58, 1, 0.5, 1)
@@ -74,28 +50,6 @@ texture = ExtResource("cap_amber")
 self_modulate = Color(0.5, 0.65, 1, 1)
 position = Vector2(88, 404)
 texture = ExtResource("cap_teal")
-
-[node name="WheelSign" parent="Sluice" parent_id_path=PackedInt32Array(604388373) index="10" unique_id=1893578179]
-offset_left = 899.0
-offset_top = 346.0
-offset_right = 1011.0
-offset_bottom = 366.0
-
-[node name="RootMark" parent="Sluice" parent_id_path=PackedInt32Array(604388373) index="11" unique_id=2035395472]
-offset_left = 1029.0
-offset_top = 346.0
-offset_right = 1129.0
-offset_bottom = 366.0
-
-[node name="CanopyMark" parent="Sluice" parent_id_path=PackedInt32Array(604388373) index="12" unique_id=1603431283]
-offset_top = 225.0
-offset_bottom = 245.0
-
-[node name="TrailMark" parent="Sluice" parent_id_path=PackedInt32Array(604388373) index="13" unique_id=808393517]
-offset_left = 1769.0
-offset_top = 335.0
-offset_right = 1881.0
-offset_bottom = 355.0
 
 [node name="Runoff0" type="Area2D" parent="Platforming" parent_id_path=PackedInt32Array(2083579266) index="14" unique_id=1863687568]
 position = Vector2(399.5, 418)

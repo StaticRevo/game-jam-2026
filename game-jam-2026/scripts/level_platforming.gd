@@ -2,7 +2,9 @@ extends Node2D
 
 var feedback_time := 0.0
 var invulnerable_until := {}
+var physics_time := 0.0
 ## Health lost per spike hit (characters have 100).
+const WATER_DAMAGE := 15.0
 const SPIKE_DAMAGE := 25.0
 
 func _ready() -> void:
@@ -51,6 +53,7 @@ func open_crossing(crossing: int) -> void:
 			child.show()
 
 func _physics_process(delta: float) -> void:
+	physics_time += delta
 	feedback_time = maxf(feedback_time - delta, 0.0)
 
 func _touch_spikes(body: Node2D, spikes: Area2D) -> void:
@@ -58,17 +61,17 @@ func _touch_spikes(body: Node2D, spikes: Area2D) -> void:
 	if not actor or not actor.is_in_group(&"playable_character") or RewindManager.blocks_contacts(self):
 		return
 	var actor_id := actor.get_instance_id()
-	var now := Time.get_ticks_msec()
-	if now < invulnerable_until.get(actor_id, 0):
-		return
-	invulnerable_until[actor_id] = now + 450
-	# Spikes hurt (water runoff only pushes you back).
-	if not spikes.get_meta(&"runoff", false) and actor.has_method(&"change_health"):
-		actor.call(&"change_health", -SPIKE_DAMAGE)
+	var now := physics_time
+	var water: bool = spikes.get_meta(&"runoff", false)
+	if now >= invulnerable_until.get(actor_id, 0):
+		invulnerable_until[actor_id] = now + 0.65
+		actor.call(&"change_health", -WATER_DAMAGE if water else -SPIKE_DAMAGE)
 		_hurt_flash(actor)
 		StoryFX.shake(self, 2.0, 0.15)
-		if actor.has_method(&"is_alive") and not actor.call(&"is_alive"):
+		if not actor.call(&"is_alive"):
 			return
+	elif not water:
+		return
 	var return_left := actor.global_position.x < spikes.global_position.x
 	if spikes.get_meta(&"runoff", false) and absf(actor.velocity.x) > 5.0:
 		return_left = actor.velocity.x > 0.0

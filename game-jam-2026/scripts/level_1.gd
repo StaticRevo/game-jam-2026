@@ -80,9 +80,9 @@ func _physics_process(delta: float) -> void:
 	var focus := reaction_focus if is_instance_valid(reaction_focus) else active
 	follow_campaign_camera(focus, 1440.0, delta)
 
-	if can_move and pot_finished and not $StoryChoices.next_scene.is_empty() and $Exit.overlaps_body(active):
-		complete = true
-		continue_campaign($StoryChoices.next_scene)
+	if can_move and party_at_exit(pot_finished):
+		await run_offscreen()
+		continue_campaign($StoryChoices.exit_scene())
 		return
 	_update_stations()
 	sync_campaign_state([cheese_started, cheese_finished, garden_latch_open, pot_started, pot_finished])
@@ -286,7 +286,7 @@ func _update_prompt() -> void:
 	var objective := "Push the first crate under the shelf. Then park the human on the orange pedal."
 	if pot_finished:
 		if $StoryChoices.next_scene.is_empty():
-			objective = "Feed the mouse as the human, or use Ginger to hiss at the dog or pounce on the mouse."
+			objective = "Feed the mouse, hiss at the dog, or pounce on the mouse. Skip them and cross the bridge for High Water."
 		else:
 			objective = "Your route is set. Cross the log bridge and leave through the gate."
 	elif cheese_finished:

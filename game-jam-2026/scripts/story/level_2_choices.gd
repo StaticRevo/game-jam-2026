@@ -56,7 +56,7 @@ func _apply() -> void:
 		t.tween_property(dog, "position:x", pedal.position.x, 2.2)
 		t.tween_callback(ButterflySignal.spawn.bind(dog))
 	if mice_help or dog_follows or StoryState.happens("startled_dog") or StoryState.happens("frightened_mouse") or StoryState.happens("flood"):
-		level.set("reaction_caption", "memory")
+		level.set("reaction_caption", "Something changed downstream...")
 		_opening.call_deferred()
 
 
@@ -67,15 +67,6 @@ func dog_on_pedal() -> bool:
 	var pedal: Node2D = level.get_node("Crossing/Pedal")
 	return absf(dog.position.x - pedal.position.x) < 2.0
 
-
-## Swaps the hint text when a helper has done part of the job.
-func objective(text: String) -> String:
-	if dog_follows and text.contains("Hold the orange pedal with the human. Send Ginger into the mouse passage."):
-		return text.replace("Hold the orange pedal with the human. Send Ginger into the mouse passage.", "The dog is holding the orange pedal. Send Ginger into the mouse passage.")
-	return text
-
-
-# --- Butterfly effect: show what Level 1 caused (no text) -------------------
 
 ## A short opening shot for each thing Level 1 changed: a sepia "memory"
 ## bubble of the cause pops above the effect, and a butterfly links them.
@@ -88,19 +79,19 @@ func _opening() -> void:
 		elif StoryState.happens("frightened_mouse"):
 			await _show_spillway(preload("res://assets/sprites/level_1/mouse.png"), true)
 		elif StoryState.happens("flood"):
-			await _memory(level.get_node("Platforming/Runoff0"), _barrel_icon())
+			await _memory(level.get_node("Platforming/Runoff0"), _barrel_icon(), "Oh no, the spilled barrel flooded the trail!")
 	if mice_help:
 		var mouse: Sprite2D = level.get_node("Sluice/CanopyMouse")
 		var landing := mouse.position
 		mouse.position -= Vector2(54, 0)
-		await _memory(mouse, _crumbs_icon())
+		await _memory(mouse, _crumbs_icon(), "The mouse remembers your crumbs! It reached the rope ahead of you.")
 		var scurry := mouse.create_tween()
 		scurry.tween_property(mouse, "position", landing, 0.9)
 		await scurry.finished
 		await level._take_up_slack(mouse)
 		await create_tween().tween_interval(0.7).finished
 	if dog_follows and is_instance_valid(dog):
-		await _memory(dog, _heart_icon(), 2.3)
+		await _memory(dog, _heart_icon(), "Your old friend found the orange button and pressed it for you!", 2.3)
 	level.set("reaction_caption", "")
 	level.set("reaction_focus", null)
 
@@ -108,6 +99,7 @@ func _opening() -> void:
 func _show_spillway(animal_texture: Texture2D, high_water: bool) -> void:
 	var pool: Area2D = level.get_node("Platforming/Runoff0")
 	level.set("reaction_focus", pool)
+	level.set("reaction_caption", "Oh no, the frightened mouse knocked the spillway wide open!" if high_water else "The startled dog hit the gate! Water is spilling across the trail.")
 	var gate := Sprite2D.new()
 	gate.texture = preload("res://assets/sprites/level_1/gate.png")
 	gate.position = Vector2(-38, -20)
@@ -139,8 +131,8 @@ func _show_spillway(animal_texture: Texture2D, high_water: bool) -> void:
 	animal.queue_free()
 
 
-func _memory(effect: Node2D, icon: Node2D, wait: float = 0.0) -> void:
-	level.set("reaction_caption", "memory")  # freezes play + letterbox
+func _memory(effect: Node2D, icon: Node2D, caption: String, wait: float = 0.0) -> void:
+	level.set("reaction_caption", caption)  # freezes play + letterbox
 	level.set("reaction_focus", effect)
 	if wait > 0.0:
 		await level.get_tree().create_timer(wait).timeout
@@ -256,7 +248,7 @@ func finish(next_scene: String) -> void:
 	var lines := StoryState.recap()
 	var missed := missed_lines()
 	if lines.is_empty() and missed.is_empty():
-		level.finish_after_pause(next_scene)
+		await _climb_to(next_scene)
 		return
 	await level.get_tree().create_timer(1.0).timeout
 	var layer := CanvasLayer.new()
@@ -293,6 +285,14 @@ func finish(next_scene: String) -> void:
 		await level.get_tree().process_frame
 		waited += level.get_process_delta_time()
 	_waiting_for_key = false
+	layer.hide()
+	await _climb_to(next_scene)
+
+
+func _climb_to(next_scene: String) -> void:
+	var climb := preload("res://scripts/story/tree_climb.gd").new()
+	level.add_child(climb)
+	await climb.play(level)
 	level.continue_campaign(next_scene)
 
 

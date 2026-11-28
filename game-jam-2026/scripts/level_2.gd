@@ -11,6 +11,7 @@ var clue := ""
 @onready var step_log: CharacterBody2D = $StepLog
 @onready var prompt: Label = $HUD/Card/Rows/Objective
 
+var button_pressed := false
 var notes := 0
 enum Flow { STILL, DRAIN, VENT }
 
@@ -74,15 +75,16 @@ func _physics_process(delta: float) -> void:
 	var focus := reaction_focus if is_instance_valid(reaction_focus) else active
 	follow_campaign_camera(focus, 1930.0, delta)
 
-	if can_move and boardwalk_open and $Exit.overlaps_body(active):
-		complete = true
+	if can_move and party_at_exit(boardwalk_open):
+		await run_offscreen()
 		if has_node("StoryChoices"):
 			$StoryChoices.finish("res://scenes/level_3.tscn")  # "Because of you..." card
 		else:
 			finish_after_pause("res://scenes/level_3.tscn")
-	var pedal: Polygon2D = $Crossing/Pedal
-	pedal.color = Color("#76aa91") if _pedal_held() else Color("#c9784a")
-	sync_campaign_state([notes, flow, burrow_home, canopy_home, bridge_open, boardwalk_open])
+		return
+	if not button_pressed and $StoryChoices.dog_on_pedal():
+		_press_button()
+	sync_campaign_state([button_pressed, notes, flow, burrow_home, canopy_home, bridge_open, boardwalk_open])
 	if not restarting_after_death:
 		_update_prompt()
 
@@ -114,6 +116,9 @@ func _interact() -> void:
 	if bridge_open and active.position.x >= 820.0:
 		_interact_with_sluice()
 		return
+	if _at_button():
+		_press_button()
+		return
 	if _near_melody_stone():
 		_show_message(clue, 14.0)
 		return
@@ -122,8 +127,8 @@ func _interact() -> void:
 	if ginger.position.distance_to($Crossing/Mouse.position) <= 29.0:
 		if notes != melody.size():
 			_echo_next_note()
-		elif not _pedal_held():
-			_show_message("The mouse waits. A heavy paw must hold the orange pedal.")
+		elif not button_pressed:
+			_show_message("The mouse waits. Press the orange button to unlock its passage.")
 		else:
 			_start_crossing()
 		return
@@ -168,10 +173,14 @@ func _sound_note(mushroom: Sprite2D) -> void:
 	$MushroomTone.pitch_scale = pow(2.0, [0, 2, 4, 5, 7, 9, 11][melody.find(mushroom.name)] / 12.0)
 	$MushroomTone.play()
 
-func _pedal_held() -> bool:
-	if $StoryChoices.dog_on_pedal():  # Butterfly effect: the dog from Level 1
-		return true
-	return human.is_on_floor() and absf(human.position.x - $Crossing/Pedal.position.x) <= 17.0 and absf(human.position.y - 399.0) < 5.0
+func _at_button() -> bool:
+	return not button_pressed and active.global_position.distance_to($Crossing/Pedal.global_position) <= 32.0
+
+func _press_button() -> void:
+	button_pressed = true
+	$Crossing/Pedal/Cap.position.y = 5
+	$Crossing/Pedal/Cap.color = Color("#dd7d31")
+	_show_message("Click! The mouse passage is unlocked.", 3.0)
 
 func _start_crossing() -> void:
 	var mouse: Node2D = $Crossing/Mouse
@@ -244,7 +253,7 @@ func _interact_with_sluice() -> void:
 		_raise_boardwalk()
 		return
 	if not burrow_home and ginger.position.distance_to($Sluice/BurrowMouse.position) < 30.0:
-		if flow != Flow.DRAIN:
+		if flow == Flow.STILL:
 			_show_message("The mouse hole is flooded. Turn the wheel to drain it.")
 			return
 		_guide_mouse($Sluice/BurrowMouse, Vector2(1360, 410.5), true)
@@ -255,13 +264,21 @@ func _interact_with_sluice() -> void:
 		_guide_mouse($Sluice/CanopyMouse, Vector2(1374, 410.5), false)
 
 func _turn_wheel() -> void:
-	flow = ((flow + 1) % 3) as Flow
+	if flow == Flow.VENT:
+		return
+	flow = Flow.DRAIN if flow == Flow.STILL else Flow.VENT
 	var wheel: Sprite2D = $Sluice/Wheel
 	var pool: Polygon2D = $Sluice/Pool
-	var drained := flow == Flow.DRAIN
+	var drained := flow != Flow.STILL
 	var motion := create_tween().set_parallel()
 	motion.tween_property(wheel, "rotation", wheel.rotation + TAU / 3, 0.32)
-	motion.tween_property(pool, "scale:y", 0.12 if drained else 1.0, 0.45)
+	motion.tween_property(pool, "scale:y", 0.0, 0.45)
+	# The burrow inlet is the second stretch of runoff in every route.
+	var inlet := $Platforming.get_node_or_null("Runoff1") as Area2D
+	if inlet == null:
+		inlet = $Platforming.get_node("ShallowPool1") as Area2D
+	inlet.hide()
+	inlet.set_deferred("monitoring", false)
 	$Sluice/BurrowMouse.visible = drained or burrow_home
 	$Sluice/Lantern.modulate = Color("#fff3ad") if flow == Flow.VENT else Color("#5e6579")
 	match flow:
@@ -273,7 +290,7 @@ func _turn_wheel() -> void:
 			_show_message("The water has stopped.")
 
 func _guide_mouse(mouse: Sprite2D, destination: Vector2, from_burrow: bool) -> void:
-	await present_reaction("Easy, Ginger. Let the mouse follow you to the hanging rock.", mouse)
+	await present_reaction("The burrow is dry! Ginger calls the mouse over to the frayed rope." if from_burrow else "The lantern shows the way down! The ledge mouse can reach the rope.", mouse)
 	await ReactionJuice.startle(self, mouse, 6.0)
 	if not from_burrow:
 		await ReactionJuice.swoop(self, mouse, Vector2(1320, 316), 0.35, -14.0)
@@ -284,10 +301,10 @@ func _guide_mouse(mouse: Sprite2D, destination: Vector2, from_burrow: bool) -> v
 	else:
 		canopy_home = true
 	if burrow_home and canopy_home:
-		_show_message("Both mice have the rope. Bring Ginger beside them and signal a pull.", 6.0)
+		_show_message("Both mice are ready. Bring Ginger to the rope and signal them to chew.", 6.0)
 	else:
 		await _take_up_slack(mouse)
-		_show_message("One mouse has the rope tight. Find its partner.")
+		_show_message("One mouse can hold the rope steady. Its partner can chew through it.")
 	reaction_caption = ""
 	reaction_focus = null
 
@@ -303,14 +320,14 @@ func _take_up_slack(mouse: Sprite2D) -> void:
 	var tug := create_tween().set_parallel()
 	tug.tween_property(mouse, "position:x", mouse.position.x - 4.0, 0.5)
 	tug.tween_property(weight, "position:y", 320.0, 0.5)
-	tug.tween_method(func(y: float): rope.set_point_position(1, Vector2(1384, y)), rope.get_point_position(1).y, 311.0, 0.5)
+	tug.tween_method(func(y: float): rope.set_point_position(3, Vector2(1384, y)), rope.get_point_position(3).y, 311.0, 0.5)
 	await tug.finished
 
 func _raise_boardwalk() -> void:
 	var weight: Node2D = $Sluice/Counterweight
 	var walkway: StaticBody2D = $Sluice/Boardwalk
 	# Both mice heave on the rope together... it snaps and the weight drops.
-	await present_reaction("Both mice pulled together... they did it! The weight's falling!", weight)
+	await present_reaction("One mouse holds the rope steady. Look, the other is chewing through it!", weight)
 	for i in 2:
 		var tug := reaction_tween().set_parallel()
 		for mouse: Sprite2D in [$Sluice/BurrowMouse, $Sluice/CanopyMouse]:
@@ -325,7 +342,7 @@ func _raise_boardwalk() -> void:
 	await ReactionJuice.fall(self, weight, Vector2(1384, 404), 0.0, 0.5, 1.8)
 
 	# The boardwalk surges up out of the water.
-	await present_reaction("Look what's coming out of the water. It's a wooden bridge!", walkway)
+	await present_reaction("There goes the weight! Its fall hoists the boardwalk out of the water.", walkway)
 	StoryFX.dust(self, ReactionJuice.feet(walkway), 10, Color(0.55, 0.75, 0.9, 0.9))
 	await ReactionJuice.heave(self, walkway, Vector2(1620, 425.5), 1.0)
 	StoryFX.dust(self, ReactionJuice.feet(walkway), 8, Color(0.55, 0.75, 0.9, 0.9))
@@ -388,14 +405,20 @@ func _update_prompt() -> void:
 	elif bridge_open and active.position.x < 820.0:
 		objective = "Follow the floating platforms to the far bank."
 	elif bridge_open and burrow_home and canopy_home:
-		objective = "Bring Ginger to the two mice at the hanging rock and signal them to pull."
+		objective = "Bring Ginger to the two mice at the hanging rock and signal them to chew the rope."
 	elif bridge_open:
-		var mice_ready := int(burrow_home) + int(canopy_home)
-		objective = "Turn the water wheel. Guide both mice to the hanging rock. (%d/2)" % mice_ready
+		if flow == Flow.STILL:
+			objective = "The boardwalk is underwater. Turn the wheel as the human to drain the mouse burrow."
+		elif not burrow_home:
+			objective = "The burrow is dry. Have Ginger call the mouse to the rope."
+		elif flow == Flow.DRAIN:
+			objective = "Turn the wheel again to light the ledge mouse's way down."
+		else:
+			objective = "Climb to the lit ledge as Ginger and call the second mouse."
 	elif notes == melody.size():
-		objective = "Hold the orange pedal with the human. Send Ginger into the mouse passage."
+		objective = "Call the mouse as Ginger." if button_pressed else "Press the orange button to unlock the mouse passage."
 	if $Platforming.feedback_time > 0.0:
-		objective = "Time your jumps across the water and spikes."
+		objective = "Jump between the logs to keep clear of the water and spikes."
 	if message_seconds > 0.0 and message == clue:
 		prompt.text = clue
 		return
@@ -404,15 +427,17 @@ func _update_prompt() -> void:
 	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective
 
 func puzzle_interaction_prompt() -> Dictionary:
+	if _at_button():
+		return {"target": $Crossing/Pedal, "label": "Press button"}
 	if _near_melody_stone():
 		return {"target": $MelodyStone, "label": "Read melody"}
 	if bridge_open and active.position.x >= 820.0 and not boardwalk_open:
-		if active == human and active.position.distance_to($Sluice/Wheel.position) < 36.0:
-			return {"target": $Sluice/Wheel, "label": "Turn wheel"}
+		if active == human and flow != Flow.VENT and active.position.distance_to($Sluice/Wheel.position) < 36.0:
+			return {"target": $Sluice/Wheel, "label": "Drain burrow" if flow == Flow.STILL else "Light ledge"}
 		if active == ginger:
 			if _can_signal_mice():
-				return {"target": $Sluice/CanopyMouse, "label": "Signal pull"}
-			if not burrow_home and flow == Flow.DRAIN and ginger.position.distance_to($Sluice/BurrowMouse.position) < 30.0:
+				return {"target": $Sluice/CanopyMouse, "label": "Chew rope"}
+			if not burrow_home and flow != Flow.STILL and ginger.position.distance_to($Sluice/BurrowMouse.position) < 30.0:
 				return {"target": $Sluice/BurrowMouse, "label": "Guide"}
 			if not canopy_home and flow == Flow.VENT and ginger.position.distance_to($Sluice/CanopyMouse.position) < 30.0:
 				return {"target": $Sluice/CanopyMouse, "label": "Guide"}
@@ -425,6 +450,3 @@ func puzzle_interaction_prompt() -> Dictionary:
 				if ginger.position.distance_to(mushroom.position) <= 28.0:
 					return {"target": mushroom, "label": "Play %s" % mushroom.name}
 	return {}
-
-func campaign_objective(actor: CharacterBody2D, objective: String) -> String:
-	return $StoryChoices.objective(super(actor, objective))  # Butterfly effect hints

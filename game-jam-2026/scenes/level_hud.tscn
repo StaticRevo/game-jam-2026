@@ -139,7 +139,7 @@ text = "A/D Move    Space Jump    Q Switch    E Interact    R Restart"
 autowrap_mode = 3
 
 [node name="StoryLayer" type="CanvasLayer" parent="."]
-layer = 3
+layer = 41
 
 [node name="ReactionBox" type="PanelContainer" parent="StoryLayer"]
 visible = false
