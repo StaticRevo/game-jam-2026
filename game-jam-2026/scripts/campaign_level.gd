@@ -14,6 +14,14 @@ var coin_label := Label.new()
 var restarting_after_death := false
 var _shown_caption := ""
 var _caption_tween: Tween
+## Show, don't tell: when true, reactions play with camera beats and a "!" pop
+## instead of the caption box. The caption text is still kept for reference.
+var silent_reactions := false
+var _cinematic := false
+var _cine_tween: Tween
+var _cine_bars: Array[ColorRect] = []
+var _last_subject: Node2D
+var _base_zoom := Vector2.ZERO
 
 func setup_campaign() -> void:
 	# All three campaign banks end at this world-space height.
@@ -80,6 +88,18 @@ func present_reaction(caption: String, subject: Node2D) -> void:
 	set("reaction_caption", caption)
 	set("reaction_focus", subject)
 	_update_hud_presentation(caption)
+	if silent_reactions:
+		# Show, don't tell: a butterfly carries the cause to its effect,
+		# the effect flashes and a "!" pops, then the animation does the talking.
+		var from: Node2D = _last_subject if is_instance_valid(_last_subject) else get("active")
+		_last_subject = subject
+		if from != subject:
+			ButterflySignal.travel(from, subject, 0.45)
+			await create_tween().tween_interval(0.4).finished
+		ReactionJuice.flash(self, subject, 0.35)
+		StoryFX.exclaim(subject)
+		await create_tween().tween_interval(0.4).finished
+		return
 	# Hold the camera on the cause before its animation reveals the effect.
 	var reading_time := clampf(caption.split(" ", false).size() / 5.0, 1.0, 3.0)
 	await create_tween().tween_interval(reading_time).finished
@@ -106,7 +126,7 @@ func refresh_controls() -> void:
 		settings.key_label(&"pause_game"), InputMap.action_get_events("speed_boost")[0].as_text()]
 
 func can_open_game_menu() -> bool:
-	return not restarting_after_death and not $HUD/StoryLayer/ReactionBox.visible
+	return not get("complete") and not restarting_after_death and not $HUD/StoryLayer/ReactionBox.visible
 
 func _set_gameplay_hud(shown: bool) -> void:
 	$HUD/Card.visible = shown
@@ -114,6 +134,11 @@ func _set_gameplay_hud(shown: bool) -> void:
 
 func _update_hud_presentation(caption: String) -> void:
 	var box := $HUD/StoryLayer/ReactionBox as PanelContainer
+	if silent_reactions and not restarting_after_death:
+		box.hide()
+		_set_gameplay_hud(caption.is_empty())
+		_set_cinematic(not caption.is_empty())
+		return
 	if restarting_after_death:
 		if _caption_tween != null:
 			_caption_tween.kill()
@@ -160,7 +185,9 @@ func campaign_interaction_prompt(actor: CharacterBody2D) -> Dictionary:
 func puzzle_interaction_prompt() -> Dictionary:
 	return {}
 
-func campaign_objective(_actor: CharacterBody2D, objective: String) -> String:
+func campaign_objective(actor: CharacterBody2D, objective: String) -> String:
+	if has_node("SideTrail") and $SideTrail.on_trail(actor):
+		return $SideTrail.destination_hint()
 	return objective
 
 
@@ -194,3 +221,38 @@ func _on_campaign_death(_actor: CharacterBody2D) -> void:
 	notice.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	await get_tree().create_timer(1.1, false).timeout
 	restart_level()
+
+
+## Letterbox bars and a gentle zoom while a chain reaction plays.
+func _set_cinematic(on: bool) -> void:
+	if on == _cinematic:
+		return
+	_cinematic = on
+	if not on:
+		_last_subject = null
+	var camera := $Camera2D as Camera2D
+	if _base_zoom == Vector2.ZERO:
+		_base_zoom = camera.zoom
+	if _cine_bars.is_empty():
+		var layer := CanvasLayer.new()
+		layer.layer = 40
+		add_child(layer)
+		for top in [true, false]:
+			var bar := ColorRect.new()
+			bar.color = Color(0.03, 0.02, 0.05)
+			bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			bar.anchor_right = 1.0
+			if top:
+				bar.anchor_bottom = 0.0
+			else:
+				bar.anchor_top = 1.0
+				bar.anchor_bottom = 1.0
+			layer.add_child(bar)
+			_cine_bars.append(bar)
+	if _cine_tween != null:
+		_cine_tween.kill()
+	var h := get_viewport_rect().size.y * (0.1 if on else 0.0)
+	_cine_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_cine_tween.tween_property(_cine_bars[0], "offset_bottom", h, 0.35)
+	_cine_tween.tween_property(_cine_bars[1], "offset_top", -h, 0.35)
+	_cine_tween.tween_property(camera, "zoom", _base_zoom * (1.18 if on else 1.0), 0.6)

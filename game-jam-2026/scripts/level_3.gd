@@ -50,9 +50,9 @@ func _physics_process(delta: float) -> void:
 			$Platforming.feedback_time = 0.0
 		if actor.is_on_floor():
 			if actor.position.x > 1665.0:
-				last_safe_x[actor] = 1685.0
-			elif actor.position.x > 795.0 and actor.position.x < 1410.0:
-				last_safe_x[actor] = 801.0
+				last_safe_x[actor] = 1667.0
+			elif actor.position.x >= 825.0 and actor.position.x < 1410.0:
+				last_safe_x[actor] = 835.0
 
 	var camera: Camera2D = $Camera2D
 	var half_width := get_viewport_rect().size.x / (camera.zoom.x * 2.0)
@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 	camera.position.x = clampf(focus.position.x, minf(half_width, 1100.0), maxf(2200.0 - half_width, 1100.0))
 	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
 
-	if not complete and final_gate_open and $Exit.overlaps_body(active):
+	if can_move and ((final_gate_open and $Exit.overlaps_body(active)) or $SideTrail.at_exit(active)):
 		complete = true
 		finish_after_pause("res://scenes/sky_home.tscn")
 	_update_machines()
@@ -184,6 +184,7 @@ func _release_wind() -> void:
 	rise.tween_property($Terrain/CrawlRoof, "position:y", 318.0, 0.8)
 	await rise.finished
 	bridge.collision_layer = 1
+	$Platforming.open_crossing(1)
 	first_bridge_open = true
 	_end_reaction()
 
@@ -195,8 +196,9 @@ func _raise_skybridge() -> void:
 	await _tip(bell, bell.position, -0.36, 0.21)
 	await _tip(bell, bell.position, 0.0, 0.24)
 	await present_reaction("Hear those gears? They're hauling the skybridge up to us!", bridge)
-	await _move(bridge, Vector2(1545, 425.5), 1.15)
+	await _move(bridge, Vector2(1680, 425.5), 1.15)
 	bridge.collision_layer = 1
+	$Platforming.open_crossing(2)
 	second_bridge_open = true
 	_end_reaction()
 
@@ -248,7 +250,9 @@ func _update_prompt() -> void:
 	elif final_gate_open:
 		objective = "Head through the open gate to the trail sign."
 	elif second_bridge_open:
-		objective = "Cross the skybridge. Ginger holds the paw seal while the human turns the crank."
+		objective = "Cross the floating platforms. Ginger holds the paw seal while the human turns the crank."
+	elif first_bridge_open and active.position.x < 825.0:
+		objective = "Follow the floating platforms to the wind dial."
 	elif first_bridge_open:
 		objective = "Use the wind dial and turn on both switches. Switches on: %d/2." % (int(ground_pin) + int(loft_pin))
 	elif hatch_open:

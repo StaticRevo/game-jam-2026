@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://dirravn31ou33"]
 
+[ext_resource type="Script" path="res://scripts/story/level_2_choices.gd" id="story_choices"]
+
+[ext_resource type="Texture2D" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
+[ext_resource type="Script" path="res://scripts/chain_route.gd" id="chain_route"]
+
 [ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
@@ -44,13 +49,13 @@ size = Vector2(74, 36)
 size = Vector2(36, 32)
 
 [sub_resource type="RectangleShape2D" id="Box8"]
-size = Vector2(224, 15)
+size = Vector2(48, 15)
 
 [sub_resource type="RectangleShape2D" id="Box9"]
 size = Vector2(100, 56)
 
 [sub_resource type="RectangleShape2D" id="Box31"]
-size = Vector2(350, 40)
+size = Vector2(310, 40)
 
 [sub_resource type="RectangleShape2D" id="Box32"]
 size = Vector2(65, 14)
@@ -59,7 +64,7 @@ size = Vector2(65, 14)
 size = Vector2(131, 14)
 
 [sub_resource type="RectangleShape2D" id="Box34"]
-size = Vector2(197, 15)
+size = Vector2(48, 15)
 
 [sub_resource type="RectangleShape2D" id="Spikes1"]
 size = Vector2(24, 6)
@@ -79,6 +84,15 @@ content_margin_left = 4.0
 content_margin_right = 4.0
 border_width_bottom = 1
 border_color = Color(0.48, 0.69, 0.61, 1)
+
+[sub_resource type="RectangleShape2D" id="SwampLog"]
+size = Vector2(25, 6)
+
+[sub_resource type="RectangleShape2D" id="Runoff0"]
+size = Vector2(64, 6)
+
+[sub_resource type="RectangleShape2D" id="Runoff1"]
+size = Vector2(60, 6)
 
 [node name="Level2" type="Node2D" unique_id=386521954]
 texture_filter = 1
@@ -323,47 +337,51 @@ color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-15, -1, 15, -1, 15, 1, -15, 1)
 
 [node name="StartingSign" type="Label" parent="Scenery" unique_id=1705984259]
-offset_left = 16
-offset_top = 295
+mouse_filter = 2
+offset_left = 19.5
+offset_top = 305
 text = "Deepwood Swamp"
-offset_right = 181
-offset_bottom = 315
+offset_right = 170.5
+offset_bottom = 325
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="Relief" type="Label" parent="Scenery" unique_id=124189389]
-offset_left = 282
-offset_top = 337
+mouse_filter = 2
+offset_left = 296
+offset_top = 319
 text = "Stone sign"
-offset_right = 384
-offset_bottom = 357
+offset_right = 394
+offset_bottom = 339
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="PedalSign" type="Label" parent="Scenery" unique_id=494228214]
-offset_left = 386
-offset_top = 315
+mouse_filter = 2
+offset_left = 399
+offset_top = 319
 text = "Human pedal"
-offset_right = 514
-offset_bottom = 335
+offset_right = 511
+offset_bottom = 339
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="RootSign" type="Label" parent="Scenery" unique_id=677808580]
-offset_left = 522
-offset_top = 343
+mouse_filter = 2
+offset_left = 521
+offset_top = 319
 text = "Mouse tunnel"
-offset_right = 672
-offset_bottom = 363
+offset_right = 641
+offset_bottom = 339
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="Terrain" type="Node2D" parent="." unique_id=1166110306]
@@ -423,6 +441,15 @@ region_rect = Rect2(0, 0, 74, 32)
 
 [node name="CatMerchant" parent="." instance=ExtResource("cat_shop")]
 position = Vector2(1150, 418)
+
+[node name="SideTrail" type="Area2D" parent="." groups=["interactable"]]
+position = Vector2(1222, 418)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("chain_route")
+chapter = 2
+steps = PackedVector2Array(39, -24, 94, -46, 147, -67, 202, -87, 259, -106, 315, -121, 373, -113, 432, -95, 491, -108, 549, -124, 605, -118)
 
 [node name="Characters" type="Node2D" parent="." unique_id=408732512]
 z_index = 3
@@ -518,7 +545,7 @@ texture_repeat = 2
 scale = Vector2(1, 0.46875)
 texture = ExtResource("logs")
 region_enabled = true
-region_rect = Rect2(0, 0, 224, 32)
+region_rect = Rect2(0, 0, 48, 32)
 
 [node name="Exit" type="Area2D" parent="." unique_id=1728116833]
 position = Vector2(1825, 390)
@@ -540,7 +567,7 @@ zoom = Vector2(2, 2)
 [node name="Sluice" type="Node2D" parent="." unique_id=604388373]
 
 [node name="FarBank" type="StaticBody2D" parent="Sluice" unique_id=400031297]
-position = Vector2(1755, 438)
+position = Vector2(1775, 438)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sluice/FarBank" unique_id=117277347]
 shape = SubResource("Box31")
@@ -550,7 +577,7 @@ texture_repeat = 2
 scale = Vector2(1, 1.25)
 texture = ExtResource("ground")
 region_enabled = true
-region_rect = Rect2(0, 0, 350, 32)
+region_rect = Rect2(0, 0, 310, 32)
 
 [node name="RootStep" type="StaticBody2D" parent="Sluice" unique_id=64307909]
 position = Vector2(1165, 355)
@@ -581,7 +608,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 131, 32)
 
 [node name="Boardwalk" type="StaticBody2D" parent="Sluice" unique_id=850213832]
-position = Vector2(1485, 475)
+position = Vector2(1620, 475)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sluice/Boardwalk" unique_id=387241840]
@@ -592,7 +619,7 @@ texture_repeat = 2
 scale = Vector2(1, 0.46875)
 texture = ExtResource("logs")
 region_enabled = true
-region_rect = Rect2(0, 0, 197, 32)
+region_rect = Rect2(0, 0, 48, 32)
 
 [node name="Pool" type="Polygon2D" parent="Sluice" unique_id=1096510907]
 position = Vector2(1071, 409)
@@ -624,47 +651,51 @@ position = Vector2(1384, 310)
 texture = ExtResource("stone")
 
 [node name="WheelSign" type="Label" parent="Sluice" unique_id=1893578179]
-offset_left = 884
-offset_top = 334
+mouse_filter = 2
+offset_left = 899
+offset_top = 346
 text = "Water wheel"
-offset_right = 1017
-offset_bottom = 354
+offset_right = 1011
+offset_bottom = 366
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="RootMark" type="Label" parent="Sluice" unique_id=2035395472]
-offset_left = 1030
-offset_top = 355
+mouse_filter = 2
+offset_left = 1029
+offset_top = 346
 text = "Mouse hole"
-offset_right = 1118
-offset_bottom = 375
+offset_right = 1129
+offset_bottom = 366
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="CanopyMark" type="Label" parent="Sluice" unique_id=1603431283]
-offset_left = 1186
-offset_top = 213
+mouse_filter = 2
+offset_left = 1249.5
+offset_top = 225
 text = "Tree ledge"
-offset_right = 1331
-offset_bottom = 233
+offset_right = 1354.5
+offset_bottom = 245
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="TrailMark" type="Label" parent="Sluice" unique_id=808393517]
-offset_left = 1740
-offset_top = 338
+mouse_filter = 2
+offset_left = 1769
+offset_top = 335
 text = "Forest trail"
-offset_right = 1869
-offset_bottom = 358
+offset_right = 1881
+offset_bottom = 355
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="CanopyScenery" type="Node2D" parent="." unique_id=1675847984]
@@ -1279,7 +1310,10 @@ color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
 [node name="Lift1" type="AnimatableBody2D" parent="Platforming" unique_id=996779152 groups=["level_floaters"]]
-position = Vector2(861, 394)
+metadata/crossing = 1
+collision_layer = 0
+visible = false
+position = Vector2(660, 405)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift1" unique_id=2077680958]
@@ -1287,10 +1321,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift1" unique_id=535063711]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift1" unique_id=1532286434]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -1314,7 +1351,10 @@ color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
 [node name="Lift2" type="AnimatableBody2D" parent="Platforming" unique_id=1605274582 groups=["level_floaters"]]
-position = Vector2(1711, 394)
+metadata/crossing = 1
+collision_layer = 0
+visible = false
+position = Vector2(723, 392)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift2" unique_id=1009948308]
@@ -1322,10 +1362,13 @@ shape = SubResource("Lift2")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift2" unique_id=538440716]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift2" unique_id=1677929395]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -1357,7 +1400,7 @@ patrol_distance = 24.0
 detect_inactive = false
 
 [node name="Patrol2" parent="Encounter" unique_id=1509873745 instance=ExtResource("campaign_slime_purple")]
-position = Vector2(1005, 418)
+position = Vector2(1134, 418)
 patrol_distance = 24.0
 detect_inactive = false
 
@@ -1411,7 +1454,10 @@ color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
 [node name="Lift3" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-position = Vector2(1629, 393)
+metadata/crossing = 1
+collision_layer = 0
+visible = false
+position = Vector2(785, 403)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift3"]
@@ -1419,15 +1465,21 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift3"]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift3"]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="Lift4" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-position = Vector2(1671, 367)
+metadata/crossing = 2
+collision_layer = 0
+visible = false
+position = Vector2(1424, 405)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4"]
@@ -1435,15 +1487,21 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift4"]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift4"]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="Lift5" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-position = Vector2(1726, 345)
+metadata/crossing = 2
+collision_layer = 0
+visible = false
+position = Vector2(1487, 393)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5"]
@@ -1451,15 +1509,21 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift5"]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift5"]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="Lift6" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-position = Vector2(1769, 389)
+metadata/crossing = 2
+collision_layer = 0
+visible = false
+position = Vector2(1551, 402)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift6"]
@@ -1467,10 +1531,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift6"]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift6"]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -1483,3 +1550,86 @@ patrol_distance = 18.0
 position = Vector2(1660, 418)
 detect_inactive = false
 patrol_distance = 18.0
+
+[node name="ShallowPool0" type="Area2D" parent="Platforming"]
+position = Vector2(398.0, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 353.0
+metadata/right_safe_x = 443.0
+metadata/runoff = true
+metadata/calm_only = true
+
+[node name="Water" type="Polygon2D" parent="Platforming/ShallowPool0"]
+color = Color(0.13, 0.39, 0.48, 1)
+polygon = PackedVector2Array(-32, 0, -32, -4, -24, -6, -4, -4, 8, -6, 24, -5, 32, -4, 32, 0, 32, 6, -32, 6)
+
+[node name="Foam" type="Line2D" parent="Platforming/ShallowPool0"]
+width = 1.5
+default_color = Color(0.63, 0.84, 0.77, 1)
+points = PackedVector2Array(-32, -4, -24, -6, -4, -4, 8, -6, 24, -5, 32, -4, 32, 0)
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowPool0"]
+position = Vector2(0, -3.0)
+shape = SubResource("Runoff0")
+
+[node name="ShallowLog0" type="AnimatableBody2D" parent="Platforming"]
+position = Vector2(398, 401)
+z_index = 1
+collision_mask = 0
+metadata/float_offset = Vector2(2, -5)
+metadata/float_duration = 1.7
+metadata/calm_only = true
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowLog0"]
+shape = SubResource("SwampLog")
+one_way_collision = true
+
+[node name="Bark" type="Polygon2D" parent="Platforming/ShallowLog0"]
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 25, 0, 23, 31, 2, 31)
+polygon = PackedVector2Array(-12.5, -3, 12.5, -3, 10.5, 3, -10.5, 3)
+
+[node name="ShallowPool1" type="Area2D" parent="Platforming"]
+position = Vector2(1019.0, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 976.0
+metadata/right_safe_x = 1062.0
+metadata/runoff = true
+metadata/calm_only = true
+
+[node name="Water" type="Polygon2D" parent="Platforming/ShallowPool1"]
+color = Color(0.13, 0.39, 0.48, 1)
+polygon = PackedVector2Array(-30, 0, -30, -4, -22, -6, -4, -4, 8, -6, 22, -5, 30, -4, 30, 0, 30, 6, -30, 6)
+
+[node name="Foam" type="Line2D" parent="Platforming/ShallowPool1"]
+width = 1.5
+default_color = Color(0.63, 0.84, 0.77, 1)
+points = PackedVector2Array(-30, -4, -22, -6, -4, -4, 8, -6, 22, -5, 30, -4, 30, 0)
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowPool1"]
+position = Vector2(0, -3.0)
+shape = SubResource("Runoff1")
+
+[node name="ShallowLog1" type="AnimatableBody2D" parent="Platforming"]
+position = Vector2(1019, 400)
+z_index = 1
+collision_mask = 0
+metadata/float_offset = Vector2(2, -5)
+metadata/float_duration = 1.7
+metadata/calm_only = true
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowLog1"]
+shape = SubResource("SwampLog")
+one_way_collision = true
+
+[node name="Bark" type="Polygon2D" parent="Platforming/ShallowLog1"]
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 25, 0, 23, 31, 2, 31)
+polygon = PackedVector2Array(-12.5, -3, 12.5, -3, 10.5, 3, -10.5, 3)
+
+[node name="StoryChoices" type="Node" parent="."]
+script = ExtResource("story_choices")
