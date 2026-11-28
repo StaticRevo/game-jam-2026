@@ -51,6 +51,9 @@ self_modulate = Color(0.5, 0.65, 1, 1)
 position = Vector2(88, 404)
 texture = ExtResource("cap_teal")
 
+[node name="EastWater" parent="CanopyScenery" parent_id_path=PackedInt32Array(1675847984) index="1" unique_id=164023374]
+polygon = PackedVector2Array(-100, -56, 100, -56, 100.000015, -0.9727936, 100, 56, -100, 56)
+
 [node name="Runoff0" type="Area2D" parent="Platforming" parent_id_path=PackedInt32Array(2083579266) index="14" unique_id=1863687568]
 position = Vector2(399.5, 418)
 collision_layer = 0
