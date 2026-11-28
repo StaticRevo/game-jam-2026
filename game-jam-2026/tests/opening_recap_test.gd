@@ -27,7 +27,7 @@ func _run():
 	check(l.reaction_caption.is_empty() and l.human.is_active, "play resumes after the opening")
 	var sc = l.get_node("StoryChoices")
 	var missed: Array = sc.missed_lines()
-	check(missed.size() == 2, "missed what-ifs: %s" % [missed])
+	check(missed.size() == 3, "missed what-ifs: %s" % [missed])
 	l.boardwalk_open = true
 	l.human.global_position = l.get_node("Exit").global_position
 	await frames(150)

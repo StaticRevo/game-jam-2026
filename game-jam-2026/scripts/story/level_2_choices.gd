@@ -1,4 +1,7 @@
 extends Node
+## Level 2 also has one choice that changes Level 3: a lost owlet on the east
+## bank. The human lifts it back to its branch ("owl_helps": its mother carries
+## off a Sky Ruins guard) or Ginger chases it ("owl_angry": an extra guard).
 ## Makes Level 2 easier or harder depending on the choices made in Level 1.
 ##   Both choices -> easy, one -> medium, none -> hard (the normal Level 2).
 ##   "mice_help": the ledge mouse is already at the hanging rock (guide only one).
@@ -14,6 +17,10 @@ const DOG_TEXTURE := preload("res://assets/sprites/level_1/dog.png")
 var mice_help := false
 var dog_follows := false
 var dog: Sprite2D
+var owlet: Sprite2D
+var owlet_choice := ""   # "", "helped" or "chased"
+const OWLET_SPOT := Vector2(1045, 407)
+const REACH := 34.0
 
 
 func _ready() -> void:
@@ -39,6 +46,7 @@ func _pretend(mice: bool, has_dog: bool) -> void:
 
 
 func _apply() -> void:
+	_make_owlet()
 	if mice_help:
 		var mouse: Node2D = level.get_node("Sluice/CanopyMouse")
 		mouse.position = Vector2(1374, 410.5)
@@ -242,10 +250,12 @@ func _heart_icon() -> Node2D:
 ## What-if lines for paths the player didn't take (shown faded).
 func missed_lines() -> Array[String]:
 	var out: Array[String] = []
-	if not mice_help:
+	if not StoryState.happens("mice_help"):
 		out.append("What if you had shared your food with the mouse?")
-	if not StoryState.has_choice("l1_dog"):
+	if not StoryState.happens("startled_dog"):
 		out.append("What if Ginger had startled the dog?")
+	if not StoryState.happens("dog_follows"):
+		out.append("What if you had petted the dog?")
 	if not StoryState.happens("frightened_mouse"):
 		out.append("What if Ginger had pounced on the mouse?")
 	return out
@@ -320,3 +330,72 @@ func _card_line(box: VBoxContainer, text: String, size: int, col: Color) -> Labe
 func _pop(label: Label) -> void:
 	var t := label.create_tween()
 	t.tween_property(label, "modulate:a", 1.0, 0.3)
+
+
+# --- Level 2 choice: the lost owlet (changes Level 3) -------------------------
+
+func _make_owlet() -> void:
+	owlet = preload("res://scripts/story_owl.gd").new()
+	owlet.name = "Owlet"
+	owlet.z_index = 2
+	level.add_child(owlet)
+	owlet.scale = Vector2.ONE * 0.05
+	owlet.position = OWLET_SPOT
+
+
+## Used by level_2.gd to show the interaction prompt.
+func prompt_for(actor: Node2D) -> Dictionary:
+	if owlet == null or owlet_choice != "" or not owlet.visible or actor == null:
+		return {}
+	if level.get("complete") or not str(level.get("reaction_caption")).is_empty():
+		return {}
+	if actor.position.distance_to(owlet.position) > REACH:
+		return {}
+	return {"target": owlet, "label": "Lift to branch" if actor == level.get("human") else "Chase"}
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if _waiting_for_key or not event.is_action_pressed("interact") or event.is_echo():
+		return
+	var actor: Node2D = level.get("active")
+	if prompt_for(actor).is_empty():
+		return
+	get_viewport().set_input_as_handled()
+	choose_owlet(actor == level.get("human"))
+
+
+func choose_owlet(by_human: bool) -> void:
+	StoryState.last_actor = &"human" if by_human else &"ginger"
+	ButterflySignal.spawn(owlet)
+	if by_human:
+		owlet_choice = "helped"
+		StoryState.set_choice("l2_owlet", "owl_helps", 1.0, "You lifted a lost owlet back to its branch, so its mother watched over you in the Sky Ruins.")
+		StoryFX.hearts(owlet)
+		owlet.set_flying(true)
+		await ReactionJuice.swoop(level, owlet, OWLET_SPOT + Vector2(10, -110), 0.9, -30.0, false)
+	else:
+		owlet_choice = "chased"
+		StoryState.set_choice("l2_owlet", "owl_angry", 1.0, "Ginger chased a lost owlet. Its cries woke an extra guard in the Sky Ruins.")
+		StoryFX.exclaim(owlet)
+		await ReactionJuice.startle(level, owlet, 8.0)
+		owlet.set_flying(true)
+		await ReactionJuice.swoop(level, owlet, OWLET_SPOT + Vector2(260, -90), 0.8, -20.0, false)
+	var fade := owlet.create_tween()
+	fade.tween_property(owlet, "modulate:a", 0.0, 0.3)
+	await fade.finished
+	owlet.hide()
+	level.get("rewind").checkpoint()  # lock the choice in
+
+
+func _owl_icon() -> Node2D:
+	var icon := Node2D.new()
+	var body := Polygon2D.new()
+	body.polygon = PackedVector2Array([Vector2(-7, 8), Vector2(-9, -2), Vector2(-7, -9), Vector2(-3, -6), Vector2(3, -6), Vector2(7, -9), Vector2(9, -2), Vector2(7, 8)])
+	body.color = Color("#8a5a34")
+	icon.add_child(body)
+	for x in [-3.5, 3.5]:
+		var eye := Polygon2D.new()
+		eye.polygon = PackedVector2Array([Vector2(x - 2, -3), Vector2(x + 2, -3), Vector2(x + 2, 1), Vector2(x - 2, 1)])
+		eye.color = Color("#f4e3a1")
+		icon.add_child(eye)
+	return icon

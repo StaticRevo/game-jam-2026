@@ -24,6 +24,17 @@ var hint_time := 0.0
 
 func _ready() -> void:
 	StoryState.begin_level("level_3")
+	var story := preload("res://scripts/story/level_3_choices.gd").new()
+	story.name = "StoryChoices"  # Butterfly effect from Level 2 + the end-of-game card
+	add_child(story)
+	var gears := preload("res://scripts/story/mill_gears.gd").new()
+	gears.name = "MillGears"  # meshing gears that spin up with the switches
+	add_child(gears)
+	gears.setup(self)
+	var rotor := preload("res://scripts/story/wind_rotor.gd").new()
+	rotor.name = "WindRotorFx"  # windmill + wind gusts + rope to the first bridge
+	add_child(rotor)
+	rotor.setup(self)
 	if StoryState.happens("mice_help"):
 		ground_pin = true
 		$Machines/DrainPin.modulate = Color("#91e5b9")
@@ -81,7 +92,7 @@ func _physics_process(delta: float) -> void:
 
 	if can_move and ((final_gate_open and $Exit.overlaps_body(active)) or $SideTrail.at_exit(active)):
 		complete = true
-		finish_after_pause("res://scenes/sky_home.tscn")
+		$StoryChoices.finish("res://scenes/sky_home.tscn")  # "Because of you..." card
 	_update_machines()
 	sync_campaign_state([route, hatch_open, ground_pin, loft_pin, first_bridge_open, second_bridge_open, final_gate_open])
 	if not restarting_after_death:
@@ -94,12 +105,6 @@ func _process(delta: float) -> void:
 	for ripple: Polygon2D in $Ripples.get_children():
 		ripple.offset.x = sin(ambient_time * 1.3 + ripple.position.x) * 16.0
 		ripple.modulate.a = 0.45 + 0.45 * absf(sin(ambient_time + ripple.position.y))
-	if first_bridge_open or not reaction_caption.is_empty():
-		$Machines/WindRotor.rotation += delta * 2.9
-	if ground_pin:
-		$Machines/Gears.rotation += delta * 2.0
-	if loft_pin:
-		$Machines/Pinion.rotation -= delta * 3.0
 	if $Machines/WindRibbon.visible:
 		$Machines/WindRibbon.scale.y = 0.75 + 0.23 * sin(ambient_time * 7.0)
 
