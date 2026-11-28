@@ -12,6 +12,11 @@ filter_clip = true
 
 [sub_resource type="Resource" id="profile"]
 script = ExtResource("data")
+item_id = &"staff"
+category = "Magic staff"
+rarity = 4
+ground_scale = 0.66
+description = "A powerful ranged cast with a slower recovery."
 weapon_name = "Staff"
 texture = SubResource("weapon_texture")
 weapon_type = 1

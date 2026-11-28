@@ -254,3 +254,22 @@ func _update_prompt() -> void:
 	elif hatch_open:
 		objective = "Send Ginger through the low passage. Press %s beside the loose stone." % settings.key_label(&"interact")
 	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective
+
+func puzzle_interaction_prompt() -> Dictionary:
+	if not first_bridge_open:
+		if active == ginger and hatch_open and _near($Machines/Wedge):
+			return {"target": $Machines/Wedge, "label": "Release"}
+		return {}
+	if not second_bridge_open:
+		if active == human and _near($Machines/Selector):
+			return {"target": $Machines/Selector, "label": "Turn dial"}
+		if active == ginger:
+			if not ground_pin and route == Route.GROUND and _near($Machines/DrainPin):
+				return {"target": $Machines/DrainPin, "label": "Activate"}
+			if not loft_pin and ground_pin and route == Route.LOFT and _near($Machines/LoftPin):
+				return {"target": $Machines/LoftPin, "label": "Activate"}
+			if route == Route.BRIDGE and ground_pin and loft_pin and _holds(human, $Machines/PumpPedal) and _near($Machines/Bell):
+				return {"target": $Machines/Bell, "label": "Ring"}
+	if second_bridge_open and not final_gate_open and active == human and _holds(ginger, $Machines/PawPlate) and _near($Machines/Crank):
+		return {"target": $Machines/Crank, "label": "Open"}
+	return {}

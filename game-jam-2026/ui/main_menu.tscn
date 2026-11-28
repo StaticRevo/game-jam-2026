@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://yehj461wbkhx" path="res://ui/main_menu.gd" id="1"]
 [ext_resource type="FontFile" uid="uid://wktpqf22ey0m" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2"]
-[ext_resource type="Script" uid="uid://j0dv4dqtl33v" path="res://ui/storm_backdrop.gd" id="3"]
+[ext_resource type="Script" path="res://ui/forest_loop.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/AssetsChris/Free Pixel Art Forest/Preview/Background.png" id="4"]
+[ext_resource type="AudioStream" path="res://assets/AssetsChris/Music/Menu Music.ogg" id="5"]
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
 content_margin_left = 22.0
@@ -33,12 +35,18 @@ theme = SubResource("Theme")
 script = ExtResource("1")
 play_scene = "res://scenes/prologue.tscn"
 
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5")
+autoplay = true
+
 [node name="Forest" type="Control" parent="." unique_id=1227898696]
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
+clip_contents = true
 mouse_filter = 2
 script = ExtResource("3")
+forest_texture = ExtResource("4")
 
 [node name="Center" type="CenterContainer" parent="." unique_id=2059632345]
 layout_mode = 0

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://1rl5xsr74grt"]
 
-[ext_resource type="Texture2D" uid="uid://bvqn2u5ke1qio" path="res://assets/sprites/world_tileset.png" id="1_lnu2h"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world_tileset.png" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://d1pvqyelaaw66" path="res://scenes/characters/cat.tscn" id="2_lbhrr"]
 [ext_resource type="PackedScene" path="res://scenes/characters/soldier.tscn" id="3_iywne"]
 [ext_resource type="Script" uid="uid://c14xi4u04hujl" path="res://scripts/game.gd" id="4_controller"]

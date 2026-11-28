@@ -2,30 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bjndgdatxcwh3" path="res://scripts/combat/player_combat.gd" id="combat"]
 [ext_resource type="Script" uid="uid://mnib1hjyaeju" path="res://scripts/characters/playable_character.gd" id="controller"]
-[ext_resource type="Texture2D" uid="uid://cslmt7ln476cd" path="res://assets/sprites/FreeCat/4_Cat_Fall-Sheet.png" id="fall_sheet"]
-[ext_resource type="Texture2D" uid="uid://b5f8mjjcjlh50" path="res://assets/sprites/FreeCat/1_Cat_Idle-Sheet.png" id="idle_sheet"]
-[ext_resource type="Texture2D" uid="uid://cfdf8mpuy1fu0" path="res://assets/sprites/FreeCat/3_Cat_Jump-Sheet.png" id="jump_sheet"]
-[ext_resource type="Texture2D" uid="uid://cp58cde6opcm0" path="res://assets/sprites/FreeCat/2_Cat_Run-Sheet.png" id="run_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/FinalCat/cat_idle_animation_final.png" id="idle_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/FinalCat/cat_jump_animation_final.png" id="jump_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/FinalCat/cat_run_animation_final.png" id="run_sheet"]
 
-[sub_resource type="AtlasTexture" id="fall_0"]
-atlas = ExtResource("fall_sheet")
-region = Rect2(0, 0, 32, 32)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="fall_1"]
-atlas = ExtResource("fall_sheet")
-region = Rect2(32, 0, 32, 32)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="fall_2"]
-atlas = ExtResource("fall_sheet")
-region = Rect2(64, 0, 32, 32)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="fall_3"]
-atlas = ExtResource("fall_sheet")
-region = Rect2(96, 0, 32, 32)
-filter_clip = true
+[ext_resource type="Texture2D" path="res://assets/sprites/FinalCat/cat_attack_animation_final.png" id="attack_sheet"]
 
 [sub_resource type="AtlasTexture" id="idle_0"]
 atlas = ExtResource("idle_sheet")
@@ -137,20 +118,51 @@ atlas = ExtResource("run_sheet")
 region = Rect2(288, 0, 32, 32)
 filter_clip = true
 
+[sub_resource type="AtlasTexture" id="attack_0"]
+atlas = ExtResource("attack_sheet")
+region = Rect2(0, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_1"]
+atlas = ExtResource("attack_sheet")
+region = Rect2(32, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_2"]
+atlas = ExtResource("attack_sheet")
+region = Rect2(64, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_3"]
+atlas = ExtResource("attack_sheet")
+region = Rect2(96, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_4"]
+atlas = ExtResource("attack_sheet")
+region = Rect2(128, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_5"]
+atlas = ExtResource("attack_sheet")
+region = Rect2(160, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_6"]
+atlas = ExtResource("attack_sheet")
+region = Rect2(192, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_7"]
+atlas = ExtResource("attack_sheet")
+region = Rect2(224, 0, 32, 32)
+filter_clip = true
+
 [sub_resource type="SpriteFrames" id="character_frames"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("fall_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("fall_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("fall_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("fall_3")
+"texture": SubResource("jump_3")
 }],
 "loop": 1,
 "name": &"fall",
@@ -236,10 +248,15 @@ animations = [{
 "loop": 1,
 "name": &"run",
 "speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("attack_0")}, {"duration": 1.0, "texture": SubResource("attack_1")}, {"duration": 1.0, "texture": SubResource("attack_2")}, {"duration": 1.0, "texture": SubResource("attack_3")}, {"duration": 1.0, "texture": SubResource("attack_4")}, {"duration": 1.0, "texture": SubResource("attack_5")}, {"duration": 1.0, "texture": SubResource("attack_6")}, {"duration": 1.0, "texture": SubResource("attack_7")}],
+"loop": 0,
+"name": &"attack",
+"speed": 16.0
 }]
 
 [sub_resource type="RectangleShape2D" id="body_shape"]
-size = Vector2(12, 14)
+size = Vector2(6, 7)
 
 [sub_resource type="CircleShape2D" id="interaction_reach"]
 radius = 24.0
@@ -254,9 +271,8 @@ move_animation = &"run"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1023006518]
 position = Vector2(0, -12)
 sprite_frames = SubResource("character_frames")
-animation = &"run"
+animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.6586179
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2042444314]
 position = Vector2(0, -7)

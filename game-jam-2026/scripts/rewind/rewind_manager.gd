@@ -36,6 +36,9 @@ func _ready() -> void:
 	_initialize.call_deferred()
 
 func _initialize() -> void:
+	for marker in get_tree().get_nodes_in_group(&"enemy_spawner"):
+		if get_parent().is_ancestor_of(marker):
+			marker.spawn_for_attempt()
 	_discover_branch(get_parent())
 	if not locked:
 		_record()
@@ -96,7 +99,10 @@ func get_history_seconds() -> float:
 
 func _queue_discovery(node: Node) -> void:
 	if node != self and get_parent().is_ancestor_of(node) and node.has_method(&"rewind_properties"):
-		_discover_branch.call_deferred(node)
+		_discover_queued.call_deferred(weakref(node))
+
+func _discover_queued(reference: WeakRef) -> void:
+	_discover_branch(reference.get_ref() as Node)
 
 func _discover_branch(node: Node) -> void:
 	if not is_instance_valid(node) or not node.is_inside_tree():

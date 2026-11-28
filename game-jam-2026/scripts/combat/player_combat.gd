@@ -57,7 +57,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"attack"):
 		_attack_requested = true
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed(&"drop_weapon"):
+	elif actor.is_in_group(&"human") and event.is_action_pressed(&"drop_weapon"):
 		_drop_requested = true
 		get_viewport().set_input_as_handled()
 
@@ -97,7 +97,7 @@ func equip(pickup: Area2D) -> bool:
 	return true
 
 func drop_weapon() -> void:
-	if equipped_weapon == null:
+	if not actor.is_in_group(&"human") or not actor.is_alive() or equipped_weapon == null:
 		return
 	cancel_attack()
 	var side := -1.0 if actor.sprite.flip_h else 1.0

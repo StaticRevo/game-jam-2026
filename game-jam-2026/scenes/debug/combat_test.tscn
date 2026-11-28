@@ -20,6 +20,14 @@
 [ext_resource type="PackedScene" path="res://scenes/weapons/bow.tscn" id="bow"]
 [ext_resource type="PackedScene" path="res://scenes/weapons/staff.tscn" id="staff"]
 
+[ext_resource type="PackedScene" path="res://scenes/enemies/mushroom_mob.tscn" id="mushroom"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_spawner.tscn" id="spawner"]
+[ext_resource type="Script" path="res://scripts/interactables/inventory_pickup.gd" id="pickup"]
+[ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="coin"]
+
+[sub_resource type="RectangleShape2D" id="coin_shape"]
+size = Vector2(14, 14)
+
 [sub_resource type="RectangleShape2D" id="floor"]
 size = Vector2(1600, 64)
 
@@ -88,27 +96,35 @@ position = Vector2(180, 240)
 
 [node name="Sword" parent="WeaponRack" instance=ExtResource("sword")]
 position = Vector2(218, 240)
+show_name = true
 
 [node name="Dagger" parent="WeaponRack" instance=ExtResource("dagger")]
 position = Vector2(276, 240)
+show_name = true
 
 [node name="Axe" parent="WeaponRack" instance=ExtResource("axe")]
 position = Vector2(334, 240)
+show_name = true
 
 [node name="Hammer" parent="WeaponRack" instance=ExtResource("hammer")]
 position = Vector2(392, 240)
+show_name = true
 
 [node name="Spear" parent="WeaponRack" instance=ExtResource("spear")]
 position = Vector2(450, 240)
+show_name = true
 
 [node name="Club" parent="WeaponRack" instance=ExtResource("club")]
 position = Vector2(508, 240)
+show_name = true
 
 [node name="Bow" parent="WeaponRack" instance=ExtResource("bow")]
-position = Vector2(566, 240)
+position = Vector2(548, 240)
+show_name = true
 
 [node name="Staff" parent="WeaponRack" instance=ExtResource("staff")]
 position = Vector2(624, 240)
+show_name = true
 
 [node name="GreenSlime" parent="." instance=ExtResource("green")]
 position = Vector2(726, 240)
@@ -125,3 +141,51 @@ position = Vector2(1320, 240)
 [node name="HUD" parent="." instance=ExtResource("hud")]
 
 [node name="RewindManager" parent="." instance=ExtResource("rewind")]
+
+[node name="MushroomMob" parent="." instance=ExtResource("mushroom")]
+position = Vector2(1450, 240)
+
+[node name="RandomCommon" parent="." instance=ExtResource("spawner")]
+position = Vector2(660, 240)
+spawn_chance = 0.85
+spawn_radius = 12.0
+enemy_weights = PackedFloat32Array(65, 20, 15, 0, 0)
+
+[node name="RandomRare" parent="." instance=ExtResource("spawner")]
+position = Vector2(1215, 240)
+spawn_chance = 0.40
+spawn_radius = 12.0
+
+[node name="RandomGuaranteed" parent="." instance=ExtResource("spawner")]
+position = Vector2(1540, 240)
+guarantee_spawn = true
+spawn_radius = 12.0
+enemy_weights = PackedFloat32Array(30, 25, 40, 5, 0)
+
+[node name="SupplyCoin1" type="Area2D" parent="." groups=["interactable"]]
+position = Vector2(200, 230)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("pickup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SupplyCoin1"]
+shape = SubResource("coin_shape")
+
+[node name="Coin" type="Sprite2D" parent="SupplyCoin1"]
+texture = ExtResource("coin")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="SupplyCoin2" type="Area2D" parent="." groups=["interactable"]]
+position = Vector2(250, 230)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("pickup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SupplyCoin2"]
+shape = SubResource("coin_shape")
+
+[node name="Coin" type="Sprite2D" parent="SupplyCoin2"]
+texture = ExtResource("coin")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)

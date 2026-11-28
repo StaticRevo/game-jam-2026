@@ -12,6 +12,11 @@ filter_clip = true
 
 [sub_resource type="Resource" id="profile"]
 script = ExtResource("data")
+item_id = &"spear"
+category = "Spear"
+rarity = 2
+ground_scale = 0.62
+description = "A long thrust that lets you strike from farther away."
 weapon_name = "Spear"
 texture = SubResource("weapon_texture")
 weapon_type = 0
