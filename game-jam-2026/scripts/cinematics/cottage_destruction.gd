@@ -1,7 +1,8 @@
 extends Node2D
 
 const HOUSE = preload("res://assets/background/House.png")
-const HOUSE_FEET := Vector2(42, 83)
+# Use the wall foundations as the ground contact so the doorstep sits in the grass.
+const HOUSE_FEET := Vector2(42, 79)
 const ROOF_HINGE := Vector2(42, 46)
 const ART_SCALE := 1.38
 const STRIKE := 4.1
@@ -33,7 +34,7 @@ func _draw() -> void:
 	elif damage < 1.0:
 		_draw_house_piece(WALLS, HOUSE_FEET, 1.0 - damage)
 	if damage > 0.0 and wreck != null:
-		draw_texture_rect(wreck, Rect2(-50, -94, 101, 94), false, Color(1, 1, 1, damage))
+		draw_texture_rect(wreck, Rect2(-50, -91, 101, 94), false, Color(1, 1, 1, damage))
 	if _clock >= STRIKE and not _after:
 		_draw_roof(ROOF_LEFT, -1.0, STRIKE)
 		_draw_roof(ROOF_RIGHT, 1.0, STRIKE + 0.32)
