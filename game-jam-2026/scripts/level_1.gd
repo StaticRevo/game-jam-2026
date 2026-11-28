@@ -50,6 +50,7 @@ func _restore_roof_scene_nodes() -> void:
 func _ready() -> void:
 	_restore_roof_scene_nodes()
 	setup_campaign()
+	silent_reactions = true  # show, don't tell
 	$HUD/Card/Rows/Header/Title.text = "Chapter 1: Trouble at Home"
 	get_viewport().size_changed.connect(_resize_hud)
 	_resize_hud()
@@ -180,12 +181,18 @@ func _drop_cheese() -> void:
 	var owl := $CheeseChain/Owl as StoryOwl
 	var brace: Node2D = $CheeseChain/ShelfBrace
 
+	# Ginger nudges the cheese: it teeters, then drops.
 	await present_reaction("Ginger! That cheese was my lunch!", cheese)
-	await _tip(cheese, Vector2(451, 410), 1.4, 0.6)
+	await ReactionJuice.wobble(self, cheese, 0.25)
+	await ReactionJuice.fall(self, cheese, Vector2(451, 410), 1.4, 0.5, 0.5)
+
+	# A mouse darts out and grabs it.
 	await present_reaction("Well, it's the mouse's lunch now.", mouse)
+	mouse.position = Vector2(400, 411.75)
 	mouse.show()
-	await _move(mouse, Vector2(451, 411.75), 0.55)
+	await ReactionJuice.scurry(self, mouse, Vector2(451, 411.75), 0.5)
 	cheese.reparent(mouse, true)
+	await ReactionJuice.startle(self, mouse, 6.0)
 
 	# Hold on the mouse so the audience sees the owl enter the shot.
 	await present_reaction("The mouse is out in the open. Look over the garden wall!", mouse)
@@ -243,30 +250,46 @@ func _drop_flowerpot() -> void:
 	var lever: Node2D = $PotChain/GateLever
 	var gate: StaticBody2D = $PotChain/ExitGate
 
+	# The pot topples and smashes right by the sleeping dog.
 	await present_reaction("Oh no, Ginger pushed the flowerpot! Right next to the sleeping dog!", flowerpot)
-	await _tip(flowerpot, Vector2(1032, 405), 1.2, 0.65)
-	await present_reaction("He's awake! Watch out for the fence!", dog)
-	await _move(dog, Vector2(1007, 374), 0.25)
-	await _move(dog, Vector2(1070, 404.1875), 0.4)
+	await ReactionJuice.wobble(self, flowerpot, 0.2)
+	await ReactionJuice.fall(self, flowerpot, Vector2(1032, 405), 1.2, 0.55, 1.0)
+	StoryFX.shards(flowerpot, Color(0.78, 0.42, 0.25), 8)
 
+	# The dog jolts awake and bolts, crashing into the fence.
+	await present_reaction("He's awake! Watch out for the fence!", dog)
+	await ReactionJuice.startle(self, dog, 14.0)
+	await ReactionJuice.swoop(self, dog, Vector2(1007, 374), 0.25, -18.0)
+	await ReactionJuice.swoop(self, dog, Vector2(1070, 404.1875), 0.4, -26.0)
+	ReactionJuice.impact(self, dog, 1.0)
+
+	# The fence goes over and the logs it held come rolling out.
 	await present_reaction("That fence was holding the logs back. Here they come!", fence)
 	fence.collision_layer = 0
-	await _tip(fence, Vector2(1083, 413), -1.4, 0.55)
-	var roll := reaction_tween()
-	roll.tween_property(logs, "position", Vector2(1080, 395), 0.35)
-	roll.tween_property(logs, "position", Vector2(1158, 422), 0.65)
-	roll.parallel().tween_property(logs, "rotation", TAU, 0.65)
-	await roll.finished
+	await ReactionJuice.fall(self, fence, Vector2(1083, 413), -1.4, 0.5, 1.2)
+	var drop := reaction_tween()
+	drop.tween_property(logs, "position", Vector2(1080, 395), 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await drop.finished
+	await ReactionJuice.roll(self, logs, Vector2(1158, 422), TAU, 0.75)
+	ReactionJuice.impact(self, logs, 1.4)
 
+	# A log knocks the lever: clunk.
 	await present_reaction("Did you hear that clunk? A log hit the gate lever!", lever)
-	await _tip(lever, lever.position, 1.1, 0.45)
+	var flip := reaction_tween()
+	flip.tween_property(lever, "rotation", 1.1, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await flip.finished
+	StoryFX.shake(self, 1.5, 0.12)
+
+	# The gate grinds open and the logs settle into a bridge.
 	await present_reaction("The gate's open! And those logs look just wide enough to cross.", gate)
-	await _move(logs, log_bridge.position, 0.35)
+	await ReactionJuice.roll(self, logs, log_bridge.position, 0.5, 0.35)
 	logs.hide()
 	log_bridge.show()
+	ReactionJuice.squash(self, log_bridge, 0.2)
 	log_bridge.collision_layer = 1
-	await _move(gate, gate.position + Vector2(0, -140), 0.55)
+	await ReactionJuice.heave(self, gate, gate.position + Vector2(0, -140), 0.7)
 	gate.collision_layer = 0
+	await ReactionJuice.reveal(self, log_bridge)
 	pot_finished = true
 	_end_reaction()
 
@@ -321,6 +344,9 @@ func _update_prompt() -> void:
 	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective
 
 func puzzle_interaction_prompt() -> Dictionary:
+	var story_prompt: Dictionary = $StoryChoices.prompt_for(active)  # Butterfly effect choices
+	if not story_prompt.is_empty():
+		return story_prompt
 	if active == ginger:
 		if house_pedal_held and not cheese_started and _near($CheeseChain/Cheese):
 			return {"target": $CheeseChain/Cheese, "label": "Drop cheese"}
