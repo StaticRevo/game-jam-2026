@@ -1,9 +1,5 @@
 [gd_scene format=3 uid="uid://ouyvyid7wlf8"]
 
-[ext_resource type="Script" path="res://scripts/story/level_1_choices.gd" id="story_choices"]
-
-[ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
-
 [ext_resource type="Script" uid="uid://djlx8ye825vbn" path="res://scripts/level_1.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://fsg11ik81dqv" path="res://assets/sprites/level_1/brace.png" id="art_brace"]
 [ext_resource type="Texture2D" uid="uid://bb62114bgliti" path="res://assets/sprites/level_1/cheese.png" id="art_cheese"]
@@ -17,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bot1qgex6srj3" path="res://assets/sprites/level_1/lever.png" id="art_lever"]
 [ext_resource type="Texture2D" uid="uid://butiumbfswf86" path="res://assets/sprites/level_1/logs.png" id="art_logs"]
 [ext_resource type="Texture2D" uid="uid://v1fsw3rn1ens" path="res://assets/sprites/level_1/mouse.png" id="art_mouse"]
-[ext_resource type="Texture2D" uid="uid://c3a8w8trb7wgw" path="res://assets/sprites/level_1/owl.png" id="art_owl"]
+[ext_resource type="Texture2D" uid="uid://bn38utperis4l" path="res://assets/sprites/level_1/owl_sheet.png" id="art_owl"]
 [ext_resource type="Texture2D" uid="uid://b6a6wtl80xykn" path="res://assets/sprites/level_1/shelf.png" id="art_shelf"]
 [ext_resource type="PackedScene" uid="uid://d1pvqyelaaw66" path="res://scenes/characters/cat.tscn" id="campaign_cat"]
 [ext_resource type="PackedScene" uid="uid://bvqqtlhv2hykw" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
@@ -25,8 +21,10 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/slime_green.tscn" id="campaign_slime_green"]
 [ext_resource type="PackedScene" uid="uid://co16dt04am7qk" path="res://scenes/characters/soldier.tscn" id="campaign_soldier"]
 [ext_resource type="PackedScene" path="res://scenes/weapons/sword.tscn" id="campaign_weapon"]
+[ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 [ext_resource type="Texture2D" uid="uid://di4floyji06eh" path="res://assets/background/level_1/house_and_garden.png" id="home_background"]
 [ext_resource type="PackedScene" uid="uid://0gm4a3un6qjm" path="res://scenes/level_hud.tscn" id="hud"]
+[ext_resource type="Texture2D" uid="uid://6vtdodmv6txg" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
 [ext_resource type="Script" uid="uid://bfrkafovei485" path="res://scripts/level_platforming.gd" id="platforming_fix"]
 [ext_resource type="Script" uid="uid://b4kxib0h0cwca" path="res://scripts/interactables/inventory_pickup.gd" id="supply"]
 [ext_resource type="Texture2D" uid="uid://kvgmwdqhvm53" path="res://assets/sprites/coin.png" id="token"]
@@ -39,9 +37,6 @@ size = Vector2(440, 40)
 
 [sub_resource type="RectangleShape2D" id="Box3"]
 size = Vector2(240, 40)
-
-[sub_resource type="RectangleShape2D" id="Box4"]
-size = Vector2(82, 12)
 
 [sub_resource type="RectangleShape2D" id="Box5"]
 size = Vector2(115, 12)
@@ -81,6 +76,13 @@ size = Vector2(24, 6)
 
 [sub_resource type="RectangleShape2D" id="Lift2"]
 size = Vector2(40, 8)
+
+[sub_resource type="StyleBoxFlat" id="Wayfinding"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.08, 0.13, 0.16, 0.96)
+border_width_bottom = 1
+border_color = Color(0.48, 0.69, 0.61, 1)
 
 [node name="Level1" type="Node2D" unique_id=477391387]
 texture_filter = 1
@@ -286,20 +288,6 @@ texture = ExtResource("art_ground")
 region_enabled = true
 region_rect = Rect2(0, 0, 240, 32)
 
-[node name="FirstShelf" type="StaticBody2D" parent="Terrain" unique_id=1647175607]
-position = Vector2(277, 338)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/FirstShelf" unique_id=296435184]
-shape = SubResource("Box4")
-one_way_collision = true
-
-[node name="Visual" type="Sprite2D" parent="Terrain/FirstShelf" unique_id=923785547]
-texture_repeat = 2
-scale = Vector2(1, 0.375)
-texture = ExtResource("art_shelf")
-region_enabled = true
-region_rect = Rect2(0, 0, 82, 32)
-
 [node name="CheeseShelf" type="StaticBody2D" parent="Terrain" unique_id=786189849]
 position = Vector2(420, 279)
 
@@ -328,7 +316,7 @@ texture = ExtResource("art_shelf")
 region_enabled = true
 region_rect = Rect2(0, 0, 88, 32)
 
-[node name="CatMerchant" parent="." instance=ExtResource("cat_shop")]
+[node name="CatMerchant" parent="." unique_id=1444183775 instance=ExtResource("cat_shop")]
 position = Vector2(824, 418)
 
 [node name="Characters" type="Node2D" parent="." unique_id=469648383]
@@ -390,8 +378,10 @@ texture = ExtResource("art_mouse")
 
 [node name="Owl" type="Sprite2D" parent="CheeseChain" unique_id=1290095419]
 position = Vector2(468, 202)
-scale = Vector2(1.09375, 1.0625)
+scale = Vector2(0.085, 0.085)
 texture = ExtResource("art_owl")
+hframes = 4
+vframes = 2
 
 [node name="ShelfBrace" type="Sprite2D" parent="CheeseChain" unique_id=1445955504]
 position = Vector2(494, 390)
@@ -527,18 +517,23 @@ color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
 [node name="Lift1" type="AnimatableBody2D" parent="Platforming" unique_id=545435622 groups=["level_floaters"]]
-position = Vector2(723, 394)
+position = Vector2(192, 391)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift1" unique_id=1191295144]
+position = Vector2(64, -68)
 shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift1" unique_id=815965624]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+position = Vector2(64, -68)
+texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift1" unique_id=610673744]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -562,18 +557,23 @@ color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
 [node name="Lift2" type="AnimatableBody2D" parent="Platforming" unique_id=1893317690 groups=["level_floaters"]]
-position = Vector2(1286, 394)
+position = Vector2(230, 361)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift2" unique_id=1749991372]
+position = Vector2(88, -64)
 shape = SubResource("Lift2")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift2" unique_id=1922717133]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+position = Vector2(88, -64)
+texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift2" unique_id=1574171580]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -616,23 +616,16 @@ color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
 [node name="Lift3" type="AnimatableBody2D" parent="Platforming" unique_id=329301555 groups=["level_floaters"]]
-position = Vector2(432, 392)
+position = Vector2(336, 313)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift3" unique_id=1863206912]
-shape = SubResource("Lift1")
-one_way_collision = true
-
-[node name="Plank" type="Polygon2D" parent="Platforming/Lift3" unique_id=1636930514]
-color = Color(0.26, 0.48, 0.47, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift3" unique_id=1581474720]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="Lift4" type="AnimatableBody2D" parent="Platforming" unique_id=563405255 groups=["level_floaters"]]
-position = Vector2(472, 369)
+position = Vector2(814, 403)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4" unique_id=1380860043]
@@ -640,15 +633,18 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift4" unique_id=65443497]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift4" unique_id=696177388]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="Lift5" type="AnimatableBody2D" parent="Platforming" unique_id=781043072 groups=["level_floaters"]]
-position = Vector2(1234, 393)
+position = Vector2(864, 374)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5" unique_id=432184435]
@@ -656,15 +652,18 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift5" unique_id=915712076]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift5" unique_id=988934964]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="Lift6" type="AnimatableBody2D" parent="Platforming" unique_id=929703934 groups=["level_floaters"]]
-position = Vector2(1261, 365)
+position = Vector2(916, 349)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift6" unique_id=464087697]
@@ -672,10 +671,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift6" unique_id=1953836132]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift6" unique_id=242111822]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -712,9 +714,53 @@ patrol_distance = 18.0
 detect_inactive = false
 
 [node name="RuinsGuard2" parent="Encounter" unique_id=943278350 instance=ExtResource("campaign_demon_monster")]
-position = Vector2(1319, 418)
+position = Vector2(1329, 419)
 patrol_distance = 18.0
 detect_inactive = false
 
-[node name="StoryChoices" type="Node" parent="."]
-script = ExtResource("story_choices")
+[node name="Wayfinding" type="Node2D" parent="." unique_id=682141580]
+z_index = -1
+
+[node name="CheeseSign" type="Label" parent="Wayfinding" unique_id=653606783]
+offset_left = 360.0
+offset_top = 228.0
+offset_right = 480.0
+offset_bottom = 248.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Wayfinding")
+text = "Cheese shelf"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PedalSign" type="Label" parent="Wayfinding" unique_id=1071743930]
+offset_left = 318.0
+offset_top = 350.0
+offset_right = 426.0
+offset_bottom = 370.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Wayfinding")
+text = "House pedal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlateSign" type="Label" parent="Wayfinding" unique_id=1622962483]
+offset_left = 825.0
+offset_top = 334.0
+offset_right = 945.0
+offset_bottom = 354.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Wayfinding")
+text = "Garden plate"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PotSign" type="Label" parent="Wayfinding" unique_id=70171199]
+offset_left = 960.0
+offset_top = 271.0
+offset_right = 1056.0
+offset_bottom = 291.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Wayfinding")
+text = "Flowerpot"
+horizontal_alignment = 1
+vertical_alignment = 1

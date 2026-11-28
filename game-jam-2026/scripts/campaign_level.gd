@@ -126,7 +126,7 @@ func refresh_controls() -> void:
 		settings.key_label(&"pause_game"), InputMap.action_get_events("speed_boost")[0].as_text()]
 
 func can_open_game_menu() -> bool:
-	return not restarting_after_death and not $HUD/StoryLayer/ReactionBox.visible
+	return not get("complete") and not restarting_after_death and not $HUD/StoryLayer/ReactionBox.visible
 
 func _set_gameplay_hud(shown: bool) -> void:
 	$HUD/Card.visible = shown
@@ -185,7 +185,9 @@ func campaign_interaction_prompt(actor: CharacterBody2D) -> Dictionary:
 func puzzle_interaction_prompt() -> Dictionary:
 	return {}
 
-func campaign_objective(_actor: CharacterBody2D, objective: String) -> String:
+func campaign_objective(actor: CharacterBody2D, objective: String) -> String:
+	if $SideTrail.on_trail(actor):
+		return $SideTrail.destination_hint()
 	return objective
 
 
