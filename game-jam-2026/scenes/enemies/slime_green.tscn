@@ -1,21 +1,26 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dqw01yaex7l1e"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/slime_green.png" id="sheet"]
-[ext_resource type="Script" path="res://scripts/enemies/patrol_enemy.gd" id="enemy"]
+[ext_resource type="Script" uid="uid://pbaabx7ngee3" path="res://scripts/enemies/patrol_enemy.gd" id="enemy"]
+[ext_resource type="Texture2D" uid="uid://di35m02pnoynr" path="res://assets/sprites/slime_green.png" id="sheet"]
 
-[sub_resource type="AtlasTexture" id="frame_0_0"]
+[sub_resource type="AtlasTexture" id="frame_2_1"]
 atlas = ExtResource("sheet")
-region = Rect2(0, 0, 24, 24)
+region = Rect2(24, 48, 24, 24)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_0_1"]
+[sub_resource type="AtlasTexture" id="frame_2_0"]
 atlas = ExtResource("sheet")
-region = Rect2(24, 0, 24, 24)
+region = Rect2(0, 48, 24, 24)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_0_2"]
+[sub_resource type="AtlasTexture" id="frame_1_0"]
 atlas = ExtResource("sheet")
-region = Rect2(48, 0, 24, 24)
+region = Rect2(0, 24, 24, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2_3"]
+atlas = ExtResource("sheet")
+region = Rect2(72, 48, 24, 24)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_0_3"]
@@ -23,9 +28,24 @@ atlas = ExtResource("sheet")
 region = Rect2(72, 0, 24, 24)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_1_0"]
+[sub_resource type="AtlasTexture" id="frame_0_2"]
 atlas = ExtResource("sheet")
-region = Rect2(0, 24, 24, 24)
+region = Rect2(48, 0, 24, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_0_1"]
+atlas = ExtResource("sheet")
+region = Rect2(24, 0, 24, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_0_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 24, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2_2"]
+atlas = ExtResource("sheet")
+region = Rect2(48, 48, 24, 24)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_1_1"]
@@ -43,155 +63,101 @@ atlas = ExtResource("sheet")
 region = Rect2(72, 24, 24, 24)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_2_0"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 48, 24, 24)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="frame_2_1"]
-atlas = ExtResource("sheet")
-region = Rect2(24, 48, 24, 24)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="frame_2_2"]
-atlas = ExtResource("sheet")
-region = Rect2(48, 48, 24, 24)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="frame_2_3"]
-atlas = ExtResource("sheet")
-region = Rect2(72, 48, 24, 24)
-filter_clip = true
-
 [sub_resource type="SpriteFrames" id="animations"]
-animations = [
-{
-"frames": [
-{
-"duration": 1.0,
-"texture": SubResource("frame_0_0")
-},
-{
-"duration": 1.0,
-"texture": SubResource("frame_0_1")
-},
-{
-"duration": 1.0,
-"texture": SubResource("frame_0_2")
-},
-{
-"duration": 1.0,
-"texture": SubResource("frame_0_3")
-}
-],
-"loop": false,
-"name": &"emerge",
-"speed": 8.0
-},
-{
-"frames": [
-{
-"duration": 1.0,
-"texture": SubResource("frame_1_0")
-},
-{
-"duration": 1.0,
-"texture": SubResource("frame_1_1")
-},
-{
-"duration": 1.0,
-"texture": SubResource("frame_1_0")
-}
-],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-},
-{
-"frames": [
-{
-"duration": 1.0,
-"texture": SubResource("frame_1_0")
-},
-{
-"duration": 1.0,
-"texture": SubResource("frame_1_1")
-},
-{
-"duration": 1.0,
-"texture": SubResource("frame_1_2")
-},
-{
-"duration": 1.0,
-"texture": SubResource("frame_1_3")
-}
-],
-"loop": true,
-"name": &"move",
-"speed": 8.0
-},
-{
-"frames": [
-{
+animations = [{
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("frame_2_1")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("frame_2_0")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("frame_1_0")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("frame_2_3")
-}
-],
-"loop": false,
+}],
+"loop": 0,
 "name": &"attack",
 "speed": 11.0
-},
-{
-"frames": [
-{
-"duration": 1.0,
-"texture": SubResource("frame_2_2")
-},
-{
-"duration": 1.0,
-"texture": SubResource("frame_2_3")
-}
-],
-"loop": false,
-"name": &"hurt",
-"speed": 10.0
-},
-{
-"frames": [
-{
+}, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("frame_0_3")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("frame_0_2")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("frame_0_1")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("frame_0_0")
-}
-],
-"loop": false,
+}],
+"loop": 0,
 "name": &"death",
 "speed": 8.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("frame_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_0_3")
+}],
+"loop": 0,
+"name": &"emerge",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("frame_2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_2_3")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("frame_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_1_0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("frame_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_1_3")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 8.0
+}]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(12, 11)
@@ -199,27 +165,25 @@ size = Vector2(12, 11)
 [sub_resource type="CircleShape2D" id="detection"]
 radius = 72.0
 
-[node name="SlimeGreen" type="CharacterBody2D" groups=["enemy"]]
+[node name="SlimeGreen" type="CharacterBody2D" unique_id=864980347 groups=["enemy"]]
 texture_filter = 1
 collision_layer = 2
-collision_mask = 1
 script = ExtResource("enemy")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=600919004]
 position = Vector2(0, -12)
 sprite_frames = SubResource("animations")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=944957682]
 position = Vector2(0, -5.5)
 shape = SubResource("body")
 
-[node name="DetectionArea" type="Area2D" parent="."]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=241760148]
 position = Vector2(0, -6)
 collision_layer = 0
-collision_mask = 1
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=337077434]
 shape = SubResource("detection")

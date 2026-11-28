@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal died(character: CharacterBody2D)
+signal coins_changed(balance: int)
 
 const BOOST_DURATION: float = 0.65
 const BOOST_MULTIPLIER: float = 1.5
@@ -28,7 +29,11 @@ var boost_time_remaining: float = 0.0
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var sprite_rest_position: Vector2 = $AnimatedSprite2D.position
 
-var coins := 0
+var coins := 0:
+	set(value):
+		if coins != value:
+			coins = value
+			coins_changed.emit(coins)
 var speed_potion_time := 0.0
 var shield_potion_time := 0.0
 
@@ -117,12 +122,18 @@ func advance_movement(delta: float) -> void:
 	var animation := &"idle"
 	if not is_on_floor():
 		var airborne_animation := &"jump" if velocity.y < 0.0 else &"fall"
+		if airborne_animation == &"fall" and sprite.sprite_frames.has_animation(&"fall_start"):
+			if sprite.animation == &"jump" or (sprite.animation == &"fall_start" and sprite.is_playing()):
+				airborne_animation = &"fall_start"
 		if sprite.sprite_frames.has_animation(airborne_animation):
 			animation = airborne_animation
-	elif absf(velocity.x) > 1.0:
-		animation = move_animation
-	if sprite.animation != animation:
-		sprite.play(animation)
+	elif absf(get_real_velocity().x) > 2.0:
+		animation = &"run" if speed > move_speed and sprite.sprite_frames.has_animation(&"run") else move_animation
+	var moving := is_on_floor() and animation != &"idle"
+	var reference_speed := speed if animation == &"run" and move_animation != &"run" else move_speed
+	var cadence := clampf(absf(get_real_velocity().x) / maxf(reference_speed, 1.0), 0.45, 2.0) if moving else 1.0
+	if sprite.animation != animation or (moving and not is_equal_approx(sprite.get_playing_speed(), cadence)):
+		sprite.play(animation, cadence)
 
 func equip_weapon(pickup: Area2D) -> bool:
 	return combat.equip(pickup)
@@ -195,6 +206,15 @@ func die() -> void:
 	_cancel_interaction_animation()
 	if sprite.sprite_frames.has_animation(&"death"):
 		sprite.play(&"death")
+	elif is_in_group(&"human"):
+		sprite.animation = &"jump"
+		sprite.set_frame_and_progress(0, 0.0)
+		sprite.pause()
+		var side := -1.0 if sprite.flip_h else 1.0
+		var collapse := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		collapse.tween_property(sprite, "rotation", side * PI / 2.0, 0.20)
+		collapse.tween_property(sprite, "position", sprite_rest_position + Vector2(-side * 5.0, 10.0), 0.20)
+		collapse.tween_property(sprite, "modulate", Color(0.65, 0.69, 0.74, 0.9), 0.20)
 	else:
 		sprite.pause()
 		sprite.rotation = -PI / 2.0 if sprite.flip_h else PI / 2.0
@@ -205,21 +225,27 @@ func die() -> void:
 		manager.lock_for_attempt()
 	died.emit(self)
 
+func _item_quantities() -> Dictionary:
+	var quantities := {}
+	for item in inventory:
+		quantities[item] = int(quantities.get(item, 0)) + 1
+	return quantities
+
+func backpack_slots_used() -> int:
+	var quantities := _item_quantities()
+	var slots: int = combat.carried_weapons.size()
+	for item in quantities:
+		var profile: Resource = inventory_data.get(item)
+		var stack_limit: int = profile.max_stack if profile != null else 99
+		slots += ceili(float(quantities[item]) / stack_limit)
+	return slots
+
 func add_inventory_item(item_name: String, data: Resource = null) -> bool:
 	if _dead or not is_in_group(&"human") or item_name.is_empty():
 		return false
 	var key := String(data.item_id) if data != null and data.item_id != &"" else item_name
-	var quantities := {}
-	for item in inventory:
-		quantities[item] = int(quantities.get(item, 0)) + 1
 	var limit: int = data.max_stack if data != null else 99
-	var required_slots := 0
-	for item in quantities:
-		var profile: Resource = inventory_data.get(item)
-		var stack_limit: int = profile.max_stack if profile != null else 99
-		required_slots += ceili(float(quantities[item]) / stack_limit)
-	var same_item: int = quantities.get(key, 0)
-	if required_slots >= 8 and same_item % limit == 0:
+	if backpack_slots_used() >= 8 and inventory.count(key) % limit == 0:
 		return false
 	inventory.append(key)
 	if data != null:
@@ -231,6 +257,7 @@ func remove_inventory_item(item_name: String) -> bool:
 	if _dead or not is_in_group(&"human") or index < 0:
 		return false
 	inventory.remove_at(index)
+	combat.reconcile_inventory_selection()
 	return true
 
 func buy_consumable(data: Resource) -> String:

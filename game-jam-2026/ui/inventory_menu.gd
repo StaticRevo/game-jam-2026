@@ -6,6 +6,7 @@ const WoodPanel = preload("res://ui/wood_panel.gd")
 const Slot = preload("res://ui/inventory_slot.gd")
 const MenuSounds = preload("res://ui/menu_sounds.gd")
 const ATLAS := preload("res://assets/sprites/32x32.png")
+const CoinBalance := preload("res://scenes/ui/coin_balance.tscn")
 const COINS := preload("res://assets/sprites/coin.png")
 const MAIN_HAND := 0
 const GRID_SIDE := 8
@@ -36,6 +37,12 @@ func _ready() -> void:
 	title.add_theme_font_size_override("font_size", 24)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
+	if is_instance_valid(live_character):
+		var wallet := CoinBalance.instantiate()
+		header.add_child(wallet)
+		var amount := wallet.get_node("Amount") as Label
+		_update_coin_balance(live_character.coins, amount)
+		live_character.coins_changed.connect(_update_coin_balance.bind(amount))
 	close_button = Button.new()
 	close_button.text = "Close"
 	header.add_child(close_button)
@@ -71,6 +78,9 @@ func _ready() -> void:
 	resized.connect(_fit_grid.bind(scroll, panel, content))
 	_fit_grid(scroll, panel, content)
 	_update_slots()
+
+func _update_coin_balance(balance: int, amount: Label) -> void:
+	amount.text = "%d coin" % balance if balance == 1 else "%d coins" % balance
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#171211b8"))

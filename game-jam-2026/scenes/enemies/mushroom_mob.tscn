@@ -1,88 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b2a7yfj5a2yrs"]
 
-[ext_resource type="Script" path="res://scripts/enemies/patrol_enemy.gd" id="enemy"]
-[ext_resource type="Texture2D" path="res://assets/sprites/mushroom_mob/Mushroom-Idle.png" id="idle_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/mushroom_mob/Mushroom-Run.png" id="move_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/mushroom_mob/Mushroom-Attack.png" id="attack_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/mushroom_mob/Mushroom-AttackWithStun.png" id="attack_stun_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/mushroom_mob/Mushroom-Hit.png" id="hurt_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/mushroom_mob/Mushroom-Stun.png" id="stun_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/mushroom_mob/Mushroom-Die.png" id="death_sheet"]
-
-[sub_resource type="AtlasTexture" id="idle_0"]
-atlas = ExtResource("idle_sheet")
-region = Rect2(0, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="idle_1"]
-atlas = ExtResource("idle_sheet")
-region = Rect2(80, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="idle_2"]
-atlas = ExtResource("idle_sheet")
-region = Rect2(160, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="idle_3"]
-atlas = ExtResource("idle_sheet")
-region = Rect2(240, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="idle_4"]
-atlas = ExtResource("idle_sheet")
-region = Rect2(320, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="idle_5"]
-atlas = ExtResource("idle_sheet")
-region = Rect2(400, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="idle_6"]
-atlas = ExtResource("idle_sheet")
-region = Rect2(480, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="move_0"]
-atlas = ExtResource("move_sheet")
-region = Rect2(0, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="move_1"]
-atlas = ExtResource("move_sheet")
-region = Rect2(80, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="move_2"]
-atlas = ExtResource("move_sheet")
-region = Rect2(160, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="move_3"]
-atlas = ExtResource("move_sheet")
-region = Rect2(240, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="move_4"]
-atlas = ExtResource("move_sheet")
-region = Rect2(320, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="move_5"]
-atlas = ExtResource("move_sheet")
-region = Rect2(400, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="move_6"]
-atlas = ExtResource("move_sheet")
-region = Rect2(480, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="move_7"]
-atlas = ExtResource("move_sheet")
-region = Rect2(560, 0, 80, 64)
-filter_clip = true
+[ext_resource type="Texture2D" uid="uid://j5l2si7fdxgf" path="res://assets/sprites/mushroom_mob/Mushroom-Attack.png" id="attack_sheet"]
+[ext_resource type="Texture2D" uid="uid://b0jeaeqo5nj0e" path="res://assets/sprites/mushroom_mob/Mushroom-AttackWithStun.png" id="attack_stun_sheet"]
+[ext_resource type="Texture2D" uid="uid://u8fxww0p140m" path="res://assets/sprites/mushroom_mob/Mushroom-Die.png" id="death_sheet"]
+[ext_resource type="Script" uid="uid://pbaabx7ngee3" path="res://scripts/enemies/patrol_enemy.gd" id="enemy"]
+[ext_resource type="Texture2D" uid="uid://dlo7r2qelphgh" path="res://assets/sprites/mushroom_mob/Mushroom-Hit.png" id="hurt_sheet"]
+[ext_resource type="Texture2D" uid="uid://bb4fpj2vrb4q4" path="res://assets/sprites/mushroom_mob/Mushroom-Idle.png" id="idle_sheet"]
+[ext_resource type="Texture2D" uid="uid://dcdedwiwtgx4h" path="res://assets/sprites/mushroom_mob/Mushroom-Run.png" id="move_sheet"]
+[ext_resource type="Texture2D" uid="uid://bq0jc83hubciv" path="res://assets/sprites/mushroom_mob/Mushroom-Stun.png" id="stun_sheet"]
 
 [sub_resource type="AtlasTexture" id="attack_0"]
 atlas = ExtResource("attack_sheet")
@@ -254,6 +179,81 @@ atlas = ExtResource("attack_stun_sheet")
 region = Rect2(1840, 0, 80, 64)
 filter_clip = true
 
+[sub_resource type="AtlasTexture" id="death_0"]
+atlas = ExtResource("death_sheet")
+region = Rect2(0, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_1"]
+atlas = ExtResource("death_sheet")
+region = Rect2(80, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_2"]
+atlas = ExtResource("death_sheet")
+region = Rect2(160, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_3"]
+atlas = ExtResource("death_sheet")
+region = Rect2(240, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_4"]
+atlas = ExtResource("death_sheet")
+region = Rect2(320, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_5"]
+atlas = ExtResource("death_sheet")
+region = Rect2(400, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_6"]
+atlas = ExtResource("death_sheet")
+region = Rect2(480, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_7"]
+atlas = ExtResource("death_sheet")
+region = Rect2(560, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_8"]
+atlas = ExtResource("death_sheet")
+region = Rect2(640, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_9"]
+atlas = ExtResource("death_sheet")
+region = Rect2(720, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_10"]
+atlas = ExtResource("death_sheet")
+region = Rect2(800, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_11"]
+atlas = ExtResource("death_sheet")
+region = Rect2(880, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_12"]
+atlas = ExtResource("death_sheet")
+region = Rect2(960, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_13"]
+atlas = ExtResource("death_sheet")
+region = Rect2(1040, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="death_14"]
+atlas = ExtResource("death_sheet")
+region = Rect2(1120, 0, 80, 64)
+filter_clip = true
+
 [sub_resource type="AtlasTexture" id="hurt_0"]
 atlas = ExtResource("hurt_sheet")
 region = Rect2(0, 0, 80, 64)
@@ -277,6 +277,81 @@ filter_clip = true
 [sub_resource type="AtlasTexture" id="hurt_4"]
 atlas = ExtResource("hurt_sheet")
 region = Rect2(320, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(0, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(80, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(160, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(240, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_4"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(320, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_5"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(400, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_6"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(480, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_0"]
+atlas = ExtResource("move_sheet")
+region = Rect2(0, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_1"]
+atlas = ExtResource("move_sheet")
+region = Rect2(80, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_2"]
+atlas = ExtResource("move_sheet")
+region = Rect2(160, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_3"]
+atlas = ExtResource("move_sheet")
+region = Rect2(240, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_4"]
+atlas = ExtResource("move_sheet")
+region = Rect2(320, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_5"]
+atlas = ExtResource("move_sheet")
+region = Rect2(400, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_6"]
+atlas = ExtResource("move_sheet")
+region = Rect2(480, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="move_7"]
+atlas = ExtResource("move_sheet")
+region = Rect2(560, 0, 80, 64)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="stun_0"]
@@ -369,220 +444,304 @@ atlas = ExtResource("stun_sheet")
 region = Rect2(1360, 0, 80, 64)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="death_0"]
-atlas = ExtResource("death_sheet")
-region = Rect2(0, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_1"]
-atlas = ExtResource("death_sheet")
-region = Rect2(80, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_2"]
-atlas = ExtResource("death_sheet")
-region = Rect2(160, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_3"]
-atlas = ExtResource("death_sheet")
-region = Rect2(240, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_4"]
-atlas = ExtResource("death_sheet")
-region = Rect2(320, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_5"]
-atlas = ExtResource("death_sheet")
-region = Rect2(400, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_6"]
-atlas = ExtResource("death_sheet")
-region = Rect2(480, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_7"]
-atlas = ExtResource("death_sheet")
-region = Rect2(560, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_8"]
-atlas = ExtResource("death_sheet")
-region = Rect2(640, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_9"]
-atlas = ExtResource("death_sheet")
-region = Rect2(720, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_10"]
-atlas = ExtResource("death_sheet")
-region = Rect2(800, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_11"]
-atlas = ExtResource("death_sheet")
-region = Rect2(880, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_12"]
-atlas = ExtResource("death_sheet")
-region = Rect2(960, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_13"]
-atlas = ExtResource("death_sheet")
-region = Rect2(1040, 0, 80, 64)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="death_14"]
-atlas = ExtResource("death_sheet")
-region = Rect2(1120, 0, 80, 64)
-filter_clip = true
-
 [sub_resource type="SpriteFrames" id="animations"]
-animations = [
-{
-"frames": [
-{"duration": 1.0, "texture": SubResource("idle_0")},
-{"duration": 1.0, "texture": SubResource("idle_1")},
-{"duration": 1.0, "texture": SubResource("idle_2")},
-{"duration": 1.0, "texture": SubResource("idle_3")},
-{"duration": 1.0, "texture": SubResource("idle_4")},
-{"duration": 1.0, "texture": SubResource("idle_5")},
-{"duration": 1.0, "texture": SubResource("idle_6")}
-],
-"loop": true,
-"name": &"idle",
-"speed": 8.0
-},
-{
-"frames": [
-{"duration": 1.0, "texture": SubResource("move_0")},
-{"duration": 1.0, "texture": SubResource("move_1")},
-{"duration": 1.0, "texture": SubResource("move_2")},
-{"duration": 1.0, "texture": SubResource("move_3")},
-{"duration": 1.0, "texture": SubResource("move_4")},
-{"duration": 1.0, "texture": SubResource("move_5")},
-{"duration": 1.0, "texture": SubResource("move_6")},
-{"duration": 1.0, "texture": SubResource("move_7")}
-],
-"loop": true,
-"name": &"move",
-"speed": 12.0
-},
-{
-"frames": [
-{"duration": 1.0, "texture": SubResource("attack_0")},
-{"duration": 1.0, "texture": SubResource("attack_1")},
-{"duration": 1.0, "texture": SubResource("attack_2")},
-{"duration": 1.0, "texture": SubResource("attack_3")},
-{"duration": 1.0, "texture": SubResource("attack_4")},
-{"duration": 1.0, "texture": SubResource("attack_5")},
-{"duration": 1.0, "texture": SubResource("attack_6")},
-{"duration": 1.0, "texture": SubResource("attack_7")},
-{"duration": 1.0, "texture": SubResource("attack_8")},
-{"duration": 1.0, "texture": SubResource("attack_9")}
-],
-"loop": false,
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("attack_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_9")
+}],
+"loop": 0,
 "name": &"attack",
 "speed": 14.0
-},
-{
-"frames": [
-{"duration": 1.0, "texture": SubResource("attack_stun_0")},
-{"duration": 1.0, "texture": SubResource("attack_stun_1")},
-{"duration": 1.0, "texture": SubResource("attack_stun_2")},
-{"duration": 1.0, "texture": SubResource("attack_stun_3")},
-{"duration": 1.0, "texture": SubResource("attack_stun_4")},
-{"duration": 1.0, "texture": SubResource("attack_stun_5")},
-{"duration": 1.0, "texture": SubResource("attack_stun_6")},
-{"duration": 1.0, "texture": SubResource("attack_stun_7")},
-{"duration": 1.0, "texture": SubResource("attack_stun_8")},
-{"duration": 1.0, "texture": SubResource("attack_stun_9")},
-{"duration": 1.0, "texture": SubResource("attack_stun_10")},
-{"duration": 1.0, "texture": SubResource("attack_stun_11")},
-{"duration": 1.0, "texture": SubResource("attack_stun_12")},
-{"duration": 1.0, "texture": SubResource("attack_stun_13")},
-{"duration": 1.0, "texture": SubResource("attack_stun_14")},
-{"duration": 1.0, "texture": SubResource("attack_stun_15")},
-{"duration": 1.0, "texture": SubResource("attack_stun_16")},
-{"duration": 1.0, "texture": SubResource("attack_stun_17")},
-{"duration": 1.0, "texture": SubResource("attack_stun_18")},
-{"duration": 1.0, "texture": SubResource("attack_stun_19")},
-{"duration": 1.0, "texture": SubResource("attack_stun_20")},
-{"duration": 1.0, "texture": SubResource("attack_stun_21")},
-{"duration": 1.0, "texture": SubResource("attack_stun_22")},
-{"duration": 1.0, "texture": SubResource("attack_stun_23")}
-],
-"loop": false,
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("attack_stun_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_stun_23")
+}],
+"loop": 0,
 "name": &"attack_stun",
 "speed": 15.0
-},
-{
-"frames": [
-{"duration": 1.0, "texture": SubResource("hurt_0")},
-{"duration": 1.0, "texture": SubResource("hurt_1")},
-{"duration": 1.0, "texture": SubResource("hurt_2")},
-{"duration": 1.0, "texture": SubResource("hurt_3")},
-{"duration": 1.0, "texture": SubResource("hurt_4")}
-],
-"loop": false,
-"name": &"hurt",
-"speed": 16.0
-},
-{
-"frames": [
-{"duration": 1.0, "texture": SubResource("stun_0")},
-{"duration": 1.0, "texture": SubResource("stun_1")},
-{"duration": 1.0, "texture": SubResource("stun_2")},
-{"duration": 1.0, "texture": SubResource("stun_3")},
-{"duration": 1.0, "texture": SubResource("stun_4")},
-{"duration": 1.0, "texture": SubResource("stun_5")},
-{"duration": 1.0, "texture": SubResource("stun_6")},
-{"duration": 1.0, "texture": SubResource("stun_7")},
-{"duration": 1.0, "texture": SubResource("stun_8")},
-{"duration": 1.0, "texture": SubResource("stun_9")},
-{"duration": 1.0, "texture": SubResource("stun_10")},
-{"duration": 1.0, "texture": SubResource("stun_11")},
-{"duration": 1.0, "texture": SubResource("stun_12")},
-{"duration": 1.0, "texture": SubResource("stun_13")},
-{"duration": 1.0, "texture": SubResource("stun_14")},
-{"duration": 1.0, "texture": SubResource("stun_15")},
-{"duration": 1.0, "texture": SubResource("stun_16")},
-{"duration": 1.0, "texture": SubResource("stun_17")}
-],
-"loop": false,
-"name": &"stun",
-"speed": 15.0
-},
-{
-"frames": [
-{"duration": 1.0, "texture": SubResource("death_0")},
-{"duration": 1.0, "texture": SubResource("death_1")},
-{"duration": 1.0, "texture": SubResource("death_2")},
-{"duration": 1.0, "texture": SubResource("death_3")},
-{"duration": 1.0, "texture": SubResource("death_4")},
-{"duration": 1.0, "texture": SubResource("death_5")},
-{"duration": 1.0, "texture": SubResource("death_6")},
-{"duration": 1.0, "texture": SubResource("death_7")},
-{"duration": 1.0, "texture": SubResource("death_8")},
-{"duration": 1.0, "texture": SubResource("death_9")},
-{"duration": 1.0, "texture": SubResource("death_10")},
-{"duration": 1.0, "texture": SubResource("death_11")},
-{"duration": 1.0, "texture": SubResource("death_12")},
-{"duration": 1.0, "texture": SubResource("death_13")},
-{"duration": 1.0, "texture": SubResource("death_14")}
-],
-"loop": false,
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("death_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_14")
+}],
+"loop": 0,
 "name": &"death",
 "speed": 14.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hurt_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_4")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_6")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("move_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_7")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stun_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_17")
+}],
+"loop": 0,
+"name": &"stun",
+"speed": 15.0
+}]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(22, 29)
@@ -590,36 +749,35 @@ size = Vector2(22, 29)
 [sub_resource type="CircleShape2D" id="detection"]
 radius = 84.0
 
-[node name="MushroomMob" type="CharacterBody2D" groups=["enemy"]]
+[node name="MushroomMob" type="CharacterBody2D" unique_id=30266083 groups=["enemy"]]
 texture_filter = 1
 collision_layer = 2
-collision_mask = 1
 script = ExtResource("enemy")
 movement_speed = 22.0
-chase_speed = 37.0
 patrol_distance = 40.0
+art_faces_left = true
 detection_radius = 84.0
+chase_speed = 37.0
 max_health = 64.0
 attack_damage = 18.0
 attack_range = 30.0
 attack_cooldown = 1.0
 hit_frame = 3
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=167355439]
 position = Vector2(0, -32)
 sprite_frames = SubResource("animations")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2145425536]
 position = Vector2(0, -14.5)
 shape = SubResource("body")
 
-[node name="DetectionArea" type="Area2D" parent="."]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1364143362]
 position = Vector2(0, -14.5)
 collision_layer = 0
-collision_mask = 1
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1124927880]
 shape = SubResource("detection")

@@ -32,6 +32,9 @@ func interact(character: Node) -> void:
 	if not Rewind.blocks_events(self) and can_interact(character):
 		character.equip_weapon(self)
 
+func notify_inventory_full() -> void:
+	Feedback.notify(self, data, false)
+
 func equip_to(character: Node2D) -> void:
 	holder = character
 	Feedback.notify(self, data, true)

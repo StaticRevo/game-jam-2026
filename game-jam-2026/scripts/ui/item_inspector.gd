@@ -35,19 +35,21 @@ func _ready() -> void:
 	add_child(_panel)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.modulate.a = 0.0
-	_frame.bg_color = Color("#191a28f5")
+	_frame.bg_color = Color("#141522fa")
 	_frame.set_border_width_all(2)
 	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
-		_frame.set_content_margin(side, 8.0)
+		_frame.set_content_margin(side, 12.0)
 	_panel.add_theme_stylebox_override(&"panel", _frame)
 	_panel.add_child(_body)
 	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_body.bbcode_enabled = true
-	_body.custom_minimum_size.x = 264.0
+	_body.custom_minimum_size.x = 344.0
 	_body.fit_content = true
 	_body.scroll_active = false
-	_body.add_theme_font_size_override(&"normal_font_size", 8)
-	_body.add_theme_font_size_override(&"bold_font_size", 8)
+	_body.add_theme_font_size_override(&"normal_font_size", 14)
+	_body.add_theme_color_override(&"default_color", Color("#ebedf7"))
+	_body.add_theme_constant_override(&"line_separation", 4)
+	_body.add_theme_font_size_override(&"bold_font_size", 14)
 	_body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_notice)
 	_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -63,7 +65,7 @@ func _ready() -> void:
 	_notice_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_notice_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_notice_label.theme_type_variation = &"HeadingLabel"
-	_notice_label.add_theme_font_size_override(&"font_size", 8)
+	_notice_label.add_theme_font_size_override(&"font_size", 12)
 	_notice_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_notice.hide()
 
@@ -88,7 +90,7 @@ func _process(delta: float) -> void:
 			actor = player
 	var allowed := _can_show() and actor != null
 	if _notice.visible:
-		_notice.position.x = maxf(8.0, (get_viewport().get_visible_rect().size.x - _notice.size.x) * 0.5)
+		_place_notice()
 	var mouse := _pointer if _pointer != Vector2.INF else get_viewport().get_mouse_position()
 	if not allowed or actor != _last_actor:
 		if _last_actor != null:
@@ -130,7 +132,7 @@ func _process(delta: float) -> void:
 		if actor == human and hotbar.is_visible_in_tree() and slot >= 0:
 			var item: Dictionary = hotbar._items[slot] if slot < hotbar._items.size() else {}
 			if item.has("data"):
-				_present(item.data, human, slot == 0, false, false)
+				_present(item.data, human, item.has("weapon") and item.weapon == human.combat.equipped_weapon, false, false)
 			elif slot == 0:
 				_present(null, human, false, false, false)
 		elif nearest != null:
@@ -139,53 +141,71 @@ func _process(delta: float) -> void:
 	_panel.modulate.a = move_toward(_panel.modulate.a, 1.0 if _shown else 0.0, delta * 11.0)
 	_panel.visible = _panel.modulate.a > 0.0
 	if _panel.visible:
-		var viewport := get_viewport().get_visible_rect().size
-		_body.custom_minimum_size.x = clampf(viewport.x - 32.0, 80.0, 264.0)
-		_panel.reset_size()
-		var pos := mouse + Vector2(15, 14)
-		if pos.y + _panel.size.y > viewport.y - 78:
-			pos.y = mouse.y - _panel.size.y - 12
-		if pos.x + _panel.size.x > viewport.x - 8:
-			pos.x = mouse.x - _panel.size.x - 12
-		var min_y := minf(82.0, maxf(8.0, viewport.y - _panel.size.y - 86.0))
-		var max_position := (viewport - _panel.size - Vector2(8, 8)).max(Vector2(8, min_y))
-		_panel.position = pos.clamp(Vector2(8, min_y), max_position)
-		if _prompt.visible and Rect2(_panel.position, _panel.size).intersects(_prompt.get_global_rect()):
-			_panel.position.y = clampf(_prompt.position.y - _panel.size.y - 6.0, min_y, max_position.y)
-		var hud := hotbar.get_parent()
-		while hud != null and not hud is CanvasLayer:
-			hud = hud.get_parent()
-		if hud != null:
-			for path in ["Card", "Screen/Status", "Screen/StatsPanel", "Screen/Guide"]:
-				var obstacle := hud.get_node_or_null(path) as Control
-				if obstacle == null or not obstacle.is_visible_in_tree():
-					continue
-				var rect := obstacle.get_global_rect()
-				if Rect2(_panel.position, _panel.size).intersects(rect):
-					var right := rect.end.x + 8.0
-					var left := rect.position.x - _panel.size.x - 8.0
-					if right <= max_position.x:
-						_panel.position.x = right
-					elif left >= 8.0:
-						_panel.position.x = left
-					elif rect.position.y - _panel.size.y - 8.0 >= min_y:
-						_panel.position.y = rect.position.y - _panel.size.y - 8.0
+		_place_tooltip(mouse)
+
+func _hud_obstacles() -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	var hud := hotbar.get_parent()
+	while hud != null and not hud is CanvasLayer:
+		hud = hud.get_parent()
+	if hud != null:
+		for path in ["Card", "Progress", "Enemy", "Screen/Status", "Screen/StatsPanel", "Screen/Guide"]:
+			var obstacle := hud.get_node_or_null(path) as Control
+			if obstacle != null and obstacle.is_visible_in_tree():
+				result.append(obstacle.get_global_rect().grow(8.0))
+	if hotbar.is_visible_in_tree():
+		result.append(hotbar.get_global_rect().grow(8.0))
+	return result
+
+func _place_tooltip(mouse: Vector2) -> void:
+	var viewport := get_viewport().get_visible_rect().size
+	_body.custom_minimum_size.x = minf(344.0, viewport.x - 40.0)
+	_panel.reset_size()
+	var min_pos := Vector2(8, 8)
+	var max_pos := viewport - _panel.size - min_pos
+	if max_pos.x < min_pos.x or max_pos.y < min_pos.y:
+		_panel.hide()
+		return
+	var obstacles := _hud_obstacles()
+	if _prompt.visible:
+		obstacles.append(_prompt.get_global_rect().grow(6.0))
+	if _notice.visible:
+		obstacles.append(_notice.get_global_rect().grow(6.0))
+	var preferred := mouse + Vector2(16, 14)
+	var xs := [preferred.x, mouse.x - _panel.size.x - 12.0, min_pos.x, max_pos.x]
+	var ys := [preferred.y, mouse.y - _panel.size.y - 12.0, min_pos.y, max_pos.y]
+	for obstacle in obstacles:
+		xs.append_array([obstacle.end.x + 1.0, obstacle.position.x - _panel.size.x - 1.0])
+		ys.append_array([obstacle.end.y + 1.0, obstacle.position.y - _panel.size.y - 1.0])
+	var best_distance := INF
+	for x in xs:
+		for y in ys:
+			var position := Vector2(x, y).clamp(min_pos, max_pos)
+			var bounds := Rect2(position, _panel.size)
+			if obstacles.any(func(rect: Rect2) -> bool: return rect.intersects(bounds)):
+				continue
+			var distance := position.distance_squared_to(preferred)
+			if distance < best_distance:
+				best_distance = distance
+				_panel.position = position.round()
+	if best_distance == INF:
+		_panel.hide()
 
 func _present(data: ItemData, human: Node, equipped: bool, ground: bool, in_range: bool) -> void:
 	_shown = true
 	var name_text := data.item_label() if data != null else "Unarmed"
 	var tint := data.color() if data != null else ItemData.COLORS[0]
-	var text := "[b][color=#%s]%s[/color][/b]\n" % [tint.to_html(false), name_text]
+	var text := "[font_size=20][b][color=#%s]%s[/color][/b][/font_size]\n" % [tint.to_html(false), name_text]
 	if data != null:
-		text += data.rarity_label() + ("  |  Equipped" if equipped else "") + "\n"
+		text += "[b][color=#%s]%s[/color][/b]%s\n" % [tint.to_html(false), data.rarity_label(), "  •  Equipped" if equipped else ""]
 	elif data == null:
 		text += "Melee  |  Empty hand\n"
 	if data is WeaponData or (data == null and human != null):
 		var stats: Dictionary = data.combat_stats() if data is WeaponData else _baseline(human, true)
-		var baseline := _baseline(human, false) if ground and human != null else {}
+		var baseline := _baseline(human, false) if human != null and data is WeaponData and not equipped else {}
 		for key in STAT_NAMES:
 			var value: float = stats[key]
-			text += "%s: %.2f" % [STAT_NAMES[key], value]
+			text += "%s  [b]%s[/b]" % [STAT_NAMES[key], String.num(value, 2)]
 			if not baseline.is_empty():
 				var difference: float = value - baseline[key]
 				if absf(difference) > 0.005:
@@ -212,7 +232,7 @@ func _present(data: ItemData, human: Node, equipped: bool, ground: bool, in_rang
 		# Add atlas icons through RichTextLabel so the correct region is used.
 		if data != null and data.texture != null:
 			_body.clear()
-			_body.add_image(data.texture, 16, 16)
+			_body.add_image(data.texture, 20, 20)
 			_body.add_text(" ")
 			_body.append_text(text)
 		_frame.border_color = tint
@@ -223,6 +243,16 @@ func _baseline(human: Node, unarmed: bool) -> Dictionary:
 	if not unarmed and is_instance_valid(combat.equipped_weapon):
 		return combat.equipped_weapon.data.combat_stats()
 	return WeaponData.attack_stats(combat.unarmed_damage, combat.unarmed_cooldown, combat.unarmed_duration, combat.unarmed_range, combat.unarmed_knockback)
+
+func _place_notice() -> void:
+	var viewport := get_viewport().get_visible_rect().size
+	var next_pos := Vector2(maxf(8.0, (viewport.x - _notice.size.x) * 0.5), 14.0)
+	var obstacles := _hud_obstacles()
+	obstacles.sort_custom(func(a: Rect2, b: Rect2) -> bool: return a.position.y < b.position.y)
+	for obstacle in obstacles:
+		if Rect2(next_pos, _notice.size).intersects(obstacle):
+			next_pos.y = obstacle.end.y + 4.0
+	_notice.position = next_pos.round()
 
 func show_pickup(data: ItemData, success: bool, _screen_position: Vector2) -> void:
 	show_item_notice(data, data.item_label() + (" equipped" if data is WeaponData else " collected") if success else "Inventory full", success)
@@ -241,13 +271,11 @@ func show_item_notice(data: ItemData, message: String, success: bool, consumed :
 	_notice_label.add_theme_color_override(&"font_color", data.color() if success else Color("#ff9f9c"))
 	(_notice.get_theme_stylebox(&"panel") as StyleBoxFlat).border_color = data.color()
 	_notice.reset_size()
-	var bounds := get_viewport().get_visible_rect().size
-	_notice.position = Vector2(maxf(8.0, (bounds.x - _notice.size.x) * 0.5), 36.0)
+	_place_notice()
 	_notice.modulate.a = 0.0
 	_notice.show()
 	_notice_tween = create_tween()
 	_notice_tween.tween_property(_notice, "modulate:a", 1.0, 0.12)
-	_notice_tween.parallel().tween_property(_notice, "position:y", maxf(8, _notice.position.y - (8.0 + data.rarity * 2.0)), 0.25)
 	_notice_tween.tween_interval(1.25)
 	_notice_tween.tween_property(_notice, "modulate:a", 0.0, 0.20)
 	_notice_tween.tween_callback(_notice.hide)

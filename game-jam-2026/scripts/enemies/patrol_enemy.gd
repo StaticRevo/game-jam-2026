@@ -13,6 +13,7 @@ const Restart = preload("res://scripts/interactables/level_restart.gd")
 @export_range(0.0, 400.0) var movement_speed := 36.0
 ## Maximum patrol distance on either side of the spawn point.
 @export_range(0.0, 1024.0) var patrol_distance := 48.0
+@export var art_faces_left := false
 @export var starts_facing_left := false
 @export var play_emerge_on_spawn := true
 @export var avoid_ledges := true
@@ -38,6 +39,8 @@ const Restart = preload("res://scripts/interactables/level_restart.gd")
 @onready var detection_area: Area2D = $DetectionArea
 @onready var health: float = max_health
 
+var _engaged_target: Node2D
+var _stride := 0.0
 var _spawn_x: float
 var _patrol_direction := 1.0
 var _state: StringName = &"idle"
@@ -66,7 +69,7 @@ func _ready() -> void:
 
 func rewind_properties() -> Array:
 	return [
-		&"health", &"_patrol_direction", &"_state", &"_cooldown", &"_attack_direction",
+		&"_engaged_target", &"_stride", &"health", &"_patrol_direction", &"_state", &"_cooldown", &"_attack_direction",
 		&"_attack_spent", &"_grounded", &"_restart_pending", &"_knockback_x", &"_flash_remaining", &"collision_layer",
 	]
 
@@ -80,7 +83,7 @@ func take_damage(amount: float, impulse := Vector2.ZERO) -> void:
 	_knockback_x = impulse.x
 	velocity.y += impulse.y
 	_flash_remaining = 0.12
-	sprite.modulate = Color(1.0, 0.5, 0.5)
+	sprite.modulate = Color(1.0, 0.77, 0.74)
 	if health == 0.0:
 		collision_layer = 0
 		defeated.emit()
@@ -111,6 +114,7 @@ func _physics_process(delta: float) -> void:
 				hide()
 		_:
 			var target := _find_target()
+			_engaged_target = target
 			if target != null:
 				direction = signf(target.global_position.x - global_position.x)
 				speed = chase_speed
@@ -119,7 +123,6 @@ func _physics_process(delta: float) -> void:
 						_face(direction)
 					direction = 0.0
 					if _cooldown == 0.0:
-						_attack_direction = -1.0 if sprite.flip_h else 1.0
 						_attack_spent = false
 						_set_state(&"attack")
 			elif patrol_distance > 0.0:
@@ -132,9 +135,9 @@ func _physics_process(delta: float) -> void:
 				if target == null:
 					_patrol_direction *= -1.0
 				direction = 0.0
+				_stride = 0.0
 			if _state != &"attack":
-				if direction != 0.0 and speed > 0.0:
-					_face(direction)
+				if absf(_stride) > 1.0 or (direction != 0.0 and speed > 0.0):
 					_set_state(movement_animation)
 				else:
 					_set_state(&"idle")
@@ -143,12 +146,23 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 	_knockback_x = move_toward(_knockback_x, 0.0, 360.0 * delta)
-	velocity.x = direction * speed + _knockback_x
+	_stride = move_toward(_stride, direction * speed, 400.0 * delta) if _state == movement_animation else 0.0
+	if _state == movement_animation:
+		if absf(_stride) > 1.0 and (direction != 0.0 or absf(_stride) > 8.0):
+			_face(_stride)
+		var cadence := clampf(absf(_stride) / maxf(1.0, movement_speed), 0.55, 1.65)
+		if not is_equal_approx(sprite.get_playing_speed(), cadence):
+			sprite.play(sprite.animation, cadence)
+	velocity.x = _stride + _knockback_x
 	velocity += get_gravity() * delta
 	move_and_slide()
 	_grounded = is_on_floor()
 	if patrolling and direction != 0.0 and is_on_wall():
 		_patrol_direction *= -1.0
+		_stride = 0.0
+
+func is_engaged_with(actor: Node2D) -> bool:
+	return is_alive() and _engaged_target == actor
 
 func _find_target(attacking := false) -> Node2D:
 	if detection == Detection.DISABLED or Rewind.blocks_contacts(self):
@@ -161,6 +175,8 @@ func _find_target(attacking := false) -> Node2D:
 		if not (human or ginger):
 			continue
 		if (detection == Detection.HUMAN and not human) or (detection == Detection.GINGER and not ginger):
+			continue
+		if body.has_method(&"is_alive") and not body.is_alive():
 			continue
 		if not detect_inactive and body.get("is_active") == false:
 			continue
@@ -212,4 +228,5 @@ func _set_state(state: StringName) -> void:
 	sprite.play(animation)
 
 func _face(direction: float) -> void:
-	sprite.flip_h = direction < 0.0
+	_attack_direction = signf(direction)
+	sprite.flip_h = (direction < 0.0) != art_faces_left

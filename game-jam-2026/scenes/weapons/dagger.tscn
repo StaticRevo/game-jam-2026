@@ -26,7 +26,8 @@ attack_range = 21.0
 attack_cooldown = 0.32
 attack_duration = 0.22
 knockback = 50.0
-hand_rotation_degrees = 0.0
+grip_offset = Vector2(-7, 7)
+hand_rotation_degrees = -20.0
 attack_sound = ExtResource("audio")
 
 [node name="Dagger" instance=ExtResource("pickup")]

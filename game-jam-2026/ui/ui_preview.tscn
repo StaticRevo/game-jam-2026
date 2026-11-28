@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://doh1p7eu5mrku"]
 
 [ext_resource type="Script" uid="uid://6ttiedu3gtvh" path="res://ui/ui_preview.gd" id="1"]
-[ext_resource type="PackedScene" path="res://ui/gameplay_hud.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://oc0m0qnm1uaq" path="res://ui/gameplay_hud.tscn" id="2"]
 [ext_resource type="FontFile" uid="uid://cr0hf34jdneod" path="res://assets/fonts/PixelOperator8.ttf" id="3"]
 [ext_resource type="Script" uid="uid://j0dv4dqtl33v" path="res://ui/storm_backdrop.gd" id="4"]
-
-[ext_resource type="Script" path="res://ui/wood_panel.gd" id="5"]
+[ext_resource type="Script" uid="uid://cpu5326pjbmxr" path="res://ui/wood_panel.gd" id="5"]
 
 [sub_resource type="Theme" id="Theme"]
 default_font = ExtResource("3")
@@ -23,12 +22,13 @@ script = ExtResource("1")
 
 [node name="HUD" parent="." unique_id=707013191 instance=ExtResource("2")]
 
-[node name="InventoryButton" type="Button" parent="."]
+[node name="InventoryButton" type="Button" parent="." unique_id=1670218737]
+layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -172.0
-offset_right = -16.0
 offset_top = 12.0
+offset_right = -16.0
 offset_bottom = 44.0
 text = "[I] Inventory"
 

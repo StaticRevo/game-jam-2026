@@ -26,7 +26,8 @@ attack_range = 28.0
 attack_cooldown = 0.95
 attack_duration = 0.65
 knockback = 155.0
-hand_rotation_degrees = 0.0
+grip_offset = Vector2(-9, 8)
+hand_rotation_degrees = -40.0
 attack_sound = ExtResource("audio")
 
 [node name="Hammer" instance=ExtResource("pickup")]

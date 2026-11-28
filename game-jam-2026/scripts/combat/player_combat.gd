@@ -1,5 +1,6 @@
 extends Node2D
 
+const HumanPose = preload("res://scripts/combat/human_weapon_pose.gd")
 const WeaponData = preload("res://scripts/combat/weapon_data.gd")
 const Rewind = preload("res://scripts/rewind/rewind_manager.gd")
 const Vision = preload("res://scripts/enemies/enemy_vision.gd")
@@ -18,7 +19,15 @@ const ENEMY_MASK := 2 | 16
 @onready var swing_sound: AudioStreamPlayer2D = $SwingSound
 @onready var impact_sound: AudioStreamPlayer2D = $ImpactSound
 
-var equipped_weapon: Area2D
+var carried_weapons: Array[Area2D] = []
+var equipped_weapon: Area2D:
+	get:
+		var index: int = actor.selected_inventory_slot - 1
+		if index >= 0 and index < carried_weapons.size() and is_instance_valid(carried_weapons[index]):
+			return carried_weapons[index]
+		return null
+var recent_hit_enemy: Node2D
+var recent_hit_time := 0.0
 var _profile: WeaponData
 var _remaining := 0.0
 var _duration := 0.0
@@ -28,12 +37,19 @@ var _hit_done := false
 var _attack_requested := false
 var _drop_requested := false
 var _impact_points: PackedVector2Array = []
+var _trail_origin := Vector2.ZERO
 var _trail_end := Vector2.ZERO
+
+func _ready() -> void:
+	if actor.is_in_group(&"human"):
+		# AnimatedSprite2D can advance between physics steps.
+		var animated_sprite := actor.get_node("AnimatedSprite2D") as AnimatedSprite2D
+		animated_sprite.frame_changed.connect(_sync_weapon)
 
 func rewind_properties() -> Array:
 	return [
-		&"equipped_weapon", &"_profile", &"_remaining", &"_duration", &"_cooldown",
-		&"_direction", &"_hit_done", &"_trail_end",
+		&"recent_hit_enemy", &"recent_hit_time", &"carried_weapons", &"_profile", &"_remaining", &"_duration", &"_cooldown",
+		&"_direction", &"_hit_done", &"_trail_origin", &"_trail_end",
 	]
 
 func capture_rewind_state() -> PackedVector2Array:
@@ -63,6 +79,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
+	recent_hit_time = maxf(0.0, recent_hit_time - delta)
+	if recent_hit_time == 0.0:
+		recent_hit_enemy = null
 	if not actor.is_active or not actor.is_alive():
 		cancel_attack()
 	else:
@@ -75,7 +94,7 @@ func _physics_process(delta: float) -> void:
 		if is_attacking() and not started:
 			_remaining = maxf(0.0, _remaining - delta)
 			var progress := _progress()
-			if not _hit_done and progress >= 0.5 and not Rewind.blocks_contacts(self):
+			if not _hit_done and progress >= _impact_progress() and not Rewind.blocks_contacts(self):
 				_hit_done = true
 				_resolve_hit()
 			if is_attacking():
@@ -88,22 +107,51 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func equip(pickup: Area2D) -> bool:
-	if pickup == null or not pickup.can_interact(actor) or not actor.is_in_group(&"human"):
+	if pickup == null or not pickup.can_interact(actor) or Rewind.blocks_events(self):
 		return false
-	drop_weapon()
-	equipped_weapon = pickup
+	if actor.backpack_slots_used() >= 8:
+		pickup.notify_inventory_full()
+		return false
+	carried_weapons.append(pickup)
 	pickup.equip_to(actor)
-	_sync_weapon()
+	_apply_inventory_selection(carried_weapons.size())
 	return true
 
-func drop_weapon() -> void:
-	if not actor.is_in_group(&"human") or not actor.is_alive() or equipped_weapon == null:
+func select_inventory_slot(index: int) -> void:
+	if not actor.is_in_group(&"human") or not actor.is_alive() or not actor.is_active or Rewind.blocks_events(self):
 		return
+	if index < 0 or index > actor.backpack_slots_used() or index == actor.selected_inventory_slot:
+		return
+	_apply_inventory_selection(index)
+
+func reconcile_inventory_selection() -> void:
+	if actor.selected_inventory_slot > actor.backpack_slots_used():
+		_apply_inventory_selection(0)
+
+func _apply_inventory_selection(index: int) -> void:
 	cancel_attack()
-	var side := -1.0 if actor.sprite.flip_h else 1.0
-	equipped_weapon.drop_at(actor.global_position + Vector2(20.0 * side, 0))
-	equipped_weapon = null
+	actor.selected_inventory_slot = index
+	_refresh_selection()
+
+func _refresh_selection() -> void:
+	_profile = null
+	_hit_done = false
+	_impact_points.clear()
+	_trail_end = Vector2.ZERO
+	var weapon := equipped_weapon
+	var recovery: float = weapon.data.attack_cooldown if weapon != null else unarmed_cooldown
+	_cooldown = minf(_cooldown, recovery)
 	_sync_weapon()
+	queue_redraw()
+
+func drop_weapon() -> void:
+	var weapon := equipped_weapon
+	if not actor.is_in_group(&"human") or not actor.is_alive() or weapon == null:
+		return
+	var side := -1.0 if actor.sprite.flip_h else 1.0
+	carried_weapons.erase(weapon)
+	_apply_inventory_selection(0)
+	weapon.drop_at(actor.global_position + Vector2(20.0 * side, 0))
 
 func cancel_attack() -> void:
 	if _remaining > 0.0:
@@ -124,9 +172,9 @@ func _begin_attack() -> void:
 	_impact_points.clear()
 	_trail_end = Vector2.ZERO
 	actor._cancel_interaction_animation()
-	if _uses_sword_clip():
+	var clip := _attack_clip()
+	if clip != &"" and actor.sprite.sprite_frames.has_animation(clip):
 		var frames: SpriteFrames = actor.sprite.sprite_frames
-		var clip := &"attack_slash"
 		var speed := frames.get_frame_count(clip) / (frames.get_animation_speed(clip) * _duration)
 		actor.sprite.play(clip, speed)
 		actor.sprite.set_frame_and_progress(0, 0.0)
@@ -141,17 +189,51 @@ func _begin_attack() -> void:
 func _uses_sword_clip() -> bool:
 	return _profile != null and _profile.use_soldier_slash and actor.sprite.sprite_frames.has_animation(&"attack_slash")
 
+func _attack_clip() -> StringName:
+	if actor.is_in_group(&"ginger"):
+		return &"attack" if actor.sprite.sprite_frames.has_animation(&"attack") else &""
+	if _uses_sword_clip():
+		return &"attack_slash"
+	if _profile == null:
+		return &"attack_fists"
+	match _profile.attack_animation:
+		WeaponData.AttackStyle.SHOOT:
+			return &"attack_aim"
+		WeaponData.AttackStyle.HEAVY:
+			return &"attack_heavy"
+		WeaponData.AttackStyle.THRUST:
+			return &"attack_thrust"
+		WeaponData.AttackStyle.CAST:
+			return &"attack_cast"
+		_:
+			return &"attack_light"
+
+func _impact_progress() -> float:
+	if _uses_sword_clip():
+		return 0.28
+	if _profile == null:
+		return 0.50
+	match _profile.attack_animation:
+		WeaponData.AttackStyle.SHOOT:
+			return 0.60
+		WeaponData.AttackStyle.HEAVY:
+			return 0.55
+		WeaponData.AttackStyle.THRUST, WeaponData.AttackStyle.SWING:
+			return 0.42
+		_:
+			return 0.50
+
 func _progress() -> float:
 	return 1.0 - _remaining / _duration if _duration > 0.0 else 1.0
 
 func _pose(progress: float) -> void:
 	actor.sprite.flip_h = _direction < 0.0
-	if _uses_sword_clip():
+	if actor.sprite.sprite_frames.has_animation(_attack_clip()):
 		return
 	var lunge := sin(progress * PI)
-	var amount := 5.0 if actor.is_in_group(&"ginger") else 4.0
+	var amount := 3.0
 	actor.sprite.position = actor.sprite_rest_position + Vector2(_direction * lunge * amount, -lunge)
-	actor.sprite.rotation = _direction * lunge * (0.17 if actor.is_in_group(&"ginger") else 0.10)
+	actor.sprite.rotation = _direction * lunge * 0.06
 
 func _reset_pose() -> void:
 	actor.sprite.position = actor.sprite_rest_position
@@ -160,30 +242,23 @@ func _reset_pose() -> void:
 	actor.sprite.play(&"idle")
 
 func _sync_weapon() -> void:
-	held_sprite.visible = actor.is_alive() and equipped_weapon != null and (not is_attacking() or not _uses_sword_clip())
-	if equipped_weapon == null:
+	var pickup := equipped_weapon
+	var drawn_blade: bool = is_attacking() and _uses_sword_clip() and actor.sprite.frame > 0
+	held_sprite.visible = actor.is_alive() and pickup != null and not drawn_blade
+	if pickup == null:
 		held_sprite.texture = null
 		return
-	var weapon: WeaponData = equipped_weapon.data
+	var weapon: WeaponData = pickup.data
 	var side := -1.0 if actor.sprite.flip_h else 1.0
-	var angle := 0.0
-	var reach := 0.0
-	if is_attacking():
-		var wave := sin(_progress() * PI)
-		match weapon.attack_animation:
-			WeaponData.AttackStyle.HEAVY:
-				angle = lerpf(-1.45, 1.05, _progress())
-			WeaponData.AttackStyle.THRUST:
-				reach = 12.0 * wave
-			WeaponData.AttackStyle.SHOOT, WeaponData.AttackStyle.CAST:
-				reach = 3.0 * wave
-			_:
-				angle = lerpf(-0.9, 0.95, _progress())
+	var grip := HumanPose.grip(actor.sprite, side)
+	var angle := deg_to_rad(HumanPose.degrees(weapon, _progress() if is_attacking() else -1.0))
+	var local_grip := weapon.grip_offset * held_sprite.scale
+	local_grip.x *= side
 	held_sprite.texture = weapon.texture
 	held_sprite.flip_h = side < 0.0
-	held_sprite.position = actor.sprite.position + Vector2(side * (weapon.hand_offset.x + reach), weapon.hand_offset.y)
-	held_sprite.rotation = side * (deg_to_rad(weapon.hand_rotation_degrees) + angle)
-	held_sprite.z_index = -1 if side < 0.0 else 1
+	held_sprite.rotation = side * angle
+	held_sprite.position = grip - local_grip.rotated(held_sprite.rotation)
+	held_sprite.z_index = 1
 
 func _resolve_hit() -> void:
 	var reach := _profile.attack_range if _profile != null else unarmed_range
@@ -210,6 +285,7 @@ func _resolve_hit() -> void:
 				if distance < closest_distance:
 					closest = hit
 					closest_distance = distance
+		_trail_origin = to_global(HumanPose.grip(actor.sprite, _direction))
 		_trail_end = closest.get("position", endpoint)
 		if not closest.is_empty():
 			_damage_enemy(closest.collider, damage, knockback, closest.position)
@@ -244,6 +320,10 @@ func _damage_enemy(enemy: Node2D, damage: float, knockback: float, point: Vector
 		return
 	if enemy.has_method(&"is_alive") and not enemy.is_alive():
 		return
+	# For a swing hitting several enemies, focus the nearest target.
+	if _impact_points.is_empty() or not is_instance_valid(recent_hit_enemy) or not recent_hit_enemy.is_alive() or global_position.distance_squared_to(enemy.global_position) < global_position.distance_squared_to(recent_hit_enemy.global_position):
+		recent_hit_enemy = enemy
+	recent_hit_time = 0.95
 	enemy.take_damage(damage, Vector2(_direction * knockback, -knockback * 0.25))
 	_impact_points.append(point)
 
@@ -254,8 +334,19 @@ func _draw() -> void:
 	var tint := Color(1, 0.87, 0.57, fade)
 	var y := -15.0 if actor.is_in_group(&"human") else -7.0
 	if _trail_end != Vector2.ZERO:
-		draw_line(Vector2(0, y), to_local(_trail_end), tint, 2.0)
-	elif not _uses_sword_clip():
+		var start := to_local(_trail_origin)
+		var end := to_local(_trail_end)
+		if _profile != null and _profile.attack_animation == WeaponData.AttackStyle.SHOOT:
+			var travel := clampf((_progress() - _impact_progress()) * 8.0, 0.0, 1.0)
+			var tip := start.lerp(end, travel)
+			var shaft := (end - start).normalized()
+			draw_line(tip - shaft * minf(9.0, start.distance_to(tip)), tip, tint, 1.0)
+			if travel > 0.0:
+				var head := shaft * 3.0
+				draw_polyline(PackedVector2Array([tip - head.rotated(0.55), tip, tip - head.rotated(-0.55)]), tint)
+		else:
+			draw_line(start, end, Color(tint, tint.a * 0.55), 1.0)
+	elif (_profile != null and not _uses_sword_clip()) or actor.is_in_group(&"ginger"):
 		var range_px := _profile.attack_range if _profile != null else unarmed_range
 		draw_polyline(PackedVector2Array([
 			Vector2(_direction * range_px * 0.55, y - 7),

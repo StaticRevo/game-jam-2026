@@ -6,6 +6,11 @@ const GameMenu = preload("res://ui/game_menu.gd")
 const Settings = preload("res://ui/player_settings.gd")
 const ENTRY_BAG := &"campaign_entry_bag"
 
+@export_range(1, 99) var chapter_number := 1
+## Keys are persistent boolean objective properties on the level script.
+## Enter the milestones in story order. Reaching the exit counts as the final step.
+@export var progression_milestones: Dictionary[StringName, String] = {}
+
 @onready var settings := Settings.for_tree(get_tree()) as Settings
 
 @onready var rewind = $RewindManager
@@ -54,6 +59,8 @@ func setup_campaign() -> void:
 	var menu := GameMenu.new()
 	menu.game = self
 	$HUD.add_child(menu)
+	$Characters/Human.coins_changed.connect(_update_coin_label)
+	_update_coin_label($Characters/Human.coins)
 	$HUD/Card/Rows/Vitals.add_child(coin_label)
 	coin_label.add_theme_font_size_override("font_size", 12)
 	coin_label.modulate = Color("#ffd990")
@@ -65,6 +72,17 @@ func setup_campaign() -> void:
 		$Characters/Human.inventory_data = entry.get("item_data", {}).duplicate()
 	elif get_tree().has_meta(ENTRY_BAG):
 		get_tree().remove_meta(ENTRY_BAG)
+
+func campaign_progress() -> Dictionary:
+	var completed := 0
+	var label := "Explore"
+	for flag in progression_milestones:
+		if get(flag) == true:
+			completed += 1
+			label = progression_milestones[flag]
+	if get("complete"):
+		return {"percent": 100.0, "label": "Chapter cleared"}
+	return {"percent": 100.0 * completed / (progression_milestones.size() + 1), "label": label}
 
 func restart_level() -> void:
 	get_tree().reload_current_scene()
@@ -104,13 +122,15 @@ func present_reaction(caption: String, subject: Node2D) -> void:
 	var reading_time := clampf(caption.split(" ", false).size() / 5.0, 1.0, 3.0)
 	await create_tween().tween_interval(reading_time).finished
 
+func _update_coin_label(balance: int) -> void:
+	coin_label.text = "%d coins" % balance
+
 func refresh_controls() -> void:
 	var rows := $HUD/Card/Rows
 	var actor: CampaignActor = get("active")
 	rows.get_node("Vitals/Health").value = 100.0 * actor.health / actor.max_health
 	rows.get_node("Vitals/Stamina").value = 100.0 * actor.stamina / actor.max_stamina
 	var mode: Label = rows.get_node("Mode")
-	coin_label.text = "%d coins" % $Characters/Human.coins
 	mode.text = "OBJECTIVE"
 	if actor.speed_potion_time > 0:
 		mode.text += "   Speed %ds" % ceili(actor.speed_potion_time)

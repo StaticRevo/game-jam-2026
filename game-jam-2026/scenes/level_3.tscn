@@ -18,8 +18,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/level_2/fern.png" id="fern"]
 [ext_resource type="Texture2D" path="res://assets/sprites/level_2/lantern.png" id="lantern"]
 
-[ext_resource type="Script" path="res://scripts/interactables/inventory_pickup.gd" id="supply"]
-[ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="token"]
+[ext_resource type="Script" path="res://scripts/coin_drop.gd" id="supply"]
 
 [ext_resource type="PackedScene" path="res://scenes/characters/soldier.tscn" id="campaign_soldier"]
 [ext_resource type="PackedScene" path="res://scenes/characters/cat.tscn" id="campaign_cat"]
@@ -87,6 +86,15 @@ border_color = Color(0.48, 0.69, 0.61, 1)
 [node name="Level3" type="Node2D"]
 texture_filter = 1
 script = ExtResource("logic")
+chapter_number = 3
+progression_milestones = Dictionary[StringName, String]({
+&"hatch_open": "Hatch opened",
+&"first_bridge_open": "First span ready",
+&"ground_pin": "Ground switch on",
+&"loft_pin": "Loft switch on",
+&"second_bridge_open": "Skybridge ready",
+&"final_gate_open": "Sky gate opened"
+})
 
 [node name="Village" type="Node2D" parent="."]
 z_index = -3
@@ -1347,15 +1355,10 @@ polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 [node name="Supply" type="Area2D" parent="."]
 position = Vector2(265, 413)
 collision_layer = 0
-collision_mask = 0
-monitoring = false
+collision_mask = 3
 script = ExtResource("supply")
-item_name = "Sky token"
+amount = 1
 
-[node name="Token" type="Sprite2D" parent="Supply"]
-texture = ExtResource("token")
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
 
 [node name="RewindManager" parent="." instance=ExtResource("campaign_rewind")]
 

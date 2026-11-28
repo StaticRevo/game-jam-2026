@@ -52,6 +52,9 @@ func _ready() -> void:
 func is_alive() -> bool:
 	return health > 0.0
 
+func is_engaged_with(actor: Node2D) -> bool:
+	return is_alive() and not is_scared and _contacts.contacts.has(actor.get_instance_id())
+
 func take_damage(amount: float, impulse := Vector2.ZERO) -> void:
 	if amount <= 0.0 or not is_alive() or Rewind.blocks_events(self):
 		return

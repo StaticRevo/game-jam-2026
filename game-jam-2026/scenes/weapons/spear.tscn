@@ -26,7 +26,8 @@ attack_range = 46.0
 attack_cooldown = 0.66
 attack_duration = 0.4
 knockback = 92.0
-hand_rotation_degrees = 25.0
+grip_offset = Vector2(-6, 6)
+hand_rotation_degrees = 14.0
 attack_sound = ExtResource("audio")
 
 [node name="Spear" instance=ExtResource("pickup")]

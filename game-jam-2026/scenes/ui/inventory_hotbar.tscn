@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/ui/inventory_hotbar.gd" id="bar"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/coin_balance.tscn" id="balance"]
+
 [node name="Hotbar" type="VBoxContainer"]
 visible = false
 anchor_left = 0.5
@@ -18,12 +20,18 @@ mouse_filter = 2
 texture_filter = 1
 script = ExtResource("bar")
 
-[node name="Detail" type="Label" parent="."]
+[node name="Header" type="HBoxContainer" parent="."]
+mouse_filter = 2
+
+[node name="Detail" type="Label" parent="Header"]
+size_flags_horizontal = 3
 horizontal_alignment = 1
 theme_type_variation = &"HeadingLabel"
 theme_override_colors/font_outline_color = Color(0.04, 0.06, 0.1, 1)
 theme_override_constants/outline_size = 5
 mouse_filter = 2
+
+[node name="CoinBalance" parent="Header" instance=ExtResource("balance")]
 
 [node name="Slots" type="HBoxContainer" parent="."]
 alignment = 1
