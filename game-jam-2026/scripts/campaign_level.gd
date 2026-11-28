@@ -83,9 +83,12 @@ func refresh_controls() -> void:
 	$HUD/ReactionBox.visible = not caption.is_empty()
 	$HUD/ReactionBox/Line.text = caption
 
-	$HUD/Card/Rows/Controls.text = "A/D Move   Space Jump   %s Switch   %s Interact   %s Bag   %s Pause   R Restart   Click Attack   G Drop   T Rewind   %s Boost" % [
+	$HUD/Card/Rows/Controls.text = "%s/%s Move   %s Jump   %s Switch   %s Interact   %s Bag   %s Pause   %s Restart   %s Attack   %s Drop   %s Rewind   %s Boost" % [
+		settings.key_label(&"move_left"), settings.key_label(&"move_right"), settings.key_label(&"jump"),
 		settings.key_label(&"switch_character"), settings.key_label(&"interact"),
-		settings.key_label(&"open_inventory"), settings.key_label(&"pause_game"), InputMap.action_get_events("speed_boost")[0].as_text()]
+		settings.key_label(&"open_inventory"), settings.key_label(&"pause_game"), settings.key_label(&"restart"),
+		settings.key_label(&"attack"), settings.key_label(&"drop_weapon"), settings.key_label(&"rewind"), settings.key_label(&"speed_boost"),
+	]
 
 func near_supply(actor: CharacterBody2D) -> bool:
 	return $Supply.can_interact(actor) and actor.position.distance_to($Supply.position) <= 30.0
