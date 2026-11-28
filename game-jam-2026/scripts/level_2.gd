@@ -410,6 +410,9 @@ func _update_prompt() -> void:
 	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective
 
 func puzzle_interaction_prompt() -> Dictionary:
+	var story_prompt: Dictionary = $StoryChoices.prompt_for(active) if has_node("StoryChoices") else {}
+	if not story_prompt.is_empty():
+		return story_prompt  # Butterfly effect choice (the lost owlet)
 	if _near_melody_stone():
 		return {"target": $MelodyStone, "label": "Read melody"}
 	if bridge_open and active.position.x >= 820.0 and not boardwalk_open:

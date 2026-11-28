@@ -1,35 +1,41 @@
-﻿[gd_scene format=3]
+[gd_scene format=3 uid="uid://dc1de7dycmv4v"]
 
-[ext_resource type="Script" path="res://scripts/sky_home.gd" id="story"]
+[ext_resource type="Script" uid="uid://xf5jq8ny16f8" path="res://scripts/sky_home.gd" id="story"]
 
-[node name="SkyHome" type="Control"]
+[node name="SkyHome" type="Control" unique_id=1121124240]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("story")
 
-[node name="Caption" type="PanelContainer" parent="."]
+[node name="Caption" type="PanelContainer" parent="." unique_id=534494066]
+layout_mode = 0
 anchor_left = 0.08
-anchor_right = 0.92
 anchor_top = 0.72
+anchor_right = 0.92
 anchor_bottom = 0.95
 
-[node name="Margin" type="MarginContainer" parent="Caption"]
+[node name="Margin" type="MarginContainer" parent="Caption" unique_id=2121646013]
+layout_mode = 2
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_right = 16
 theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 8
 
-[node name="Rows" type="VBoxContainer" parent="Caption/Margin"]
+[node name="Rows" type="VBoxContainer" parent="Caption/Margin" unique_id=2120034396]
+layout_mode = 2
 
-[node name="Story" type="Label" parent="Caption/Margin/Rows"]
-text = "Beyond the last gate, Ginger spotted a little house tucked between the broken pillars. Smoke curled from its chimney."
-autowrap_mode = 3
+[node name="Story" type="Label" parent="Caption/Margin/Rows" unique_id=363907634]
+layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 19
+text = "Beyond the last gate, Ginger spotted a little house tucked between the broken pillars. Smoke curled from its chimney."
+autowrap_mode = 3
 
-[node name="Continue" type="Button" parent="Caption/Margin/Rows"]
+[node name="Continue" type="Button" parent="Caption/Margin/Rows" unique_id=561379432]
 visible = false
+layout_mode = 2
 text = "Return to title"
-
