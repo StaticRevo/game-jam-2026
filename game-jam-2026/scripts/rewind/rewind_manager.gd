@@ -10,6 +10,9 @@ const HISTORY_SECONDS := 10.0
 const ACTION := &"rewind"
 
 @export_range(10, 60, 1) var recording_frequency: int = 60
+@export_range(1.0, 4.0, 0.1) var playback_speed := 2.5
+## Rewind shake in screen pixels, independent of camera zoom.
+@export_range(0.0, 12.0, 0.5) var shake_strength := 4.0
 
 var recording_suspended := false
 var locked := false
@@ -25,6 +28,9 @@ var _cursor_index := 0
 var _last_applied := -1
 var _contacts_resume_frame := -1
 var _sync_bodies: Array[AnimatableBody2D] = []
+var _shake_camera: Camera2D
+var _original_camera_offset := Vector2.ZERO
+var _shake_time := 0.0
 
 func _enter_tree() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
@@ -36,6 +42,8 @@ func _ready() -> void:
 	_initialize.call_deferred()
 
 func _initialize() -> void:
+	if not is_inside_tree():
+		return
 	for marker in get_tree().get_nodes_in_group(&"enemy_spawner"):
 		if get_parent().is_ancestor_of(marker):
 			marker.spawn_for_attempt()
@@ -49,6 +57,7 @@ func _notification(what: int) -> void:
 		button_held = false
 
 func _exit_tree() -> void:
+	_clear_camera_shake()
 	if is_rewinding:
 		get_tree().paused = false
 
@@ -141,7 +150,7 @@ func _process(delta: float) -> void:
 		_finish()
 		return
 
-	_cursor = maxf(_oldest_time(), _cursor - delta)
+	_cursor = maxf(_oldest_time(), _cursor - delta * playback_speed)
 	while _cursor_index > _first and float(_history[_cursor_index].time) > _cursor:
 		_cursor_index -= 1
 	if _cursor_index != _last_applied:
@@ -151,6 +160,24 @@ func _process(delta: float) -> void:
 		_last_applied = _cursor_index
 	_interpolate_transforms()
 	rewind_frame.emit()
+	if is_rewinding:
+		_update_camera_shake(delta)
+
+func _update_camera_shake(delta: float) -> void:
+	if not is_instance_valid(_shake_camera):
+		return
+	_shake_time += delta
+	var strength := shake_strength * smoothstep(0.0, 0.12, _shake_time) * smoothstep(0.0, 0.35, get_history_seconds())
+	var jitter := Vector2(sin(_shake_time * 48.0), sin(_shake_time * 61.0) * 0.42)
+	_shake_camera.offset = _original_camera_offset + (strength * jitter) / _shake_camera.zoom
+	_shake_camera.force_update_scroll()
+
+func _clear_camera_shake() -> void:
+	if is_instance_valid(_shake_camera):
+		_shake_camera.offset = _original_camera_offset
+		if _shake_camera.is_inside_tree():
+			_shake_camera.force_update_scroll()
+	_shake_camera = null
 
 func _interpolate_transforms() -> void:
 	if _cursor_index + 1 >= _history.size():
@@ -182,6 +209,10 @@ func _begin() -> void:
 		_record()
 	is_rewinding = true
 	get_tree().paused = true
+	_shake_camera = get_viewport().get_camera_2d() if shake_strength > 0.0 else null
+	if _shake_camera != null:
+		_original_camera_offset = _shake_camera.offset
+		_shake_time = 0.0
 	_cursor_index = _history.size() - 1
 	_last_applied = -1
 	_cursor = _history[_cursor_index].time
@@ -225,6 +256,7 @@ func _finish() -> void:
 	rewind_finished.emit()
 
 func _resume_without_restore() -> void:
+	_clear_camera_shake()
 	for body in _sync_bodies:
 		if is_instance_valid(body):
 			body.sync_to_physics = true

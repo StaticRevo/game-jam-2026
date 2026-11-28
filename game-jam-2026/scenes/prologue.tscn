@@ -26,7 +26,15 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 32)
 
+[node name="Soil" type="ColorRect" parent="Ground" unique_id=497968264]
+offset_top = 31.0
+offset_right = 576.0
+offset_bottom = 120.0
+mouse_filter = 2
+color = Color(0.13333334, 0.12156863, 0.09803922, 1)
+
 [node name="Cottage" parent="." unique_id=1073176769 instance=ExtResource("cottage")]
+position = Vector2(0, -10)
 
 [node name="Tornado" parent="." unique_id=1235243553 instance=ExtResource("tornado")]
 

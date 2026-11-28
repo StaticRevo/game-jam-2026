@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://biug7aodqsavh"]
 
+[ext_resource type="AudioStream" uid="uid://dvrhrp2cdolup" path="res://assets/sounds/sword_slash.mp3" id="audio"]
+[ext_resource type="Script" uid="uid://bq1in6mn4akac" path="res://scripts/combat/weapon_data.gd" id="data"]
 [ext_resource type="PackedScene" path="res://scenes/weapons/weapon_pickup.tscn" id="pickup"]
-[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="data"]
-[ext_resource type="Texture2D" path="res://assets/sprites/32x32.png" id="sheet"]
-[ext_resource type="AudioStream" path="res://assets/sounds/sword_slash.mp3" id="audio"]
+[ext_resource type="Texture2D" uid="uid://disn0tiilbs7d" path="res://assets/sprites/32x32.png" id="sheet"]
 
 [sub_resource type="AtlasTexture" id="weapon_texture"]
 atlas = ExtResource("sheet")
@@ -12,14 +12,7 @@ filter_clip = true
 
 [sub_resource type="Resource" id="profile"]
 script = ExtResource("data")
-item_id = &"axe"
-category = "Axe"
-rarity = 2
-ground_scale = 0.64
-description = "A heavy chopping head with strong knockback."
 weapon_name = "Axe"
-texture = SubResource("weapon_texture")
-weapon_type = 0
 attack_animation = 1
 damage = 40.0
 attack_range = 32.0
@@ -29,6 +22,18 @@ knockback = 120.0
 grip_offset = Vector2(-8, 9)
 hand_rotation_degrees = -40.0
 attack_sound = ExtResource("audio")
+item_id = &"axe"
+description = "A heavy chopping head with strong knockback."
+category = "Axe"
+rarity = 2
+texture = SubResource("weapon_texture")
+ground_scale = 0.64
 
-[node name="Axe" instance=ExtResource("pickup")]
+[node name="Axe" unique_id=832770983 instance=ExtResource("pickup")]
 data = SubResource("profile")
+
+[node name="Name" parent="." index="2"]
+offset_left = -42.0
+offset_top = -46.0
+offset_right = 42.0
+offset_bottom = -34.0
