@@ -14,6 +14,8 @@ const Restart = preload("res://scripts/interactables/level_restart.gd")
 @export_range(0.0, 400.0) var movement_speed := 36.0
 ## Maximum patrol distance on either side of the spawn point.
 @export_range(0.0, 1024.0) var patrol_distance := 48.0
+## Confines all movement, including pursuit and knockback, to the patrol ground.
+@export var stay_in_patrol_range := false
 ## Optional signed left/right patrol limits relative to the spawn point.
 @export var patrol_offsets := Vector2.ZERO
 @export_range(0.0, 1.0, 0.01) var patrol_turn_pause := 0.16
@@ -173,6 +175,8 @@ func _physics_process(delta: float) -> void:
 	elif not _route_active:
 		_stride = 0.0
 	velocity.x = _stride + _knockback_x
+	if stay_in_patrol_range:
+		velocity.x = clampf(velocity.x, (_spawn_x - patrol_distance - global_position.x) / delta, (_spawn_x + patrol_distance - global_position.x) / delta)
 	velocity += get_gravity() * delta
 	move_and_slide()
 	_grounded = is_on_floor()
@@ -189,6 +193,8 @@ func _navigate(delta: float) -> float:
 	var speed := _choose_destination(target, delta)
 	if _route_active or speed <= 0.0:
 		return 0.0
+	if stay_in_patrol_range:
+		_destination.x = clampf(_destination.x, _spawn_x - patrol_distance, _spawn_x + patrol_distance)
 	var displacement := _destination - global_position
 	var direction := signf(displacement.x)
 	if _backoff_left > 0.0:

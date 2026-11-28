@@ -30,7 +30,10 @@ func _run():
 	check(missed.size() == 2, "missed what-ifs: %s" % [missed])
 	l.boardwalk_open = true
 	l.human.global_position = l.get_node("Exit").global_position
-	await frames(150)
+	await frames(15)
+	check(not l.complete, "human waits for Ginger")
+	l.ginger.global_position = l.get_node("Exit").global_position
+	await frames(240)
 	check(l.complete, "level complete")
 	var card = l.find_child("BecauseOfYou", true, false)
 	check(card != null, "Because of you card shows")
@@ -38,6 +41,8 @@ func _run():
 	var ev := InputEventAction.new(); ev.action = "interact"; ev.pressed = true
 	Input.parse_input_event(ev)
 	await frames(60)
+	check(l.has_node("TreeClimb"), "recap leads into the tree climb")
+	await frames(510)
 	check(current_scene != l and current_scene.scene_file_path.ends_with("level_3.tscn"), "continues to level 3: %s" % [current_scene.scene_file_path if current_scene else "none"])
 	print("FAILS: %d" % fails)
 	quit(fails)

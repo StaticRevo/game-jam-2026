@@ -1,5 +1,10 @@
 extends Node2D
 
+var feedback_time := 0.0
+var invulnerable_until := {}
+var physics_time := 0.0
+## Health lost per spike hit (characters have 100).
+const WATER_DAMAGE := 15.0
 const SPIKE_DAMAGE := 25.0
 
 var feedback_time := 0.0
@@ -52,6 +57,7 @@ func open_crossing(crossing: int) -> void:
 			child.show()
 
 func _physics_process(delta: float) -> void:
+	physics_time += delta
 	feedback_time = maxf(feedback_time - delta, 0.0)
 	_motion_time += delta
 	for lift: AnimatableBody2D in _floaters:
@@ -73,8 +79,10 @@ func _touch_spikes(body: Node2D, spikes: Area2D) -> void:
 		actor.call(&"change_health", -SPIKE_DAMAGE)
 		_hurt_flash(actor)
 		StoryFX.shake(self, 2.0, 0.15)
-		if actor.has_method(&"is_alive") and not actor.call(&"is_alive"):
+		if not actor.call(&"is_alive"):
 			return
+	elif not water:
+		return
 	var return_left := actor.global_position.x < spikes.global_position.x
 	if spikes.get_meta(&"runoff", false) and absf(actor.velocity.x) > 5.0:
 		return_left = actor.velocity.x > 0.0

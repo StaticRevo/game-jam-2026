@@ -79,9 +79,10 @@ func _physics_process(delta: float) -> void:
 	var focus := reaction_focus if is_instance_valid(reaction_focus) else active
 	follow_campaign_camera(focus, 2200.0, delta)
 
-	if can_move and ((final_gate_open and $Exit.overlaps_body(active)) or $SideTrail.at_exit(active)):
-		complete = true
-		finish_after_pause("res://scenes/sky_home.tscn")
+	if can_move and party_at_exit(final_gate_open, $SideTrail):
+		await run_offscreen()
+		continue_campaign("res://scenes/sky_home.tscn")
+		return
 	_update_machines()
 	sync_campaign_state([route, hatch_open, ground_pin, loft_pin, first_bridge_open, second_bridge_open, final_gate_open])
 	if not restarting_after_death:

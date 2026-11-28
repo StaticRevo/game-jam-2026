@@ -76,6 +76,14 @@ func _ready() -> void:
 		add_child(ledge)
 		_shape(ledge, Vector2(0,4), Vector2(46,8)).one_way_collision = true
 		_make_ledge(ledge)
+		if chapter == 3 and point == steps[-1]:
+			# Carry the upper path from its arrow to the edge of the exit shot.
+			for tile in range(1, 4):
+				var extension := Node2D.new()
+				extension.position.x = tile * 46
+				ledge.add_child(extension)
+				_make_ledge(extension)
+			_shape(ledge, Vector2(92, 4), Vector2(138, 8)).one_way_collision = true
 		ledge.hide()
 		ledges.append(ledge)
 	add_child(landing)
@@ -139,7 +147,7 @@ func _sign(parent: Node, caption: String, at: Vector2) -> void:
 	parent.add_child(label)
 	label.position = at - Vector2(label.get_minimum_size().x / 2,0)
 
-func _make_ledge(ledge: StaticBody2D) -> void:
+func _make_ledge(ledge: Node2D) -> void:
 	var tint: Color = COLORS[chapter-1]
 	if chapter == 1:
 		_poly(ledge, PackedVector2Array([Vector2(-23,0), Vector2(23,0), Vector2(20,7), Vector2(12,7), Vector2(10,5), Vector2(-19,7)]), tint.darkened(0.35))
