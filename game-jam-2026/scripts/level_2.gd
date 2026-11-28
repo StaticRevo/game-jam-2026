@@ -29,15 +29,22 @@ var message_seconds := 0.0
 
 func _ready() -> void:
 	setup_campaign()
-	if flood_stage >= 1:
-		melody.append(&"Amber")
-		clue = "Tap the high cap, the cap by the water, then the one between them. The flood echoes the high note: tap the high cap again."
-	if flood_stage == 2:
-		melody.append(&"Teal")
-		clue += " Finish by the water again."
+	if flood_stage != 0:
+		$SideTrail.position.x = 1280.0
+		for child in $Platforming.get_children():
+			if child.get_meta(&"calm_only", false):
+				child.queue_free()
+	match flood_stage:
+		1:
+			melody.append_array([&"Amber", &"Teal", &"Amber", &"Violet"])
+			clue = "Play high, water, middle. Then high, water, high, middle."
+		2:
+			melody.append_array([&"Amber", &"Teal"])
+			clue = "Play high, water, middle. Finish with high, then water."
+	$Platforming.configure_swamp_crossings([32.0, 24.0, 28.0][flood_stage], [0.0, 6.0, 4.0][flood_stage], [1.65, 1.1, 1.4][flood_stage])
 	$HUD/Card/Rows/Header/Title.text = ["Chapter 2: Deepwood Swamp", "Chapter 2: High Water", "Chapter 2: Flash Flood"][flood_stage]
 	if flood_stage > 0:
-		_show_message(["", "The half-open gate flooded the low trail. Jump across the driftwood.", "The broken gate flooded three hollows. Watch for a guard on dry ground."][flood_stage], 7.0)
+		_show_message(["", "High Water has four flooded stretches and fast, narrow driftwood.", "Cross three flooded hollows on drifting logs. Watch for the guard."][flood_stage], 7.0)
 	get_viewport().size_changed.connect(_resize_hud)
 	_resize_hud()
 	$Sluice/BurrowMouse.hide()
@@ -163,7 +170,7 @@ func _start_crossing() -> void:
 	latch.hide()
 	await _tip(stone, Vector2(835, 404), TAU, 0.32)
 	await present_reaction("Down comes the bridge. Oh, thank you, fairy! I can fit under those roots now.", bridge)
-	await _tip(bridge, Vector2(710, 425.5), 0.0, 0.75)
+	await _tip(bridge, Vector2(608, 425.5), 0.0, 0.75)
 	bridge.collision_layer = 1
 	var roots: StaticBody2D = $Terrain/TunnelRoof
 	var second_fairy: Node2D = $Crossing/SecondFairy
@@ -172,6 +179,7 @@ func _start_crossing() -> void:
 	lift.tween_property(roots, "position:y", 314.0, 0.65)
 	lift.tween_property(second_fairy, "position", Vector2(580, 294), 0.65)
 	await lift.finished
+	$Platforming.open_crossing(1)
 	bridge_open = true
 	reaction_caption = ""
 	reaction_focus = null
@@ -231,6 +239,8 @@ func _guide_mouse(mouse: Sprite2D, destination: Vector2, from_burrow: bool) -> v
 		_show_message("One mouse is ready. Find the other one.")
 	reaction_caption = ""
 	reaction_focus = null
+	reaction_caption = ""
+	reaction_focus = null
 
 func _raise_boardwalk() -> void:
 	var weight: Node2D = $Sluice/Counterweight
@@ -243,8 +253,9 @@ func _raise_boardwalk() -> void:
 	$Sluice/Rope.hide()
 	await _move(weight, Vector2(1384, 404), 0.7)
 	await present_reaction("Look what's coming out of the water. It's a wooden bridge!", walkway)
-	await _move(walkway, Vector2(1485, 425.5), 1.1)
+	await _move(walkway, Vector2(1620, 425.5), 1.1)
 	walkway.collision_layer = 1
+	$Platforming.open_crossing(2)
 	boardwalk_open = true
 
 func _process(delta: float) -> void:
@@ -295,7 +306,9 @@ func _update_prompt() -> void:
 		prompt.text = "Raise the wooden bridge." if bridge_open else "Lower the bridge across the swamp."
 		return
 	if boardwalk_open:
-		objective = "Cross the wooden bridge and follow the arrow."
+		objective = "Jump across the floating platforms to the boardwalk and follow the arrow."
+	elif bridge_open and active.position.x < 820.0:
+		objective = "Follow the floating platforms to the far bank."
 	elif bridge_open:
 		var mice_ready := int(burrow_home) + int(canopy_home)
 		objective = "Turn the water wheel. Guide both mice to the hanging rock. (%d/2)" % mice_ready
@@ -304,7 +317,7 @@ func _update_prompt() -> void:
 	if message_seconds > 0.0:
 		objective = message
 	if $Platforming.feedback_time > 0.0:
-		objective = "Jump across the water and spikes using the platforms." if flood_stage > 0 else "Watch the spikes. Jump onto the floating platform to cross."
+		objective = "Time your jumps across the water and spikes."
 	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective
 
 func puzzle_interaction_prompt() -> Dictionary:

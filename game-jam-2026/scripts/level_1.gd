@@ -55,7 +55,7 @@ func _ready() -> void:
 	_resize_hud()
 	$CheeseChain/Mouse.hide()
 	$CheeseChain/Owl.hide()
-	# The far bank starts at x=640. Anchor the broken fence post in that bank.
+	# Place the owl's landing post on the garden bank.
 	garden_post.name = "GardenLandingPost"
 	garden_post.position = Vector2(674, 345)
 	garden_post.color = Color("#88654f")
@@ -101,7 +101,7 @@ func _physics_process(delta: float) -> void:
 	if can_move and cheese_finished and active.is_on_floor() and not $SideTrail.started:
 		for i in active.get_slide_collision_count():
 			if active.get_slide_collision(i).get_collider() == shelf:
-				$SideTrail.wake_roof_owl($CheeseChain/Owl, shelf)
+				$SideTrail.open_roof_trail(shelf)
 				break
 	if can_move and ((pot_finished and $Exit.overlaps_body(active)) or $SideTrail.at_exit(active)):
 		complete = true
@@ -221,7 +221,16 @@ func _drop_cheese() -> void:
 	owl.set_flying(false)
 	owl.flip_h = true
 	shelf.collision_layer = 1
-	await present_reaction("The owl landed on the garden post. We can cross the fallen shelf to reach it.", owl)
+	await present_reaction("The owl landed on the garden post. The fallen shelf is steady. We can cross into the garden.", owl)
+	reaction_focus = garden_post
+	var departure := reaction_tween()
+	owl.flip_h = false
+	owl.set_flying(true)
+	var escape := owl.global_position + Vector2(get_viewport_rect().size.x / $Camera2D.zoom.x, -156)
+	departure.tween_property(owl, "global_position", escape, 0.65)
+	await departure.finished
+	owl.hide()
+	owl.set_flying(false)
 	cheese_finished = true
 	_end_reaction()
 
@@ -293,14 +302,14 @@ func _update_prompt() -> void:
 		return
 	var objective := "Push the first crate under the shelf. Then park the human on the orange pedal."
 	if pot_finished:
-		objective = "Head through the garden gate to the exit sign."
+		objective = "Cross the log bridge and head through the garden gate."
 	elif cheese_finished:
 		if not garden_latch_open:
-			objective = "Cross the bridge. Push the second crate onto the orange garden plate to unlatch the pot."
+			objective = "Cross the fallen shelf. Push the second crate onto the orange garden plate."
 		elif active == ginger and _near($PotChain/Flowerpot):
 			objective = "%s Knock down the flowerpot" % settings.key_label(&"interact")
 		else:
-			objective = "The pot is unlocked. Move the crate from the plate to the shelf so Ginger can climb."
+			objective = "The pot is unlocked. Ginger can reach it from the floating steps."
 	elif house_pedal_held:
 		objective = "Leave the human on the pedal. Switch to Ginger and climb to the cheese."
 		if active == ginger and _near($CheeseChain/Cheese):

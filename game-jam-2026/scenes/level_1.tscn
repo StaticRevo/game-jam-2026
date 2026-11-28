@@ -38,9 +38,6 @@ size = Vector2(440, 40)
 [sub_resource type="RectangleShape2D" id="Box3"]
 size = Vector2(240, 40)
 
-[sub_resource type="RectangleShape2D" id="Box4"]
-size = Vector2(82, 12)
-
 [sub_resource type="RectangleShape2D" id="Box5"]
 size = Vector2(115, 12)
 
@@ -79,6 +76,13 @@ size = Vector2(24, 6)
 
 [sub_resource type="RectangleShape2D" id="Lift2"]
 size = Vector2(40, 8)
+
+[sub_resource type="StyleBoxFlat" id="Wayfinding"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.08, 0.13, 0.16, 0.96)
+border_width_bottom = 1
+border_color = Color(0.48, 0.69, 0.61, 1)
 
 [node name="Level1" type="Node2D" unique_id=477391387]
 texture_filter = 1
@@ -283,20 +287,6 @@ scale = Vector2(1, 1.25)
 texture = ExtResource("art_ground")
 region_enabled = true
 region_rect = Rect2(0, 0, 240, 32)
-
-[node name="FirstShelf" type="StaticBody2D" parent="Terrain" unique_id=1647175607]
-position = Vector2(277, 338)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/FirstShelf" unique_id=296435184]
-shape = SubResource("Box4")
-one_way_collision = true
-
-[node name="Visual" type="Sprite2D" parent="Terrain/FirstShelf" unique_id=923785547]
-texture_repeat = 2
-scale = Vector2(1, 0.375)
-texture = ExtResource("art_shelf")
-region_enabled = true
-region_rect = Rect2(0, 0, 82, 32)
 
 [node name="CheeseShelf" type="StaticBody2D" parent="Terrain" unique_id=786189849]
 position = Vector2(420, 279)
@@ -527,15 +517,17 @@ color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
 [node name="Lift1" type="AnimatableBody2D" parent="Platforming" unique_id=545435622 groups=["level_floaters"]]
-position = Vector2(723, 394)
+position = Vector2(192, 391)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift1" unique_id=1191295144]
+position = Vector2(64, -68)
 shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift1" unique_id=815965624]
 texture_repeat = 2
+position = Vector2(64, -68)
 texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
@@ -565,15 +557,17 @@ color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
 [node name="Lift2" type="AnimatableBody2D" parent="Platforming" unique_id=1893317690 groups=["level_floaters"]]
-position = Vector2(1286, 394)
+position = Vector2(230, 361)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift2" unique_id=1749991372]
+position = Vector2(88, -64)
 shape = SubResource("Lift2")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift2" unique_id=1922717133]
 texture_repeat = 2
+position = Vector2(88, -64)
 texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
@@ -622,18 +616,8 @@ color = Color(0.32, 0.21, 0.29, 1)
 polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
 
 [node name="Lift3" type="AnimatableBody2D" parent="Platforming" unique_id=329301555 groups=["level_floaters"]]
-position = Vector2(432, 392)
+position = Vector2(336, 313)
 collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift3" unique_id=1863206912]
-shape = SubResource("Lift1")
-one_way_collision = true
-
-[node name="Plank" type="Polygon2D" parent="Platforming/Lift3" unique_id=1636930514]
-texture_repeat = 2
-texture = ExtResource("overworld_wood")
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift3" unique_id=1581474720]
 visible = false
@@ -641,7 +625,7 @@ color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="Lift4" type="AnimatableBody2D" parent="Platforming" unique_id=563405255 groups=["level_floaters"]]
-position = Vector2(472, 369)
+position = Vector2(814, 403)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4" unique_id=1380860043]
@@ -660,7 +644,7 @@ color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="Lift5" type="AnimatableBody2D" parent="Platforming" unique_id=781043072 groups=["level_floaters"]]
-position = Vector2(1234, 393)
+position = Vector2(864, 374)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5" unique_id=432184435]
@@ -679,7 +663,7 @@ color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="Lift6" type="AnimatableBody2D" parent="Platforming" unique_id=929703934 groups=["level_floaters"]]
-position = Vector2(1261, 365)
+position = Vector2(916, 349)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift6" unique_id=464087697]
@@ -733,3 +717,50 @@ detect_inactive = false
 position = Vector2(1329, 419)
 patrol_distance = 18.0
 detect_inactive = false
+
+[node name="Wayfinding" type="Node2D" parent="." unique_id=682141580]
+z_index = -1
+
+[node name="CheeseSign" type="Label" parent="Wayfinding" unique_id=653606783]
+offset_left = 360.0
+offset_top = 228.0
+offset_right = 480.0
+offset_bottom = 248.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Wayfinding")
+text = "Cheese shelf"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PedalSign" type="Label" parent="Wayfinding" unique_id=1071743930]
+offset_left = 318.0
+offset_top = 350.0
+offset_right = 426.0
+offset_bottom = 370.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Wayfinding")
+text = "House pedal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlateSign" type="Label" parent="Wayfinding" unique_id=1622962483]
+offset_left = 825.0
+offset_top = 334.0
+offset_right = 945.0
+offset_bottom = 354.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Wayfinding")
+text = "Garden plate"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PotSign" type="Label" parent="Wayfinding" unique_id=70171199]
+offset_left = 960.0
+offset_top = 271.0
+offset_right = 1056.0
+offset_bottom = 291.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Wayfinding")
+text = "Flowerpot"
+horizontal_alignment = 1
+vertical_alignment = 1

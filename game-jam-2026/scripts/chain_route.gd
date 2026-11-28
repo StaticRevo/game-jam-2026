@@ -19,12 +19,12 @@ const FIRST := [
 	"That little bell has a big voice. It startled the owl on the tower scale!"
 ]
 const SECOND := [
-	"Look! The creak startled the owl on the garden post.",
+	"",
 	"The dust woke a fairy! She's carrying it to the first mushroom bud.",
 	"There goes the owl! With its perch empty, the stone on the other side drops."
 ]
 const THIRD := [
-	"Its weight tipped the beam! The roof boards are falling into place.",
+	"The shelf tugged the rope! The roof boards are falling into place.",
 	"One cap opens and dusts the next. They're growing a path over the swamp!",
 	"The falling stone pulled the lift rope. The old sky steps are coming up!"
 ]
@@ -67,7 +67,7 @@ func _ready() -> void:
 		_line([Vector2(-8,-31),Vector2(0,-31),Vector2(0,-21)], Color("#d8be88"), 2)
 		_line([Vector2(18,-71),Vector2(18,-87),Vector2(50,-87)], Color("#ab8b66"), 3)
 		tether = _line([Vector2(50,-87),relay.position], Color("#d4bd8f"), 2)
-	_sign(self, ROUTES[chapter-1], Vector2(0,-104))
+	_sign(self, ROUTES[chapter-1], Vector2(0, -126))
 	for point in steps:
 		var ledge := StaticBody2D.new()
 		ledge.position = point
@@ -132,6 +132,7 @@ func _lower_weight(height: float) -> void:
 func _sign(parent: Node, caption: String, at: Vector2) -> void:
 	var label := Label.new()
 	label.text = caption
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", 11)
 	label.add_theme_constant_override("outline_size", 4)
 	label.add_theme_color_override("font_outline_color", Color("#202334"))
@@ -174,25 +175,13 @@ func at_exit(actor: CharacterBody2D) -> bool:
 	var offset := actor.global_position - landing.global_position
 	return absf(offset.x) < 20 and offset.y < 0
 
-func wake_roof_owl(owl: Sprite2D, shelf: Node2D) -> void:
+func open_roof_trail(shelf: Node2D) -> void:
 	if started or chapter != 1:
 		return
 	started = true
 	var level := get_parent()
 	await level.present_reaction(FIRST[0], shelf)
-	owl.hide()
-	await level.present_reaction(SECOND[0], shelf)
-	owl.z_index = 5
-	owl.enter_from_offscreen(shelf.global_position.y - 74.0, false)
-	var origin := owl.global_position
-	var perch := relay.global_position + Vector2(0,-16)
-	var flight: Tween = level.reaction_tween()
-	flight.tween_method(func(t: float) -> void:
-		owl.global_position = origin.bezier_interpolate(origin + Vector2(36,-76), perch + Vector2(-42,-64), perch, t)
-	, 0.0, 1.0, 1.65)
-	await flight.finished
-	owl.set_flying(false)
-	await level.present_reaction(THIRD[0], owl)
+	await level.present_reaction(THIRD[0], relay)
 	var tip: Tween = level.reaction_tween()
 	tip.tween_property(relay, "rotation", 0.20, 0.45)
 	await tip.finished

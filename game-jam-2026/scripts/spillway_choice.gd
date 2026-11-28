@@ -4,9 +4,9 @@ signal decided(path: String)
 const PATHS := ["res://scenes/level_2.tscn", "res://scenes/level_2_high_water.tscn", "res://scenes/level_2_flash_flood.tscn"]
 const ACTS := ["Wedge the gate shut", "Lift the gate one notch", "Pull the gate free"]
 const EFFECTS := [
-	"The log holds. Only a trickle reaches the mushrooms downstream.",
-	"A stream slips under the gate. It spills over the low trail and the mushrooms echo one extra note.",
-	"The gate gives way! Water races through three hollows. The mushrooms call back twice and a guard flees to dry ground."
+	"The log holds. Two shallow pools spill across Deepwood Swamp.",
+	"High Water is the hardest route. Four pools cover the trail, the platforms are narrow, and the mushrooms ask for seven notes.",
+	"Flash Flood fills three hollows. The mushrooms ask for five notes, and a guard flees to dry ground."
 ]
 var selected := -1
 var flow := 0.0
