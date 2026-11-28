@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" path="res://assets/AssetsChris/Music/TitleScreenMusic.ogg" id="5"]
 [ext_resource type="Script" uid="uid://cpu5326pjbmxr" path="res://ui/wood_panel.gd" id="6"]
 [ext_resource type="AudioStream" uid="uid://c0yeblt4orrvp" path="res://assets/SFX/UI/sci_fi_select.wav" id="7"]
+[ext_resource type="Script" path="res://ui/menu_forest_effects.gd" id="8"]
 
 [sub_resource type="Theme" id="Theme"]
 default_font = ExtResource("2")
@@ -42,6 +43,14 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("3")
 forest_texture = ExtResource("4")
+
+[node name="AmbientEffects" type="Control" parent="Forest"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("8")
 
 [node name="Center" type="CenterContainer" parent="." unique_id=2059632345]
 layout_mode = 0
