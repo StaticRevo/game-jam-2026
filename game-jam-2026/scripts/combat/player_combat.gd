@@ -18,7 +18,13 @@ const ENEMY_MASK := 2 | 16
 @onready var swing_sound: AudioStreamPlayer2D = $SwingSound
 @onready var impact_sound: AudioStreamPlayer2D = $ImpactSound
 
-var equipped_weapon: Area2D
+var carried_weapons: Array[Area2D] = []
+var equipped_weapon: Area2D:
+	get:
+		var index: int = actor.selected_inventory_slot - 1
+		if index >= 0 and index < carried_weapons.size() and is_instance_valid(carried_weapons[index]):
+			return carried_weapons[index]
+		return null
 var _profile: WeaponData
 var _remaining := 0.0
 var _duration := 0.0
@@ -32,7 +38,7 @@ var _trail_end := Vector2.ZERO
 
 func rewind_properties() -> Array:
 	return [
-		&"equipped_weapon", &"_profile", &"_remaining", &"_duration", &"_cooldown",
+		&"carried_weapons", &"_profile", &"_remaining", &"_duration", &"_cooldown",
 		&"_direction", &"_hit_done", &"_trail_end",
 	]
 
@@ -88,22 +94,51 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func equip(pickup: Area2D) -> bool:
-	if pickup == null or not pickup.can_interact(actor) or not actor.is_in_group(&"human"):
+	if pickup == null or not pickup.can_interact(actor) or Rewind.blocks_events(self):
 		return false
-	drop_weapon()
-	equipped_weapon = pickup
+	if actor.backpack_slots_used() >= 8:
+		pickup.notify_inventory_full()
+		return false
+	carried_weapons.append(pickup)
 	pickup.equip_to(actor)
-	_sync_weapon()
+	_apply_inventory_selection(carried_weapons.size())
 	return true
 
-func drop_weapon() -> void:
-	if not actor.is_in_group(&"human") or not actor.is_alive() or equipped_weapon == null:
+func select_inventory_slot(index: int) -> void:
+	if not actor.is_in_group(&"human") or not actor.is_alive() or not actor.is_active or Rewind.blocks_events(self):
 		return
+	if index < 0 or index > actor.backpack_slots_used() or index == actor.selected_inventory_slot:
+		return
+	_apply_inventory_selection(index)
+
+func reconcile_inventory_selection() -> void:
+	if actor.selected_inventory_slot > actor.backpack_slots_used():
+		_apply_inventory_selection(0)
+
+func _apply_inventory_selection(index: int) -> void:
 	cancel_attack()
-	var side := -1.0 if actor.sprite.flip_h else 1.0
-	equipped_weapon.drop_at(actor.global_position + Vector2(20.0 * side, 0))
-	equipped_weapon = null
+	actor.selected_inventory_slot = index
+	_refresh_selection()
+
+func _refresh_selection() -> void:
+	_profile = null
+	_hit_done = false
+	_impact_points.clear()
+	_trail_end = Vector2.ZERO
+	var weapon := equipped_weapon
+	var recovery: float = weapon.data.attack_cooldown if weapon != null else unarmed_cooldown
+	_cooldown = minf(_cooldown, recovery)
 	_sync_weapon()
+	queue_redraw()
+
+func drop_weapon() -> void:
+	var weapon := equipped_weapon
+	if not actor.is_in_group(&"human") or not actor.is_alive() or weapon == null:
+		return
+	var side := -1.0 if actor.sprite.flip_h else 1.0
+	carried_weapons.erase(weapon)
+	_apply_inventory_selection(0)
+	weapon.drop_at(actor.global_position + Vector2(20.0 * side, 0))
 
 func cancel_attack() -> void:
 	if _remaining > 0.0:
@@ -124,9 +159,9 @@ func _begin_attack() -> void:
 	_impact_points.clear()
 	_trail_end = Vector2.ZERO
 	actor._cancel_interaction_animation()
-	if _uses_sword_clip():
+	var clip := _attack_clip()
+	if clip != &"":
 		var frames: SpriteFrames = actor.sprite.sprite_frames
-		var clip := &"attack_slash"
 		var speed := frames.get_frame_count(clip) / (frames.get_animation_speed(clip) * _duration)
 		actor.sprite.play(clip, speed)
 		actor.sprite.set_frame_and_progress(0, 0.0)
@@ -141,17 +176,24 @@ func _begin_attack() -> void:
 func _uses_sword_clip() -> bool:
 	return _profile != null and _profile.use_soldier_slash and actor.sprite.sprite_frames.has_animation(&"attack_slash")
 
+func _attack_clip() -> StringName:
+	if _uses_sword_clip():
+		return &"attack_slash"
+	if actor.is_in_group(&"ginger") and actor.sprite.sprite_frames.has_animation(&"attack"):
+		return &"attack"
+	return &""
+
 func _progress() -> float:
 	return 1.0 - _remaining / _duration if _duration > 0.0 else 1.0
 
 func _pose(progress: float) -> void:
 	actor.sprite.flip_h = _direction < 0.0
-	if _uses_sword_clip():
+	if _attack_clip() != &"":
 		return
 	var lunge := sin(progress * PI)
-	var amount := 5.0 if actor.is_in_group(&"ginger") else 4.0
+	var amount := 3.0
 	actor.sprite.position = actor.sprite_rest_position + Vector2(_direction * lunge * amount, -lunge)
-	actor.sprite.rotation = _direction * lunge * (0.17 if actor.is_in_group(&"ginger") else 0.10)
+	actor.sprite.rotation = _direction * lunge * 0.06
 
 func _reset_pose() -> void:
 	actor.sprite.position = actor.sprite_rest_position
@@ -160,11 +202,12 @@ func _reset_pose() -> void:
 	actor.sprite.play(&"idle")
 
 func _sync_weapon() -> void:
-	held_sprite.visible = actor.is_alive() and equipped_weapon != null and (not is_attacking() or not _uses_sword_clip())
-	if equipped_weapon == null:
+	var pickup := equipped_weapon
+	held_sprite.visible = actor.is_alive() and pickup != null and (not is_attacking() or not _uses_sword_clip())
+	if pickup == null:
 		held_sprite.texture = null
 		return
-	var weapon: WeaponData = equipped_weapon.data
+	var weapon: WeaponData = pickup.data
 	var side := -1.0 if actor.sprite.flip_h else 1.0
 	var angle := 0.0
 	var reach := 0.0

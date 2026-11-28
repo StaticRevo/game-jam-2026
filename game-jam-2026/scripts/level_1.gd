@@ -1,5 +1,8 @@
 extends "res://scripts/campaign_level.gd"
 
+## Horizontal variation around each placed mushroom, rolled once per attempt.
+@export_range(0.0, 16.0, 1.0) var mushroom_spawn_jitter := 16.0
+
 @onready var human: CampaignActor = $Characters/Human
 @onready var ginger: CampaignActor = $Characters/Ginger
 @onready var active: CampaignActor = human
@@ -18,6 +21,12 @@ var reaction_caption := ""
 var reaction_focus: Node2D
 
 var ambient_time := 0.0
+
+func _enter_tree() -> void:
+	# Set the spawn before the patrol records its origin and rewind takes its first snapshot.
+	for enemy in $Encounter.get_children():
+		if enemy.is_in_group(&"mushroom_spawn"):
+			enemy.position.x += randf_range(-mushroom_spawn_jitter, mushroom_spawn_jitter)
 
 func _ready() -> void:
 	setup_campaign()

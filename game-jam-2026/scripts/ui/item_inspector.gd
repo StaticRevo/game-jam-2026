@@ -130,7 +130,7 @@ func _process(delta: float) -> void:
 		if actor == human and hotbar.is_visible_in_tree() and slot >= 0:
 			var item: Dictionary = hotbar._items[slot] if slot < hotbar._items.size() else {}
 			if item.has("data"):
-				_present(item.data, human, slot == 0, false, false)
+				_present(item.data, human, item.has("weapon") and item.weapon == human.combat.equipped_weapon, false, false)
 			elif slot == 0:
 				_present(null, human, false, false, false)
 		elif nearest != null:
@@ -182,7 +182,7 @@ func _present(data: ItemData, human: Node, equipped: bool, ground: bool, in_rang
 		text += "Melee  |  Empty hand\n"
 	if data is WeaponData or (data == null and human != null):
 		var stats: Dictionary = data.combat_stats() if data is WeaponData else _baseline(human, true)
-		var baseline := _baseline(human, false) if ground and human != null else {}
+		var baseline := _baseline(human, false) if human != null and data is WeaponData and not equipped else {}
 		for key in STAT_NAMES:
 			var value: float = stats[key]
 			text += "%s: %.2f" % [STAT_NAMES[key], value]

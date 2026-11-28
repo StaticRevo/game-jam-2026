@@ -22,11 +22,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/mushroom_mob.tscn" id="mushroom"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_spawner.tscn" id="spawner"]
-[ext_resource type="Script" path="res://scripts/interactables/inventory_pickup.gd" id="pickup"]
-[ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="coin"]
-
-[sub_resource type="RectangleShape2D" id="coin_shape"]
-size = Vector2(14, 14)
+[ext_resource type="Script" path="res://scripts/coin_drop.gd" id="pickup"]
 
 [sub_resource type="RectangleShape2D" id="floor"]
 size = Vector2(1600, 64)
@@ -162,30 +158,12 @@ guarantee_spawn = true
 spawn_radius = 12.0
 enemy_weights = PackedFloat32Array(30, 25, 40, 5, 0)
 
-[node name="SupplyCoin1" type="Area2D" parent="." groups=["interactable"]]
+[node name="SupplyCoin1" type="Area2D" parent="."]
 position = Vector2(200, 230)
-collision_layer = 4
-collision_mask = 0
 script = ExtResource("pickup")
+amount = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SupplyCoin1"]
-shape = SubResource("coin_shape")
-
-[node name="Coin" type="Sprite2D" parent="SupplyCoin1"]
-texture = ExtResource("coin")
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="SupplyCoin2" type="Area2D" parent="." groups=["interactable"]]
+[node name="SupplyCoin2" type="Area2D" parent="."]
 position = Vector2(250, 230)
-collision_layer = 4
-collision_mask = 0
 script = ExtResource("pickup")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SupplyCoin2"]
-shape = SubResource("coin_shape")
-
-[node name="Coin" type="Sprite2D" parent="SupplyCoin2"]
-texture = ExtResource("coin")
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
+amount = 1

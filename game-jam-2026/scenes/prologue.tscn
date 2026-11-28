@@ -2,12 +2,25 @@
 
 [ext_resource type="Script" path="res://scripts/prologue.gd" id="story"]
 
+[ext_resource type="PackedScene" path="res://scenes/backgrounds/level_1_broken_house_parallax.tscn" id="house"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level_1/ground.png" id="ground"]
+
 [node name="Prologue" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("story")
+
+[node name="Opening" parent="." instance=ExtResource("house")]
+
+[node name="Ground" type="Sprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("ground")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 32)
 
 [node name="Caption" type="PanelContainer" parent="."]
 anchor_left = 0.08

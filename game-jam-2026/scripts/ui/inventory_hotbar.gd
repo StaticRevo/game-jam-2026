@@ -27,7 +27,10 @@ var gameplay_visible := true:
 		gameplay_visible = value
 		if not value:
 			hide()
-@onready var _detail: Label = $Detail
+var _shown_balance := -1
+var _coin_pulse: Tween
+@onready var _coin_amount: Label = $Header/CoinBalance/Amount
+@onready var _detail: Label = $Header/Detail
 @onready var _row: HBoxContainer = $Slots
 
 func _ready() -> void:
@@ -44,6 +47,7 @@ func _ready() -> void:
 		var slot := PanelContainer.new()
 		slot.custom_minimum_size = Vector2(32, 32)
 		slot.mouse_filter = Control.MOUSE_FILTER_STOP
+		slot.gui_input.connect(_select_with_mouse.bind(index))
 		slot.mouse_entered.connect(func() -> void: hovered_slot = index)
 		slot.mouse_exited.connect(func() -> void:
 			if hovered_slot == index:
@@ -90,9 +94,12 @@ func _process(_delta: float) -> void:
 	if not visible:
 		hovered_slot = -1
 		return
+	_update_coin_balance(_actor.coins)
 	_items.clear()
-	var weapon = _actor.combat.equipped_weapon
-	_items.append({"name": weapon.data.item_label(), "icon": weapon.data.texture, "data": weapon.data} if is_instance_valid(weapon) else {})
+	_items.append({"name": "Fists"})
+	for weapon in _actor.combat.carried_weapons:
+		if is_instance_valid(weapon):
+			_items.append({"name": weapon.data.item_label(), "icon": weapon.data.texture, "data": weapon.data, "weapon": weapon})
 	var stack_indices := {}
 	for item in _actor.inventory:
 		var data: ItemData = _actor.inventory_data.get(item)
@@ -112,7 +119,7 @@ func _process(_delta: float) -> void:
 		_slots[index].add_theme_stylebox_override(&"panel", _slot_style(item.get("data"), index == selected, index == hovered_slot))
 		_update_icon(index, item.get("icon"))
 		var quantity: int = item.get("quantity", 0)
-		_counts[index].text = str(quantity) if quantity > 0 else ("E" if index == 0 and not item.is_empty() else "")
+		_counts[index].text = str(quantity) if quantity > 0 else ("E" if item.has("weapon") and item.weapon == _actor.combat.equipped_weapon else "")
 		var previous := _previous_items[index] if index < _previous_items.size() else {}
 		if not item.is_empty() and (item.get("data") != previous.get("data") or quantity > int(previous.get("quantity", 0))):
 			_pending_highlights[index] = true
@@ -125,6 +132,20 @@ func _process(_delta: float) -> void:
 	var caption: String = highlighted.get("name", "Empty hand" if selected == 0 else "Empty slot")
 	var amount: int = highlighted.get("quantity", 0)
 	_detail.text = caption + ("  x%d" % amount if amount > 1 else "")
+
+func _update_coin_balance(balance: int) -> void:
+	if balance == _shown_balance:
+		return
+	var increased := _shown_balance >= 0 and balance > _shown_balance
+	_shown_balance = balance
+	_coin_amount.text = "%d coin" % balance if balance == 1 else "%d coins" % balance
+	if _coin_pulse != null:
+		_coin_pulse.kill()
+	_coin_amount.self_modulate = Color.WHITE
+	if increased and not get_tree().paused and not Rewind.blocks_events(self):
+		_coin_amount.self_modulate = Color(1.25, 1.18, 1.12)
+		_coin_pulse = create_tween()
+		_coin_pulse.tween_property(_coin_amount, "self_modulate", Color.WHITE, 0.24)
 
 func _pulse_slot(index: int) -> void:
 	if _slot_pulses.has(index):
@@ -162,6 +183,12 @@ func _slot_style(data: ItemData, selected: bool, hovered: bool) -> StyleBoxFlat:
 		_rarity_styles[key] = style
 	return _rarity_styles[key]
 
+func _select_with_mouse(event: InputEvent, slot: int) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		get_viewport().set_input_as_handled()
+		if is_instance_valid(_actor) and gameplay_visible and not get_tree().paused:
+			_actor.combat.select_inventory_slot(slot)
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not gameplay_visible or not is_visible_in_tree() or not is_instance_valid(_actor) or not _actor.is_alive() or not _actor.is_active or get_tree().paused or not event is InputEventKey or not event.pressed or event.echo:
 		return
@@ -175,5 +202,5 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_inspector.show_item_notice(data, "%s  %s" % [data.item_label(), result.get("effect", "")] if success else result.error, success, true)
 		get_viewport().set_input_as_handled()
 	elif key >= KEY_1 and key <= KEY_9:
-		_actor.selected_inventory_slot = key - KEY_1
+		_actor.combat.select_inventory_slot(key - KEY_1)
 		get_viewport().set_input_as_handled()

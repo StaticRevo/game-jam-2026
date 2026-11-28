@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="coin"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 16, 16)
+filter_clip = true
+
+[node name="CoinBalance" type="HBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="."]
+mouse_filter = 2
+texture_filter = 1
+texture = SubResource("coin")
+stretch_mode = 3
+
+[node name="Amount" type="Label" parent="."]
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.51, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.06, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "0 coins"

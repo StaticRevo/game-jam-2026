@@ -22,9 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://bqwfox8o2lwec" path="res://assets/sprites/level_2/mouse.png" id="mouse"]
 [ext_resource type="Script" uid="uid://bfrkafovei485" path="res://scripts/level_platforming.gd" id="platforming_fix"]
 [ext_resource type="Texture2D" uid="uid://b6823ssl3ug47" path="res://assets/sprites/level_2/stone.png" id="stone"]
-[ext_resource type="Script" uid="uid://b4kxib0h0cwca" path="res://scripts/interactables/inventory_pickup.gd" id="supply"]
+[ext_resource type="Script" path="res://scripts/coin_drop.gd" id="supply"]
 [ext_resource type="Texture2D" uid="uid://ojghl8tj3g6l" path="res://assets/sprites/level_2/teal.png" id="teal"]
-[ext_resource type="Texture2D" uid="uid://kvgmwdqhvm53" path="res://assets/sprites/coin.png" id="token"]
 [ext_resource type="Texture2D" uid="uid://b1dkym0e7ud6c" path="res://assets/sprites/level_2/violet.png" id="violet"]
 [ext_resource type="Texture2D" uid="uid://ctl36o4c3ifkn" path="res://assets/sprites/level_2/wheel.png" id="wheel"]
 
@@ -1334,15 +1333,10 @@ polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 [node name="Supply" type="Area2D" parent="." unique_id=774173847]
 position = Vector2(280, 413)
 collision_layer = 0
-collision_mask = 0
-monitoring = false
+collision_mask = 3
 script = ExtResource("supply")
-item_name = "Swamp token"
+amount = 1
 
-[node name="Token" type="Sprite2D" parent="Supply" unique_id=1454657094]
-texture = ExtResource("token")
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
 
 [node name="RewindManager" parent="." unique_id=34265383 instance=ExtResource("campaign_rewind")]
 

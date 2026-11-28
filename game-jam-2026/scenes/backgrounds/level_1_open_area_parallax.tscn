@@ -1,0 +1,315 @@
+[gd_scene format=3 uid="uid://6c3kb1f6vskb"]
+
+[ext_resource type="Script" uid="uid://was1rbicoagr" path="res://scripts/backgrounds/atlas_parallax_layer.gd" id="layer"]
+[ext_resource type="Script" uid="uid://dick7n6a8l12b" path="res://scripts/backgrounds/atlas_parallax.gd" id="layout"]
+[ext_resource type="Texture2D" uid="uid://bek1diduf1m4b" path="res://assets/background/level_1_open_area_background_final_aseprite-Sheet.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="Sky"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 480, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="CloudBank"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 268, 480, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Canopy"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 536, 480, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="CloudWisp"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 804, 480, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="FarMountains"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1072, 480, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MiddleMountains"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1340, 480, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="NearMountains"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1608, 480, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="DistantWoodland"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1876, 480, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="ForestEdge"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 2144, 480, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pines"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 2412, 480, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="GroundTrim"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 2680, 480, 268)
+filter_clip = true
+
+[node name="OpenAreaParallax" type="CanvasLayer" unique_id=234552762]
+process_mode = 3
+process_priority = 1100
+layer = -2
+script = ExtResource("layout")
+
+[node name="Display" type="SubViewportContainer" parent="." unique_id=1625606426]
+texture_filter = 1
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="RenderViewport" type="SubViewport" parent="Display" unique_id=1954218809]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Composite" type="Node2D" parent="Display/RenderViewport" unique_id=1644836831]
+texture_filter = 1
+
+[node name="Sky" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=705370701]
+scroll_scale = Vector2(0.015, 0)
+repeat_size = Vector2(2880, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+screen_offset = Vector2(-576, 0)
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/Sky" unique_id=691999131]
+position = Vector2(-9, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("Sky")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/Sky" unique_id=1353014752]
+position = Vector2(1152, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("Sky")
+centered = false
+flip_h = true
+
+[node name="CloudBank" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=422646929]
+scroll_scale = Vector2(0.07, 0.06)
+repeat_size = Vector2(2880, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+screen_offset = Vector2(-576, 0)
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudBank" unique_id=1331244256]
+position = Vector2(-40, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("CloudBank")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudBank" unique_id=1018889385]
+position = Vector2(1121, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("CloudBank")
+centered = false
+flip_h = true
+
+[node name="Canopy" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=442930781]
+scroll_scale = Vector2(0.8, 0.2)
+follow_viewport = false
+ignore_camera_scroll = true
+screen_offset = Vector2(-576, 0)
+script = ExtResource("layer")
+repeat_horizontally = false
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/Canopy" unique_id=357480074]
+position = Vector2(-460.80002, 0)
+scale = Vector2(2.4179103, 2.4179103)
+texture = SubResource("Canopy")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/Canopy" unique_id=1769001739]
+visible = false
+position = Vector2(1440, -156)
+scale = Vector2(2.4179103, 2.4179103)
+texture = SubResource("Canopy")
+centered = false
+flip_h = true
+
+[node name="CloudWisp" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=210530146]
+scroll_scale = Vector2(0.12, 0.08)
+repeat_size = Vector2(2880, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+screen_offset = Vector2(-576, 0)
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudWisp" unique_id=821597016]
+position = Vector2(-69, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("CloudWisp")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudWisp" unique_id=1653289025]
+position = Vector2(1092, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("CloudWisp")
+centered = false
+flip_h = true
+
+[node name="FarMountains" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=406264478]
+scroll_scale = Vector2(0.17, 0)
+repeat_size = Vector2(2880, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+screen_offset = Vector2(-576, 0)
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/FarMountains" unique_id=556735148]
+position = Vector2(-98, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("FarMountains")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/FarMountains" unique_id=690152073]
+position = Vector2(1063, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("FarMountains")
+centered = false
+flip_h = true
+
+[node name="MiddleMountains" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=645109560]
+scroll_scale = Vector2(0.24, 0)
+repeat_size = Vector2(2880, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+screen_offset = Vector2(-576, 0)
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/MiddleMountains" unique_id=1282463074]
+position = Vector2(-138, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("MiddleMountains")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/MiddleMountains" unique_id=1369407978]
+position = Vector2(1023, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("MiddleMountains")
+centered = false
+flip_h = true
+
+[node name="NearMountains" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=600618367]
+scroll_scale = Vector2(0.36, 0)
+repeat_size = Vector2(2880, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+screen_offset = Vector2(-576, 0)
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/NearMountains" unique_id=1446793759]
+position = Vector2(-207, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("NearMountains")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/NearMountains" unique_id=2127548193]
+position = Vector2(954, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("NearMountains")
+centered = false
+flip_h = true
+
+[node name="DistantWoodland" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=538764376]
+scroll_scale = Vector2(0.42, 0.1)
+repeat_size = Vector2(2880, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+screen_offset = Vector2(-576, 0)
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/DistantWoodland" unique_id=1469589788]
+position = Vector2(-242, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("DistantWoodland")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/DistantWoodland" unique_id=363636998]
+position = Vector2(919, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("DistantWoodland")
+centered = false
+flip_h = true
+
+[node name="ForestEdge" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=1557973791]
+scroll_scale = Vector2(0.52, 0.13)
+repeat_size = Vector2(2880, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+screen_offset = Vector2(-576, 0)
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/ForestEdge" unique_id=52614663]
+position = Vector2(-300, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("ForestEdge")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/ForestEdge" unique_id=1558325743]
+position = Vector2(861, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("ForestEdge")
+centered = false
+flip_h = true
+
+[node name="Pines" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=678067263]
+scroll_scale = Vector2(0.68, 0.18)
+repeat_size = Vector2(2880, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+screen_offset = Vector2(-576, 0)
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/Pines" unique_id=1708511389]
+position = Vector2(-392, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("Pines")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/Pines" unique_id=1219494333]
+position = Vector2(769, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("Pines")
+centered = false
+flip_h = true
+
+[node name="GroundTrim" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=976988953]
+scroll_scale = Vector2(0.86, 0.15)
+repeat_size = Vector2(2880, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+screen_offset = Vector2(-576, 0)
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim" unique_id=1458021360]
+position = Vector2(-495, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("GroundTrim")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim" unique_id=361123368]
+position = Vector2(666, 0)
+scale = Vector2(2.41875, 2.41875)
+texture = SubResource("GroundTrim")
+centered = false
+flip_h = true

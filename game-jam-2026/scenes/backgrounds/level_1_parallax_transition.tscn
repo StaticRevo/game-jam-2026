@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/backgrounds/parallax_transition.gd" id="transition"]
+[ext_resource type="PackedScene" path="res://scenes/backgrounds/level_1_broken_house_parallax.tscn" id="opening"]
+[ext_resource type="PackedScene" path="res://scenes/backgrounds/level_1_open_area_parallax.tscn" id="destination"]
+
+[node name="BackgroundTransition" type="Node2D"]
+script = ExtResource("transition")
+
+[node name="Opening" parent="." instance=ExtResource("opening")]
+layer = -2
+
+[node name="Destination" parent="." instance=ExtResource("destination")]
+layer = -1
+
+[node name="TransitionStart" type="Marker2D" parent="."]
+position = Vector2(520, 416)
+gizmo_extents = 20.0
+
+[node name="TransitionEnd" type="Marker2D" parent="."]
+position = Vector2(740, 416)
+gizmo_extents = 20.0

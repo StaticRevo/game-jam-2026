@@ -24,8 +24,8 @@ func _process(delta: float) -> void:
 		return
 	_time += delta
 	_drop_remaining = maxf(0.0, _drop_remaining - delta)
-	var hop := sin((1.0 - _drop_remaining / 0.27) * PI) * 9.0 if _drop_remaining > 0.0 else 0.0
-	sprite.position.y = -12.0 + sin(_time * 3.0 + _phase) * 2.5 - hop
+	var hop := sin((1.0 - _drop_remaining / 0.27) * PI) * 3.0 if _drop_remaining > 0.0 else 0.0
+	sprite.position.y = -12.0 + sin(_time * 2.0 + _phase) * 0.9 - hop
 	queue_redraw()
 
 func _draw() -> void:
@@ -37,7 +37,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 	if sprite != null:
 		draw_circle(sprite.position, 10.0, Color(tint, data.glow_intensity * (1.0 + data.rarity * 0.12) * (0.23 if highlighted else 0.08)))
-		if data.glow_intensity > 0.0:
+		if highlighted and data.glow_intensity > 0.0:
 			var pulse := fposmod(_time * 0.85 + _phase, 1.0)
 			var point := sprite.position + Vector2(cos(_phase) * 8.0, -4.0 - pulse * 9.0)
 			draw_rect(Rect2(point.round(), Vector2(2, 2)), Color(tint, sin(pulse * PI) * 0.55))
