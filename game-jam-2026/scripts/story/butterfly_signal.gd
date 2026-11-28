@@ -18,7 +18,7 @@ static func spawn(at: Node2D) -> void:
 	var b := ButterflySignal.new()
 	b.global_position = at.global_position + Vector2(0, -14)
 	b.z_index = 50
-	at.get_tree().current_scene.add_child(b)
+	StoryFX.add_effect(at, b)
 
 
 func _ready() -> void:

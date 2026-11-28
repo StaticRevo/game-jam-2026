@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
 [ext_resource type="PackedScene" path="res://scenes/backgrounds/mountain_background.tscn" id="2_bg"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/story/story_recap_label.gd" id="8_recap"]
 [ext_resource type="Script" path="res://scripts/story/title_card.gd" id="20_card"]
 [ext_resource type="Script" path="res://scripts/story/level_hint.gd" id="21_hint"]
+[ext_resource type="PackedScene" path="res://scenes/rewind/rewind_manager.tscn" id="22_rewind"]
 [ext_resource type="Script" path="res://scripts/story/story_conditional.gd" id="9_cond"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/enemy_mouse.tscn" id="11_mouse"]
 [ext_resource type="Script" path="res://scripts/story/kitten_chase.gd" id="12_chase"]
@@ -157,6 +158,8 @@ autowrap_mode = 2
 
 
 [node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="RewindManager" parent="." instance=ExtResource("22_rewind")]
 
 [node name="RecapLayer" type="CanvasLayer" parent="."]
 

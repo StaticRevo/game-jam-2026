@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
 [ext_resource type="PackedScene" path="res://scenes/backgrounds/mountain_background.tscn" id="2_bg"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/interactables/pressure_plate.tscn" id="11_plate"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/bridge.tscn" id="12_bridge"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/water_hazard.tscn" id="13_water"]
+[ext_resource type="PackedScene" path="res://scenes/rewind/rewind_manager.tscn" id="14_rewind"]
 
 [sub_resource type="RectangleShape2D" id="floor_a"]
 size = Vector2(700, 40)
@@ -127,3 +128,5 @@ position = Vector2(660, 240)
 position = Vector2(660, 250)
 
 [node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="RewindManager" parent="." instance=ExtResource("14_rewind")]
