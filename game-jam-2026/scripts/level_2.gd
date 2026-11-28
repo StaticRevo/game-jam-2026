@@ -29,6 +29,12 @@ var message_seconds := 0.0
 
 func _ready() -> void:
 	setup_campaign()
+	var route_sheet: Texture2D = $ForestParallax.forest_sheet
+	if route_sheet != null:
+		for sprite: Sprite2D in $BankScenery.get_children():
+			var atlas := sprite.texture.duplicate() as AtlasTexture
+			atlas.atlas = route_sheet
+			sprite.texture = atlas
 	silent_reactions = true  # show, don't tell
 	if flood_stage != 0:
 		for child in $Platforming.get_children():

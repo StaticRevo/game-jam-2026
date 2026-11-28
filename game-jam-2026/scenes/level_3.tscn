@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 
 [ext_resource type="Script" path="res://scripts/level_3.gd" id="logic"]
+[ext_resource type="AudioStream" path="res://assets/AssetsChris/Music/Level3 music.ogg" id="level_music"]
 [ext_resource type="Script" path="res://scripts/level_platforming.gd" id="platforming"]
 [ext_resource type="PackedScene" path="res://scenes/level_hud.tscn" id="hud"]
 [ext_resource type="Texture2D" path="res://assets/sprites/level_1/ground.png" id="ground"]
@@ -81,6 +82,7 @@ size = Vector2(40, 8)
 texture_filter = 1
 script = ExtResource("logic")
 chapter_number = 3
+level_music = ExtResource("level_music")
 progression_milestones = Dictionary[StringName, String]({
 &"hatch_open": "Hatch opened",
 &"first_bridge_open": "First span ready",

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://sf737v30xr5n"
+path="res://.godot/imported/Level3 music.ogg-2fa93a21dde1bf6b12ec2fd25fa643ee.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/AssetsChris/Music/Level3 music.ogg"
+dest_files=["res://.godot/imported/Level3 music.ogg-2fa93a21dde1bf6b12ec2fd25fa643ee.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

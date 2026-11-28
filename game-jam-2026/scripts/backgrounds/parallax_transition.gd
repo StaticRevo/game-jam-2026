@@ -23,6 +23,7 @@ func _ready() -> void:
 	opening.composite.get_node("BrokenHouse").hide()
 	opening.composite.get_node("Pines").hide()
 	destination.composite.get_node("Pines").hide()
+	opening.composite.get_node("GroundTrim").hide()
 	if not Engine.is_editor_hint():
 		update_backgrounds()
 

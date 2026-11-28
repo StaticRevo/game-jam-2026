@@ -6,10 +6,10 @@ const CoinDrop = preload("res://scripts/coin_drop.gd")
 const GameMenu = preload("res://ui/game_menu.gd")
 const Settings = preload("res://ui/player_settings.gd")
 const ENTRY_BAG := &"campaign_entry_bag"
-const LEVEL_MUSIC = preload("res://assets/AssetsChris/Music/Level 1 music.ogg")
 const SPEED_MUSIC = preload("res://assets/AssetsChris/Music/Speed power up.ogg")
 
 @export_range(1, 99) var chapter_number := 1
+@export var level_music: AudioStream = preload("res://assets/AssetsChris/Music/Level 1 music.ogg")
 @export var keep_gameplay_camera_height := false
 ## Keys are persistent boolean objective properties on the level script.
 ## Enter the milestones in story order. Reaching the exit counts as the final step.
@@ -49,7 +49,7 @@ func setup_campaign() -> void:
 		$Camera2D.reset_smoothing()
 	_music = AudioStreamPlayer.new()
 	_music.name = "CampaignMusic"
-	_music.stream = LEVEL_MUSIC
+	_music.stream = level_music
 	_music.volume_db = -16.0
 	_music.autoplay = true
 	add_child(_music)
@@ -276,12 +276,12 @@ func sync_campaign_state(flags: Array) -> void:
 
 func _update_campaign_music() -> void:
 	var speed_active: bool = $Characters/Human.speed_potion_time > 0.0 or $Characters/Ginger.speed_potion_time > 0.0
-	if speed_active and _music.stream == LEVEL_MUSIC:
+	if speed_active and _music.stream != SPEED_MUSIC:
 		_level_music_position = _music.get_playback_position()
 		_music.stream = SPEED_MUSIC
 		_music.play()
 	elif not speed_active and _music.stream == SPEED_MUSIC:
-		_music.stream = LEVEL_MUSIC
+		_music.stream = level_music
 		_music.play(_level_music_position)
 
 func _update_respawn_checkpoint() -> void:
