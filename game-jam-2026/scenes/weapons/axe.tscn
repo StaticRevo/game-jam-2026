@@ -12,6 +12,11 @@ filter_clip = true
 
 [sub_resource type="Resource" id="profile"]
 script = ExtResource("data")
+item_id = &"axe"
+category = "Axe"
+rarity = 2
+ground_scale = 0.64
+description = "A heavy chopping head with strong knockback."
 weapon_name = "Axe"
 texture = SubResource("weapon_texture")
 weapon_type = 0

@@ -6,7 +6,7 @@ const MenuSounds = preload("res://ui/menu_sounds.gd")
 
 signal closed
 
-const LABELS := {&"switch_character": "Switch character", &"interact": "Interact", &"pause_game": "Pause", &"open_inventory": "Inventory"}
+const LABELS := {&"switch_character": "Switch character", &"interact": "Interact", &"pause_game": "Pause"}
 var binding_buttons := {}
 var waiting_for: StringName
 var status: Label

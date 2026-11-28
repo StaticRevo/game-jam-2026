@@ -10,6 +10,8 @@ const ENTRY_BAG := &"campaign_entry_bag"
 @onready var rewind = $RewindManager
 var puzzle_checkpoint: Array = []
 var restarting_after_death := false
+var _shown_caption := ""
+var _caption_tween: Tween
 
 func setup_campaign() -> void:
 	# All three campaign banks end at this world-space height.
@@ -42,6 +44,7 @@ func setup_campaign() -> void:
 	var entry: Dictionary = get_tree().get_meta(ENTRY_BAG, {})
 	if scene_file_path == entry.get("scene", ""):
 		$Characters/Human.inventory.assign(entry.items)
+		$Characters/Human.inventory_data = entry.get("item_data", {}).duplicate()
 	elif get_tree().has_meta(ENTRY_BAG):
 		get_tree().remove_meta(ENTRY_BAG)
 
@@ -49,7 +52,7 @@ func restart_level() -> void:
 	get_tree().reload_current_scene()
 
 func continue_campaign(next_scene: String) -> void:
-	get_tree().set_meta(ENTRY_BAG, {"scene": next_scene, "items": $Characters/Human.inventory.duplicate()})
+	get_tree().set_meta(ENTRY_BAG, {"scene": next_scene, "items": $Characters/Human.inventory.duplicate(), "item_data": $Characters/Human.inventory_data.duplicate()})
 	get_tree().change_scene_to_file(next_scene)
 
 func _toggle_controls(expanded: bool) -> void:
@@ -66,6 +69,7 @@ func reaction_tween() -> Tween:
 func present_reaction(caption: String, subject: Node2D) -> void:
 	set("reaction_caption", caption)
 	set("reaction_focus", subject)
+	_update_hud_presentation(caption)
 	# Hold the camera on the cause before its animation reveals the effect.
 	var reading_time := clampf(caption.split(" ", false).size() / 5.0, 1.0, 3.0)
 	await create_tween().tween_interval(reading_time).finished
@@ -80,12 +84,47 @@ func refresh_controls() -> void:
 	if get("complete"):
 		mode.text = "LEVEL CLEAR"
 	var caption: String = get("reaction_caption")
-	$HUD/ReactionBox.visible = not caption.is_empty()
-	$HUD/ReactionBox/Line.text = caption
+	_update_hud_presentation(caption)
 
-	$HUD/Card/Rows/Controls.text = "A/D Move   Space Jump   %s Switch   %s Interact   %s Bag   %s Pause   R Restart   Click Attack   G Drop   T Rewind   %s Boost" % [
+	$HUD/Card/Rows/Controls.text = "A/D Move   Space Jump   %s Switch   %s Interact   %s Pause   R Restart   Click Attack   G Drop   T Rewind   %s Boost" % [
 		settings.key_label(&"switch_character"), settings.key_label(&"interact"),
-		settings.key_label(&"open_inventory"), settings.key_label(&"pause_game"), InputMap.action_get_events("speed_boost")[0].as_text()]
+		settings.key_label(&"pause_game"), InputMap.action_get_events("speed_boost")[0].as_text()]
+
+func can_open_game_menu() -> bool:
+	return not restarting_after_death and not $HUD/StoryLayer/ReactionBox.visible
+
+func _set_gameplay_hud(shown: bool) -> void:
+	$HUD/Card.visible = shown
+	$HUD/Hotbar.gameplay_visible = shown
+
+func _update_hud_presentation(caption: String) -> void:
+	var box := $HUD/StoryLayer/ReactionBox as PanelContainer
+	if restarting_after_death:
+		if _caption_tween != null:
+			_caption_tween.kill()
+			_caption_tween = null
+		box.hide()
+		_set_gameplay_hud(false)
+		return
+	if caption == _shown_caption:
+		return
+	_shown_caption = caption
+	if _caption_tween != null:
+		_caption_tween.kill()
+	_caption_tween = create_tween()
+	if caption.is_empty():
+		_caption_tween.tween_property(box, "modulate:a", 0.0, 0.16)
+		_caption_tween.tween_callback(func() -> void:
+			box.hide()
+			_set_gameplay_hud(true)
+		)
+	else:
+		_set_gameplay_hud(false)
+		box.get_node("Line").text = caption
+		if not box.visible:
+			box.modulate.a = 0.0
+			box.show()
+		_caption_tween.tween_property(box, "modulate:a", 1.0, 0.18)
 
 func near_supply(actor: CharacterBody2D) -> bool:
 	return $Supply.can_interact(actor) and actor.position.distance_to($Supply.position) <= 30.0
@@ -117,6 +156,14 @@ func _on_campaign_death(_actor: CharacterBody2D) -> void:
 	if restarting_after_death:
 		return
 	restarting_after_death = true
-	$HUD/Card/Rows/Objective.text = "Partner down. Restarting the puzzle…"
+	_update_hud_presentation("")
+	var notice := Label.new()
+	notice.text = "Partner down. Restarting the puzzle…"
+	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	notice.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	notice.theme_type_variation = &"HeadingLabel"
+	notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$HUD/StoryLayer.add_child(notice)
+	notice.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	await get_tree().create_timer(1.1, false).timeout
 	restart_level()

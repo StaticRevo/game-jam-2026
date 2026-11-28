@@ -11,6 +11,7 @@ const STORY := [
 var beat := 0
 var beat_time := 0.0
 var leaving := false
+var _caption_tween: Tween
 var human: AnimatedSprite2D
 var ginger: AnimatedSprite2D
 @onready var next_button: Button = $Caption/Margin/Rows/Actions/Continue
@@ -21,6 +22,8 @@ func _ready() -> void:
 	$Caption/Margin/Rows/Actions/Skip.pressed.connect(_start_chapter)
 	next_button.pressed.connect(_advance)
 	next_button.grab_focus()
+	resized.connect(_fit_caption)
+	_fit_caption()
 	_show_line()
 
 func _story_sprite(source: PackedScene) -> AnimatedSprite2D:
@@ -34,6 +37,8 @@ func _story_sprite(source: PackedScene) -> AnimatedSprite2D:
 	return sprite
 
 func _advance() -> void:
+	if leaving:
+		return
 	if beat == STORY.size() - 1:
 		_start_chapter()
 		return
@@ -47,13 +52,26 @@ func _advance() -> void:
 		ginger.play("run")
 		next_button.text = "Begin Chapter 1"
 
+func _fit_caption() -> void:
+	$Caption/Margin/Rows/Actions.vertical = size.x < 480.0
+
 func _show_line() -> void:
-	$Caption/Margin/Rows/Story.text = STORY[beat]
+	var story := $Caption/Margin/Rows/Story as Label
+	story.text = STORY[beat]
+	if _caption_tween != null:
+		_caption_tween.kill()
+	story.modulate.a = 0.0
+	_caption_tween = create_tween()
+	_caption_tween.tween_property(story, "modulate:a", 1.0, 0.18)
 
 func _start_chapter() -> void:
-	if not leaving:
-		leaving = true
-		get_tree().change_scene_to_file("res://scenes/level_1.tscn")
+	if leaving:
+		return
+	leaving = true
+	next_button.disabled = true
+	$Caption/Margin/Rows/Actions/Skip.disabled = true
+	await create_tween().tween_property($Caption, "modulate:a", 0.0, 0.18).finished
+	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 
 func _process(delta: float) -> void:
 	super._process(delta)

@@ -12,6 +12,11 @@ filter_clip = true
 
 [sub_resource type="Resource" id="profile"]
 script = ExtResource("data")
+item_id = &"sword"
+category = "Sword"
+rarity = 1
+ground_scale = 0.60
+description = "A balanced blade with a reliable sweeping strike."
 weapon_name = "Sword"
 texture = SubResource("weapon_texture")
 weapon_type = 0

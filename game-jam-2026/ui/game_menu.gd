@@ -1,6 +1,5 @@
 extends Control
 
-const InventoryMenu = preload("res://ui/inventory_menu.gd")
 const SettingsMenu = preload("res://ui/settings_menu.gd")
 const MenuSounds = preload("res://ui/menu_sounds.gd")
 
@@ -22,18 +21,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	if _overlay is SettingsMenu:
 		return
+	if _overlay == null and game.has_method(&"can_open_game_menu") and not game.can_open_game_menu():
+		return
 	if event.is_action_pressed(&"pause_game"):
 		get_viewport().set_input_as_handled()
 		if _overlay != null:
 			_close()
 		else:
 			_show_pause()
-	elif event.is_action_pressed(&"open_inventory") and (_overlay == null or _overlay is InventoryMenu):
-		get_viewport().set_input_as_handled()
-		if _overlay != null:
-			_close()
-		else:
-			_show_inventory()
 
 func _open(panel: Control) -> void:
 	if _overlay != null:
@@ -56,13 +51,6 @@ func _close() -> void:
 	_overlay = null
 	get_viewport().gui_release_focus()
 	get_tree().paused = false
-
-func _show_inventory() -> void:
-	var inventory := InventoryMenu.new()
-	inventory.live_character = game.human
-	_open(inventory)
-	inventory.closed.connect(_close)
-	inventory.close_button.grab_focus()
 
 func _show_pause() -> void:
 	var center := CenterContainer.new()

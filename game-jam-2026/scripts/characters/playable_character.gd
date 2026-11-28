@@ -29,6 +29,8 @@ var boost_time_remaining: float = 0.0
 @onready var sprite_rest_position: Vector2 = $AnimatedSprite2D.position
 
 var inventory: Array[String] = []
+var inventory_data: Dictionary = {}
+var selected_inventory_slot := 0
 const Sequence = preload("res://scripts/rewind/rewind_sequence.gd")
 const Rewind = preload("res://scripts/rewind/rewind_manager.gd")
 
@@ -45,7 +47,7 @@ func _ready() -> void:
 			peer.add_collision_exception_with(self)
 
 func rewind_properties() -> Array:
-	return [&"is_active", &"boost_time_remaining", &"health", &"stamina", &"inventory", &"grounded"]
+	return [&"is_active", &"boost_time_remaining", &"health", &"stamina", &"inventory", &"inventory_data", &"selected_inventory_slot", &"grounded"]
 
 func capture_rewind_state() -> Array:
 	return interaction_motion.capture()
@@ -197,6 +199,30 @@ func die() -> void:
 		manager.lock_for_attempt()
 	died.emit(self)
 
-func add_inventory_item(item_name: String) -> void:
-	if not _dead and is_in_group(&"human") and not item_name.is_empty():
-		inventory.append(item_name)
+func add_inventory_item(item_name: String, data: Resource = null) -> bool:
+	if _dead or not is_in_group(&"human") or item_name.is_empty():
+		return false
+	var key := String(data.item_id) if data != null and data.item_id != &"" else item_name
+	var quantities := {}
+	for item in inventory:
+		quantities[item] = int(quantities.get(item, 0)) + 1
+	var limit: int = data.max_stack if data != null else 99
+	var required_slots := 0
+	for item in quantities:
+		var profile: Resource = inventory_data.get(item)
+		var stack_limit: int = profile.max_stack if profile != null else 99
+		required_slots += ceili(float(quantities[item]) / stack_limit)
+	var same_item: int = quantities.get(key, 0)
+	if required_slots >= 8 and same_item % limit == 0:
+		return false
+	inventory.append(key)
+	if data != null:
+		inventory_data[key] = data
+	return true
+
+func remove_inventory_item(item_name: String) -> bool:
+	var index := inventory.find(item_name)
+	if _dead or not is_in_group(&"human") or index < 0:
+		return false
+	inventory.remove_at(index)
+	return true
