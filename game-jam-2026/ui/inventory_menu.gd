@@ -2,6 +2,7 @@ extends CenterContainer
 
 signal closed
 
+const WoodPanel = preload("res://ui/wood_panel.gd")
 const Slot = preload("res://ui/inventory_slot.gd")
 const MenuSounds = preload("res://ui/menu_sounds.gd")
 const ATLAS := preload("res://assets/sprites/32x32.png")
@@ -21,18 +22,8 @@ var close_button: Button
 
 func _ready() -> void:
 	reset_inventory()
-	var panel := PanelContainer.new()
-	var wood := StyleBoxFlat.new()
-	wood.bg_color = Color("#493126")
-	wood.border_color = Color("#a67a50")
-	wood.set_border_width_all(3)
-	wood.shadow_color = Color("#100b09b0")
-	wood.shadow_size = 8
-	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
-		wood.set_content_margin(side, 14)
-	panel.add_theme_stylebox_override("panel", wood)
+	var panel := WoodPanel.new()
 	add_child(panel)
-	panel.draw.connect(_draw_paneling.bind(panel))
 
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 6)
@@ -88,15 +79,6 @@ func _fit_grid(scroll: ScrollContainer, panel: PanelContainer, content: VBoxCont
 	var chrome := panel.get_theme_stylebox("panel").get_minimum_size().y
 	chrome += content.get_combined_minimum_size().y - scroll.custom_minimum_size.y
 	scroll.custom_minimum_size.y = clampf(size.y - chrome - 16, SLOT_SIZE, GRID_HEIGHT)
-
-func _draw_paneling(panel: PanelContainer) -> void:
-	for y in range(26, int(panel.size.y) - 4, 26):
-		panel.draw_line(Vector2(3, y), Vector2(panel.size.x - 3, y), Color("#2b1c16"), 2)
-		panel.draw_line(Vector2(3, y + 2), Vector2(panel.size.x - 3, y + 2), Color("#604232"), 1)
-	for x in [8.0, panel.size.x - 8.0]:
-		for y in [8.0, panel.size.y - 8.0]:
-			panel.draw_rect(Rect2(x - 2, y - 2, 4, 4), Color("#a8a095"))
-			panel.draw_line(Vector2(x - 1, y + 1), Vector2(x + 1, y - 1), Color("#56483d"), 1)
 
 func reset_inventory() -> void:
 	contents.clear()
