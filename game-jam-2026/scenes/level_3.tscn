@@ -1,0 +1,1439 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level_3.gd" id="logic"]
+[ext_resource type="Script" path="res://scripts/level_platforming.gd" id="platforming"]
+[ext_resource type="PackedScene" path="res://scenes/level_hud.tscn" id="hud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level_1/ground.png" id="ground"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level_1/crate.png" id="crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level_1/lever.png" id="lever"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level_1/gate.png" id="gate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level_1/logs.png" id="logs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level_1/exit_sign.png" id="exit_sign"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level_1/mouse.png" id="mouse"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level_2/fern.png" id="fern"]
+[ext_resource type="Texture2D" path="res://assets/sprites/level_2/lantern.png" id="lantern"]
+
+[ext_resource type="Script" path="res://scripts/interactables/inventory_pickup.gd" id="supply"]
+[ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="token"]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/soldier.tscn" id="campaign_soldier"]
+[ext_resource type="PackedScene" path="res://scenes/characters/cat.tscn" id="campaign_cat"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/hammer.tscn" id="campaign_weapon"]
+[ext_resource type="PackedScene" path="res://scenes/rewind/rewind_manager.tscn" id="campaign_rewind"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/slime_purple.tscn" id="campaign_slime_purple"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
+
+[sub_resource type="RectangleShape2D" id="Box15"]
+size = Vector2(600, 40)
+
+[sub_resource type="RectangleShape2D" id="Box16"]
+size = Vector2(670, 40)
+
+[sub_resource type="RectangleShape2D" id="Box17"]
+size = Vector2(560, 40)
+
+[sub_resource type="RectangleShape2D" id="Box18"]
+size = Vector2(116, 34)
+
+[sub_resource type="RectangleShape2D" id="Box19"]
+size = Vector2(68, 14)
+
+[sub_resource type="RectangleShape2D" id="Box20"]
+size = Vector2(142, 14)
+
+[sub_resource type="RectangleShape2D" id="Box23"]
+size = Vector2(34, 32)
+
+[sub_resource type="RectangleShape2D" id="Box24"]
+size = Vector2(12, 28)
+
+[sub_resource type="RectangleShape2D" id="Box25"]
+size = Vector2(190, 15)
+
+[sub_resource type="RectangleShape2D" id="Box26"]
+size = Vector2(200, 15)
+
+[sub_resource type="RectangleShape2D" id="Box27"]
+size = Vector2(19, 90)
+
+[sub_resource type="RectangleShape2D" id="Box28"]
+size = Vector2(110, 56)
+
+[sub_resource type="RectangleShape2D" id="Spikes1"]
+size = Vector2(24, 6)
+
+[sub_resource type="RectangleShape2D" id="Lift1"]
+size = Vector2(40, 8)
+
+[sub_resource type="RectangleShape2D" id="Spikes2"]
+size = Vector2(24, 6)
+
+[sub_resource type="RectangleShape2D" id="Lift2"]
+size = Vector2(40, 8)
+
+
+[sub_resource type="StyleBoxFlat" id="Wayfinding"]
+bg_color = Color(0.08, 0.13, 0.16, 0.96)
+content_margin_left = 4.0
+content_margin_right = 4.0
+border_width_bottom = 1
+border_color = Color(0.48, 0.69, 0.61, 1)
+
+[node name="Level3" type="Node2D"]
+texture_filter = 1
+script = ExtResource("logic")
+
+[node name="Village" type="Node2D" parent="."]
+z_index = -3
+
+[node name="Sky0" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 0)
+color = Color(0.13,0.16,0.29, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Sky1" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 55)
+color = Color(0.14100000000000001,0.17200000000000001,0.297, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Sky2" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 110)
+color = Color(0.152,0.184,0.304, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Sky3" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 165)
+color = Color(0.163,0.196,0.311, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Sky4" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 220)
+color = Color(0.174,0.20800000000000002,0.318, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Sky5" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 275)
+color = Color(0.185,0.22,0.32499999999999996, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Sky6" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 330)
+color = Color(0.196,0.232,0.33199999999999996, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Sky7" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 385)
+color = Color(0.20700000000000002,0.244,0.33899999999999997, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Sky8" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 440)
+color = Color(0.218,0.256,0.346, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Sky9" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 495)
+color = Color(0.22899999999999998,0.268,0.353, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Sky10" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 550)
+color = Color(0.24,0.28,0.36, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Sky11" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 605)
+color = Color(0.251,0.29200000000000004,0.367, 1)
+polygon = PackedVector2Array(-1300.0, -27.5, 1300.0, -27.5, 1300.0, 27.5, -1300.0, 27.5)
+
+[node name="Moon" type="Polygon2D" parent="Village"]
+position = Vector2(1660, 139)
+color = Color(1, 0.83, 0.58, 1)
+polygon = PackedVector2Array(-26, -13, -15, -26, 15, -26, 27, -11, 27, 12, 15, 26, -15, 26, -26, 13)
+
+[node name="House0" type="Polygon2D" parent="Village"]
+position = Vector2(-42, 321)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-52.5, -98.0, 52.5, -98.0, 52.5, 98.0, -52.5, 98.0)
+
+[node name="Roof0" type="Polygon2D" parent="Village"]
+position = Vector2(-42, 221)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window0_-1" type="Polygon2D" parent="Village"]
+position = Vector2(-61, 255)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window0_1" type="Polygon2D" parent="Village"]
+position = Vector2(-23, 255)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House1" type="Polygon2D" parent="Village"]
+position = Vector2(93, 388)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-52.5, -98.0, 52.5, -98.0, 52.5, 98.0, -52.5, 98.0)
+
+[node name="Roof1" type="Polygon2D" parent="Village"]
+position = Vector2(93, 288)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window1_-1" type="Polygon2D" parent="Village"]
+position = Vector2(74, 322)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window1_1" type="Polygon2D" parent="Village"]
+position = Vector2(112, 322)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House2" type="Polygon2D" parent="Village"]
+position = Vector2(228, 381)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-48.5, -98.0, 48.5, -98.0, 48.5, 98.0, -48.5, 98.0)
+
+[node name="Roof2" type="Polygon2D" parent="Village"]
+position = Vector2(228, 281)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window2_-1" type="Polygon2D" parent="Village"]
+position = Vector2(209, 315)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window2_1" type="Polygon2D" parent="Village"]
+position = Vector2(247, 315)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House3" type="Polygon2D" parent="Village"]
+position = Vector2(363, 361)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-46.0, -98.0, 46.0, -98.0, 46.0, 98.0, -46.0, 98.0)
+
+[node name="Roof3" type="Polygon2D" parent="Village"]
+position = Vector2(363, 261)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window3_-1" type="Polygon2D" parent="Village"]
+position = Vector2(344, 295)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window3_1" type="Polygon2D" parent="Village"]
+position = Vector2(382, 295)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House4" type="Polygon2D" parent="Village"]
+position = Vector2(498, 360)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-55.5, -98.0, 55.5, -98.0, 55.5, 98.0, -55.5, 98.0)
+
+[node name="Roof4" type="Polygon2D" parent="Village"]
+position = Vector2(498, 260)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window4_-1" type="Polygon2D" parent="Village"]
+position = Vector2(479, 294)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window4_1" type="Polygon2D" parent="Village"]
+position = Vector2(517, 294)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House5" type="Polygon2D" parent="Village"]
+position = Vector2(633, 323)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-55.5, -98.0, 55.5, -98.0, 55.5, 98.0, -55.5, 98.0)
+
+[node name="Roof5" type="Polygon2D" parent="Village"]
+position = Vector2(633, 223)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window5_-1" type="Polygon2D" parent="Village"]
+position = Vector2(614, 257)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window5_1" type="Polygon2D" parent="Village"]
+position = Vector2(652, 257)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House6" type="Polygon2D" parent="Village"]
+position = Vector2(768, 367)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-47.0, -98.0, 47.0, -98.0, 47.0, 98.0, -47.0, 98.0)
+
+[node name="Roof6" type="Polygon2D" parent="Village"]
+position = Vector2(768, 267)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window6_-1" type="Polygon2D" parent="Village"]
+position = Vector2(749, 301)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window6_1" type="Polygon2D" parent="Village"]
+position = Vector2(787, 301)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House7" type="Polygon2D" parent="Village"]
+position = Vector2(903, 300)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-39.5, -98.0, 39.5, -98.0, 39.5, 98.0, -39.5, 98.0)
+
+[node name="Roof7" type="Polygon2D" parent="Village"]
+position = Vector2(903, 200)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window7_-1" type="Polygon2D" parent="Village"]
+position = Vector2(884, 234)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window7_1" type="Polygon2D" parent="Village"]
+position = Vector2(922, 234)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House8" type="Polygon2D" parent="Village"]
+position = Vector2(1038, 347)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-58.0, -98.0, 58.0, -98.0, 58.0, 98.0, -58.0, 98.0)
+
+[node name="Roof8" type="Polygon2D" parent="Village"]
+position = Vector2(1038, 247)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window8_-1" type="Polygon2D" parent="Village"]
+position = Vector2(1019, 281)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window8_1" type="Polygon2D" parent="Village"]
+position = Vector2(1057, 281)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House9" type="Polygon2D" parent="Village"]
+position = Vector2(1173, 354)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-41.5, -98.0, 41.5, -98.0, 41.5, 98.0, -41.5, 98.0)
+
+[node name="Roof9" type="Polygon2D" parent="Village"]
+position = Vector2(1173, 254)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window9_-1" type="Polygon2D" parent="Village"]
+position = Vector2(1154, 288)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window9_1" type="Polygon2D" parent="Village"]
+position = Vector2(1192, 288)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House10" type="Polygon2D" parent="Village"]
+position = Vector2(1308, 318)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-63.5, -98.0, 63.5, -98.0, 63.5, 98.0, -63.5, 98.0)
+
+[node name="Roof10" type="Polygon2D" parent="Village"]
+position = Vector2(1308, 218)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window10_-1" type="Polygon2D" parent="Village"]
+position = Vector2(1289, 252)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window10_1" type="Polygon2D" parent="Village"]
+position = Vector2(1327, 252)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House11" type="Polygon2D" parent="Village"]
+position = Vector2(1443, 329)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-46.5, -98.0, 46.5, -98.0, 46.5, 98.0, -46.5, 98.0)
+
+[node name="Roof11" type="Polygon2D" parent="Village"]
+position = Vector2(1443, 229)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window11_-1" type="Polygon2D" parent="Village"]
+position = Vector2(1424, 263)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window11_1" type="Polygon2D" parent="Village"]
+position = Vector2(1462, 263)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House12" type="Polygon2D" parent="Village"]
+position = Vector2(1578, 388)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-40.5, -98.0, 40.5, -98.0, 40.5, 98.0, -40.5, 98.0)
+
+[node name="Roof12" type="Polygon2D" parent="Village"]
+position = Vector2(1578, 288)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window12_-1" type="Polygon2D" parent="Village"]
+position = Vector2(1559, 322)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window12_1" type="Polygon2D" parent="Village"]
+position = Vector2(1597, 322)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House13" type="Polygon2D" parent="Village"]
+position = Vector2(1713, 355)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-63.0, -98.0, 63.0, -98.0, 63.0, 98.0, -63.0, 98.0)
+
+[node name="Roof13" type="Polygon2D" parent="Village"]
+position = Vector2(1713, 255)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window13_-1" type="Polygon2D" parent="Village"]
+position = Vector2(1694, 289)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window13_1" type="Polygon2D" parent="Village"]
+position = Vector2(1732, 289)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House14" type="Polygon2D" parent="Village"]
+position = Vector2(1848, 352)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-59.0, -98.0, 59.0, -98.0, 59.0, 98.0, -59.0, 98.0)
+
+[node name="Roof14" type="Polygon2D" parent="Village"]
+position = Vector2(1848, 252)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window14_-1" type="Polygon2D" parent="Village"]
+position = Vector2(1829, 286)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window14_1" type="Polygon2D" parent="Village"]
+position = Vector2(1867, 286)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House15" type="Polygon2D" parent="Village"]
+position = Vector2(1983, 356)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-40.5, -98.0, 40.5, -98.0, 40.5, 98.0, -40.5, 98.0)
+
+[node name="Roof15" type="Polygon2D" parent="Village"]
+position = Vector2(1983, 256)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window15_-1" type="Polygon2D" parent="Village"]
+position = Vector2(1964, 290)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window15_1" type="Polygon2D" parent="Village"]
+position = Vector2(2002, 290)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House16" type="Polygon2D" parent="Village"]
+position = Vector2(2118, 342)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-56.5, -98.0, 56.5, -98.0, 56.5, 98.0, -56.5, 98.0)
+
+[node name="Roof16" type="Polygon2D" parent="Village"]
+position = Vector2(2118, 242)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window16_-1" type="Polygon2D" parent="Village"]
+position = Vector2(2099, 276)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window16_1" type="Polygon2D" parent="Village"]
+position = Vector2(2137, 276)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House17" type="Polygon2D" parent="Village"]
+position = Vector2(2253, 363)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-61.5, -98.0, 61.5, -98.0, 61.5, 98.0, -61.5, 98.0)
+
+[node name="Roof17" type="Polygon2D" parent="Village"]
+position = Vector2(2253, 263)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window17_-1" type="Polygon2D" parent="Village"]
+position = Vector2(2234, 297)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window17_1" type="Polygon2D" parent="Village"]
+position = Vector2(2272, 297)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="House18" type="Polygon2D" parent="Village"]
+position = Vector2(2388, 314)
+color = Color(0.30,0.32,0.44, 1)
+polygon = PackedVector2Array(-60.0, -98.0, 60.0, -98.0, 60.0, 98.0, -60.0, 98.0)
+
+[node name="Roof18" type="Polygon2D" parent="Village"]
+position = Vector2(2388, 214)
+color = Color(0.23,0.25,0.40,1)
+polygon = PackedVector2Array(-53, 5, -53, -33, -34, -33, -34, -16, -14, -16, -14, -40, 4, -40, 4, -19, 26, -19, 26, -30, 47, -30, 47, 5)
+
+[node name="Window18_-1" type="Polygon2D" parent="Village"]
+position = Vector2(2369, 248)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="Window18_1" type="Polygon2D" parent="Village"]
+position = Vector2(2407, 248)
+color = Color(0.56,0.64,0.73, 1)
+polygon = PackedVector2Array(-6.5, -11.0, 6.5, -11.0, 6.5, 11.0, -6.5, 11.0)
+
+[node name="CloudSea" type="Polygon2D" parent="Village"]
+position = Vector2(1100, 467)
+color = Color(0.35,0.46,0.64, 1)
+polygon = PackedVector2Array(-1300.0, -52.0, 1300.0, -52.0, 1300.0, 52.0, -1300.0, 52.0)
+
+[node name="Ripples" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Glint0" type="Polygon2D" parent="Ripples"]
+position = Vector2(608, 442)
+color = Color(0.65,0.72,0.80, 1)
+polygon = PackedVector2Array(-12.0, -1.0, 12.0, -1.0, 12.0, 1.0, -12.0, 1.0)
+
+[node name="Glint1" type="Polygon2D" parent="Ripples"]
+position = Vector2(652, 454)
+color = Color(0.65,0.72,0.80, 1)
+polygon = PackedVector2Array(-14.5, -1.0, 14.5, -1.0, 14.5, 1.0, -14.5, 1.0)
+
+[node name="Glint2" type="Polygon2D" parent="Ripples"]
+position = Vector2(701, 466)
+color = Color(0.65,0.72,0.80, 1)
+polygon = PackedVector2Array(-17.0, -1.0, 17.0, -1.0, 17.0, 1.0, -17.0, 1.0)
+
+[node name="Glint3" type="Polygon2D" parent="Ripples"]
+position = Vector2(728, 442)
+color = Color(0.65,0.72,0.80, 1)
+polygon = PackedVector2Array(-19.5, -1.0, 19.5, -1.0, 19.5, 1.0, -19.5, 1.0)
+
+[node name="Glint4" type="Polygon2D" parent="Ripples"]
+position = Vector2(759, 454)
+color = Color(0.65,0.72,0.80, 1)
+polygon = PackedVector2Array(-12.0, -1.0, 12.0, -1.0, 12.0, 1.0, -12.0, 1.0)
+
+[node name="Glint5" type="Polygon2D" parent="Ripples"]
+position = Vector2(1461, 466)
+color = Color(0.65,0.72,0.80, 1)
+polygon = PackedVector2Array(-14.5, -1.0, 14.5, -1.0, 14.5, 1.0, -14.5, 1.0)
+
+[node name="Glint6" type="Polygon2D" parent="Ripples"]
+position = Vector2(1498, 442)
+color = Color(0.65,0.72,0.80, 1)
+polygon = PackedVector2Array(-17.0, -1.0, 17.0, -1.0, 17.0, 1.0, -17.0, 1.0)
+
+[node name="Glint7" type="Polygon2D" parent="Ripples"]
+position = Vector2(1560, 454)
+color = Color(0.65,0.72,0.80, 1)
+polygon = PackedVector2Array(-19.5, -1.0, 19.5, -1.0, 19.5, 1.0, -19.5, 1.0)
+
+[node name="Glint8" type="Polygon2D" parent="Ripples"]
+position = Vector2(1611, 466)
+color = Color(0.65,0.72,0.80, 1)
+polygon = PackedVector2Array(-12.0, -1.0, 12.0, -1.0, 12.0, 1.0, -12.0, 1.0)
+
+[node name="Clouds" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Cloud0" type="Polygon2D" parent="Clouds"]
+position = Vector2(65, 442)
+scale = Vector2(0.9022583291470756, 0.9022583291470756)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud1" type="Polygon2D" parent="Clouds"]
+position = Vector2(186, 143)
+scale = Vector2(0.6899078818262477, 0.6899078818262477)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud2" type="Polygon2D" parent="Clouds"]
+position = Vector2(320, 100)
+scale = Vector2(0.6541111832041547, 0.6541111832041547)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud3" type="Polygon2D" parent="Clouds"]
+position = Vector2(460, 443)
+scale = Vector2(1.2857997196111217, 1.2857997196111217)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud4" type="Polygon2D" parent="Clouds"]
+position = Vector2(578, 159)
+scale = Vector2(0.7621759397433541, 0.7621759397433541)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud5" type="Polygon2D" parent="Clouds"]
+position = Vector2(670, 98)
+scale = Vector2(0.9794463736119852, 0.9794463736119852)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud6" type="Polygon2D" parent="Clouds"]
+position = Vector2(793, 457)
+scale = Vector2(0.9197158567654709, 0.9197158567654709)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud7" type="Polygon2D" parent="Clouds"]
+position = Vector2(924, 168)
+scale = Vector2(0.7472408327511335, 0.7472408327511335)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud8" type="Polygon2D" parent="Clouds"]
+position = Vector2(1098, 146)
+scale = Vector2(0.6579220923933129, 0.6579220923933129)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud9" type="Polygon2D" parent="Clouds"]
+position = Vector2(1202, 442)
+scale = Vector2(1.240351140852216, 1.240351140852216)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud10" type="Polygon2D" parent="Clouds"]
+position = Vector2(1331, 129)
+scale = Vector2(1.0325547050287391, 1.0325547050287391)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud11" type="Polygon2D" parent="Clouds"]
+position = Vector2(1490, 155)
+scale = Vector2(1.3647959413581165, 1.3647959413581165)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud12" type="Polygon2D" parent="Clouds"]
+position = Vector2(1654, 452)
+scale = Vector2(1.2116216826360366, 1.2116216826360366)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud13" type="Polygon2D" parent="Clouds"]
+position = Vector2(1801, 128)
+scale = Vector2(0.6645354910395598, 0.6645354910395598)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud14" type="Polygon2D" parent="Clouds"]
+position = Vector2(1985, 103)
+scale = Vector2(0.9161412197317639, 0.9161412197317639)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="Cloud15" type="Polygon2D" parent="Clouds"]
+position = Vector2(2153, 452)
+scale = Vector2(0.6737241589645561, 0.6737241589645561)
+color = Color(0.69, 0.71, 0.80, 0.42)
+polygon = PackedVector2Array(-70, 5, -53, -5, -28, -6, -17, -15, 4, -18, 19, -12, 36, -11, 52, -2, 73, 5, 59, 11, -55, 11)
+
+[node name="IslandFaces" type="Node2D" parent="." ]
+z_index = -1
+
+[node name="West" type="Polygon2D" parent="IslandFaces"]
+position = Vector2(300, 446)
+color = Color(0.29, 0.28, 0.40, 1)
+polygon = PackedVector2Array(-300.0, 0, 300.0, 0, 245.99999999999997, 36, 192.0, 49, 108.0, 104, 0, 79, -114.0, 117, -210.0, 65)
+
+[node name="WestRim" type="Polygon2D" parent="IslandFaces"]
+position = Vector2(300, 454)
+color = Color(0.43, 0.42, 0.53, 1)
+polygon = PackedVector2Array(-282.0, 0, 282.0, 0, 240.0, 25, 102.00000000000001, 34, -144.0, 28, -204.00000000000003, 56)
+
+[node name="Center" type="Polygon2D" parent="IslandFaces"]
+position = Vector2(1115, 446)
+color = Color(0.29, 0.28, 0.40, 1)
+polygon = PackedVector2Array(-335.0, 0, 335.0, 0, 274.7, 36, 214.4, 49, 120.6, 104, 0, 79, -127.3, 117, -234.49999999999997, 65)
+
+[node name="CenterRim" type="Polygon2D" parent="IslandFaces"]
+position = Vector2(1115, 454)
+color = Color(0.43, 0.42, 0.53, 1)
+polygon = PackedVector2Array(-314.9, 0, 314.9, 0, 268.0, 25, 113.9, 34, -160.79999999999998, 28, -227.8, 56)
+
+[node name="East" type="Polygon2D" parent="IslandFaces"]
+position = Vector2(1920, 446)
+color = Color(0.29, 0.28, 0.40, 1)
+polygon = PackedVector2Array(-280.0, 0, 280.0, 0, 229.6, 36, 179.20000000000002, 49, 100.8, 104, 0, 79, -106.4, 117, -196.0, 65)
+
+[node name="EastRim" type="Polygon2D" parent="IslandFaces"]
+position = Vector2(1920, 454)
+color = Color(0.43, 0.42, 0.53, 1)
+polygon = PackedVector2Array(-263.2, 0, 263.2, 0, 224.0, 25, 95.2, 34, -134.4, 28, -190.4, 56)
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Workshop" type="StaticBody2D" parent="Terrain"]
+position = Vector2(300, 438)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Workshop"]
+shape = SubResource("Box15")
+
+[node name="Visual" type="Sprite2D" parent="Terrain/Workshop"]
+position = Vector2(0, 0)
+texture = ExtResource("ground")
+scale = Vector2(1, 1.25)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 600, 32)
+
+[node name="MillBank" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1115, 438)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/MillBank"]
+shape = SubResource("Box16")
+
+[node name="Visual" type="Sprite2D" parent="Terrain/MillBank"]
+position = Vector2(0, 0)
+texture = ExtResource("ground")
+scale = Vector2(1, 1.25)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 670, 32)
+
+[node name="HomeBank" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1920, 438)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/HomeBank"]
+shape = SubResource("Box17")
+
+[node name="Visual" type="Sprite2D" parent="Terrain/HomeBank"]
+position = Vector2(0, 0)
+texture = ExtResource("ground")
+scale = Vector2(1, 1.25)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 560, 32)
+
+[node name="CrawlRoof" type="StaticBody2D" parent="Terrain"]
+position = Vector2(371, 373)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/CrawlRoof"]
+shape = SubResource("Box18")
+
+[node name="Visual" type="Sprite2D" parent="Terrain/CrawlRoof"]
+position = Vector2(0, 0)
+texture = ExtResource("logs")
+scale = Vector2(1, 1.0625)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 116, 32)
+
+[node name="GearStep" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1111, 353)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/GearStep"]
+shape = SubResource("Box19")
+one_way_collision = true
+
+[node name="Visual" type="Sprite2D" parent="Terrain/GearStep"]
+position = Vector2(0, 0)
+texture = ExtResource("logs")
+scale = Vector2(1, 0.4375)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 68, 32)
+
+[node name="GearLoft" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1220, 294)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/GearLoft"]
+shape = SubResource("Box20")
+one_way_collision = true
+
+[node name="Visual" type="Sprite2D" parent="Terrain/GearLoft"]
+position = Vector2(0, 0)
+texture = ExtResource("logs")
+scale = Vector2(1, 0.4375)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 142, 32)
+
+[node name="Characters" type="Node2D" parent="."]
+z_index = 3
+
+[node name="Human" parent="Characters" instance=ExtResource("campaign_soldier")]
+position = Vector2(60, 399)
+collision_layer = 2
+collision_mask = 5
+allow_arrow_keys = true
+move_speed = 150.0
+jump_speed = 290.0
+
+[node name="Ginger" parent="Characters" instance=ExtResource("campaign_cat")]
+position = Vector2(88, 408)
+collision_layer = 2
+collision_mask = 5
+allow_arrow_keys = true
+move_speed = 135.0
+jump_speed = 400.0
+
+[node name="Crate" type="CharacterBody2D" parent="."]
+position = Vector2(129, 402)
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crate"]
+shape = SubResource("Box23")
+
+[node name="Visual" type="Sprite2D" parent="Crate"]
+position = Vector2(0, 0)
+texture = ExtResource("crate")
+scale = Vector2(1.09375, 1.0625)
+
+[node name="Machines" type="Node2D" parent="."]
+
+[node name="WindRotor" type="Node2D" parent="Machines"]
+position = Vector2(561, 343)
+
+[node name="Teeth" type="Polygon2D" parent="Machines/WindRotor"]
+color = Color(0.69,0.44,0.33, 1)
+polygon = PackedVector2Array(37.44, 0.0, 47.41, 7.51, 45.65, 14.83, 33.36, 17.0, 30.29, 22.01, 33.94, 33.94, 28.21, 38.83, 17.0, 33.36, 11.57, 35.61, 7.51, 47.41, 0.0, 48.0, -5.86, 36.98, -11.57, 35.61, -21.79, 42.77, -28.21, 38.83, -26.47, 26.47, -30.29, 22.01, -42.77, 21.79, -45.65, 14.83, -36.98, 5.86, -37.44, 0.0, -47.41, -7.51, -45.65, -14.83, -33.36, -17.0, -30.29, -22.01, -33.94, -33.94, -28.21, -38.83, -17.0, -33.36, -11.57, -35.61, -7.51, -47.41, -0.0, -48.0, 5.86, -36.98, 11.57, -35.61, 21.79, -42.77, 28.21, -38.83, 26.47, -26.47, 30.29, -22.01, 42.77, -21.79, 45.65, -14.83, 36.98, -5.86)
+
+[node name="Spoke" type="Polygon2D" parent="Machines/WindRotor"]
+position = Vector2(0, 0)
+color = Color(0.33,0.19,0.25, 1)
+polygon = PackedVector2Array(-32.400000000000006, -4.32, 32.400000000000006, -4.32, 32.400000000000006, 4.32, -32.400000000000006, 4.32)
+
+[node name="Hub" type="Polygon2D" parent="Machines/WindRotor"]
+position = Vector2(0, 0)
+color = Color(0.98,0.77,0.43, 1)
+polygon = PackedVector2Array(-9.600000000000001, -9.600000000000001, 9.600000000000001, -9.600000000000001, 9.600000000000001, 9.600000000000001, -9.600000000000001, 9.600000000000001)
+
+[node name="Gears" type="Node2D" parent="Machines"]
+position = Vector2(1291, 354)
+
+[node name="Teeth" type="Polygon2D" parent="Machines/Gears"]
+color = Color(0.69,0.49,0.35, 1)
+polygon = PackedVector2Array(25.74, 0.0, 32.59, 5.16, 31.38, 10.2, 22.93, 11.69, 20.82, 15.13, 23.33, 23.33, 19.4, 26.7, 11.69, 22.93, 7.95, 24.48, 5.16, 32.59, 0.0, 33.0, -4.03, 25.42, -7.95, 24.48, -14.98, 29.4, -19.4, 26.7, -18.2, 18.2, -20.82, 15.13, -29.4, 14.98, -31.38, 10.2, -25.42, 4.03, -25.74, 0.0, -32.59, -5.16, -31.38, -10.2, -22.93, -11.69, -20.82, -15.13, -23.33, -23.33, -19.4, -26.7, -11.69, -22.93, -7.95, -24.48, -5.16, -32.59, -0.0, -33.0, 4.03, -25.42, 7.95, -24.48, 14.98, -29.4, 19.4, -26.7, 18.2, -18.2, 20.82, -15.13, 29.4, -14.98, 31.38, -10.2, 25.42, -4.03)
+
+[node name="Spoke" type="Polygon2D" parent="Machines/Gears"]
+position = Vector2(0, 0)
+color = Color(0.33,0.19,0.25, 1)
+polygon = PackedVector2Array(-22.275000000000002, -2.9699999999999998, 22.275000000000002, -2.9699999999999998, 22.275000000000002, 2.9699999999999998, -22.275000000000002, 2.9699999999999998)
+
+[node name="Hub" type="Polygon2D" parent="Machines/Gears"]
+position = Vector2(0, 0)
+color = Color(0.98,0.77,0.43, 1)
+polygon = PackedVector2Array(-6.6000000000000005, -6.6000000000000005, 6.6000000000000005, -6.6000000000000005, 6.6000000000000005, 6.6000000000000005, -6.6000000000000005, 6.6000000000000005)
+
+[node name="Pinion" type="Node2D" parent="Machines"]
+position = Vector2(1344, 378)
+
+[node name="Teeth" type="Polygon2D" parent="Machines/Pinion"]
+color = Color(0.59,0.38,0.32, 1)
+polygon = PackedVector2Array(17.16, 0.0, 21.73, 3.44, 20.92, 6.8, 15.29, 7.79, 13.88, 10.09, 15.56, 15.56, 12.93, 17.8, 7.79, 15.29, 5.3, 16.32, 3.44, 21.73, 0.0, 22.0, -2.68, 16.95, -5.3, 16.32, -9.99, 19.6, -12.93, 17.8, -12.13, 12.13, -13.88, 10.09, -19.6, 9.99, -20.92, 6.8, -16.95, 2.68, -17.16, 0.0, -21.73, -3.44, -20.92, -6.8, -15.29, -7.79, -13.88, -10.09, -15.56, -15.56, -12.93, -17.8, -7.79, -15.29, -5.3, -16.32, -3.44, -21.73, -0.0, -22.0, 2.68, -16.95, 5.3, -16.32, 9.99, -19.6, 12.93, -17.8, 12.13, -12.13, 13.88, -10.09, 19.6, -9.99, 20.92, -6.8, 16.95, -2.68)
+
+[node name="Spoke" type="Polygon2D" parent="Machines/Pinion"]
+position = Vector2(0, 0)
+color = Color(0.33,0.19,0.25, 1)
+polygon = PackedVector2Array(-14.850000000000001, -1.98, 14.850000000000001, -1.98, 14.850000000000001, 1.98, -14.850000000000001, 1.98)
+
+[node name="Hub" type="Polygon2D" parent="Machines/Pinion"]
+position = Vector2(0, 0)
+color = Color(0.98,0.77,0.43, 1)
+polygon = PackedVector2Array(-4.4, -4.4, 4.4, -4.4, 4.4, 4.4, -4.4, 4.4)
+
+[node name="WindRibbon" type="Polygon2D" parent="Machines"]
+position = Vector2(527, 401)
+color = Color(0.49,0.70,0.77, 1)
+polygon = PackedVector2Array(-68.5, -7.5, 68.5, -7.5, 68.5, 7.5, -68.5, 7.5)
+
+[node name="Plate" type="Polygon2D" parent="Machines"]
+position = Vector2(211, 416)
+color = Color(0.79,0.43,0.29, 1)
+polygon = PackedVector2Array(-21.5, -2.0, 21.5, -2.0, 21.5, 2.0, -21.5, 2.0)
+
+[node name="PumpPedal" type="Polygon2D" parent="Machines"]
+position = Vector2(1324, 416)
+color = Color(0.79,0.43,0.29, 1)
+polygon = PackedVector2Array(-19.0, -2.0, 19.0, -2.0, 19.0, 2.0, -19.0, 2.0)
+
+[node name="PawPlate" type="Polygon2D" parent="Machines"]
+position = Vector2(1916, 416)
+color = Color(0.79,0.43,0.29, 1)
+polygon = PackedVector2Array(-18.5, -2.0, 18.5, -2.0, 18.5, 2.0, -18.5, 2.0)
+
+[node name="Wedge" type="Sprite2D" parent="Machines"]
+position = Vector2(383, 410.6875)
+texture = ExtResource("lever")
+scale = Vector2(0.5625, 0.5625)
+
+[node name="Mouse" type="Sprite2D" parent="Machines"]
+position = Vector2(462, 411.75)
+texture = ExtResource("mouse")
+scale = Vector2(0.75, 0.625)
+
+[node name="Selector" type="Sprite2D" parent="Machines"]
+position = Vector2(951, 405.4062)
+texture = ExtResource("lever")
+scale = Vector2(0.96875, 0.96875)
+
+[node name="DrainPin" type="Sprite2D" parent="Machines"]
+position = Vector2(1048, 407.0312)
+texture = ExtResource("lever")
+scale = Vector2(0.75, 0.84375)
+
+[node name="LoftPin" type="Sprite2D" parent="Machines"]
+position = Vector2(1220, 276.8438)
+texture = ExtResource("lever")
+scale = Vector2(0.78125, 0.78125)
+
+[node name="Bell" type="Sprite2D" parent="Machines"]
+position = Vector2(1414, 399)
+texture = ExtResource("lantern")
+scale = Vector2(0.9375, 1.03125)
+
+[node name="Crank" type="Sprite2D" parent="Machines"]
+position = Vector2(1962, 404.5938)
+texture = ExtResource("lever")
+scale = Vector2(0.96875, 1.03125)
+
+[node name="Hatch" type="StaticBody2D" parent="Machines"]
+position = Vector2(318, 404)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Machines/Hatch"]
+shape = SubResource("Box24")
+
+[node name="Visual" type="Sprite2D" parent="Machines/Hatch"]
+position = Vector2(0, 0)
+texture = ExtResource("gate")
+scale = Vector2(0.375, 0.875)
+
+[node name="FirstBridge" type="StaticBody2D" parent="Machines"]
+position = Vector2(694, 485)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Machines/FirstBridge"]
+shape = SubResource("Box25")
+
+[node name="Visual" type="Sprite2D" parent="Machines/FirstBridge"]
+position = Vector2(0, 0)
+texture = ExtResource("logs")
+scale = Vector2(1, 0.46875)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 190, 32)
+
+[node name="SecondBridge" type="StaticBody2D" parent="Machines"]
+position = Vector2(1545, 486)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Machines/SecondBridge"]
+shape = SubResource("Box26")
+
+[node name="Visual" type="Sprite2D" parent="Machines/SecondBridge"]
+position = Vector2(0, 0)
+texture = ExtResource("logs")
+scale = Vector2(1, 0.46875)
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 200, 32)
+
+[node name="FinalGate" type="StaticBody2D" parent="Machines"]
+position = Vector2(2007, 373)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Machines/FinalGate"]
+shape = SubResource("Box27")
+
+[node name="Visual" type="Sprite2D" parent="Machines/FinalGate"]
+position = Vector2(0, 0)
+texture = ExtResource("gate")
+scale = Vector2(0.59375, 2.8125)
+
+[node name="PlateMark" type="Label" parent="Machines"]
+offset_left = 146
+offset_top = 334
+offset_right = 274
+offset_bottom = 354
+text = "Crate plate"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
+
+[node name="WedgeMark" type="Label" parent="Machines"]
+offset_left = 314
+offset_top = 305
+offset_right = 454
+offset_bottom = 325
+text = "Low tunnel"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
+
+[node name="Sign" type="Label" parent="Machines"]
+offset_left = 869
+offset_top = 312
+offset_right = 973
+offset_bottom = 332
+text = "Wind dial"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
+
+[node name="Low" type="Label" parent="Machines"]
+offset_left = 992
+offset_top = 349
+offset_right = 1107
+offset_bottom = 369
+text = "Low switch"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
+
+[node name="High" type="Label" parent="Machines"]
+offset_left = 1141
+offset_top = 212
+offset_right = 1265
+offset_bottom = 232
+text = "High switch"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
+
+[node name="Pump" type="Label" parent="Machines"]
+offset_left = 1264
+offset_top = 326
+offset_right = 1411
+offset_bottom = 346
+text = "Pedal and bell"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
+
+[node name="Home" type="Label" parent="Machines"]
+offset_left = 1888
+offset_top = 321
+offset_right = 2052
+offset_bottom = 341
+text = "Paw plate and crank"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
+
+[node name="Garden" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Frond0" type="Sprite2D" parent="Garden"]
+position = Vector2(37, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Lamp0" type="Sprite2D" parent="Garden"]
+position = Vector2(59, 303)
+texture = ExtResource("lantern")
+scale = Vector2(0.59375, 0.625)
+
+[node name="Frond1" type="Sprite2D" parent="Garden"]
+position = Vector2(172, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Frond2" type="Sprite2D" parent="Garden"]
+position = Vector2(249, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Lamp2" type="Sprite2D" parent="Garden"]
+position = Vector2(271, 303)
+texture = ExtResource("lantern")
+scale = Vector2(0.59375, 0.625)
+
+[node name="Frond3" type="Sprite2D" parent="Garden"]
+position = Vector2(441, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Frond4" type="Sprite2D" parent="Garden"]
+position = Vector2(514, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Lamp4" type="Sprite2D" parent="Garden"]
+position = Vector2(536, 303)
+texture = ExtResource("lantern")
+scale = Vector2(0.59375, 0.625)
+
+[node name="Frond5" type="Sprite2D" parent="Garden"]
+position = Vector2(824, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Frond6" type="Sprite2D" parent="Garden"]
+position = Vector2(915, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Lamp6" type="Sprite2D" parent="Garden"]
+position = Vector2(937, 303)
+texture = ExtResource("lantern")
+scale = Vector2(0.59375, 0.625)
+
+[node name="Frond7" type="Sprite2D" parent="Garden"]
+position = Vector2(1001, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Frond8" type="Sprite2D" parent="Garden"]
+position = Vector2(1132, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Lamp8" type="Sprite2D" parent="Garden"]
+position = Vector2(1154, 303)
+texture = ExtResource("lantern")
+scale = Vector2(0.59375, 0.625)
+
+[node name="Frond9" type="Sprite2D" parent="Garden"]
+position = Vector2(1371, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Frond10" type="Sprite2D" parent="Garden"]
+position = Vector2(1675, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Lamp10" type="Sprite2D" parent="Garden"]
+position = Vector2(1697, 303)
+texture = ExtResource("lantern")
+scale = Vector2(0.59375, 0.625)
+
+[node name="Frond11" type="Sprite2D" parent="Garden"]
+position = Vector2(1726, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Frond12" type="Sprite2D" parent="Garden"]
+position = Vector2(1812, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Lamp12" type="Sprite2D" parent="Garden"]
+position = Vector2(1834, 303)
+texture = ExtResource("lantern")
+scale = Vector2(0.59375, 0.625)
+
+[node name="Frond13" type="Sprite2D" parent="Garden"]
+position = Vector2(1922, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Frond14" type="Sprite2D" parent="Garden"]
+position = Vector2(2077, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Lamp14" type="Sprite2D" parent="Garden"]
+position = Vector2(2099, 303)
+texture = ExtResource("lantern")
+scale = Vector2(0.59375, 0.625)
+
+[node name="Frond15" type="Sprite2D" parent="Garden"]
+position = Vector2(2153, 404.5)
+texture = ExtResource("fern")
+scale = Vector2(1.125, 0.84375)
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(2112, 390)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("Box28")
+
+[node name="Sign" type="Sprite2D" parent="Exit"]
+position = Vector2(0, 7)
+texture = ExtResource("exit_sign")
+scale = Vector2(1.3125, 1.3125)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(350, 285)
+zoom = Vector2(2, 2)
+
+[node name="Platforming" type="Node2D" parent="."]
+script = ExtResource("platforming")
+
+[node name="Spikes1" type="Area2D" parent="Platforming" unique_id=469476553]
+position = Vector2(858, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 826.0
+metadata/right_safe_x = 892.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes1" unique_id=659350604]
+position = Vector2(0, -3)
+shape = SubResource("Spikes1")
+
+[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes1" unique_id=356404382]
+color = Color(0.92, 0.48, 0.43, 1)
+polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
+
+[node name="Base" type="Polygon2D" parent="Platforming/Spikes1" unique_id=1682247181]
+color = Color(0.32, 0.21, 0.29, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
+
+[node name="Lift1" type="AnimatableBody2D" parent="Platforming" unique_id=545435622 groups=["level_floaters"]]
+position = Vector2(858, 394)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift1" unique_id=1191295144]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift1" unique_id=815965624]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift1" unique_id=610673744]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Spikes2" type="Area2D" parent="Platforming" unique_id=1810181570]
+position = Vector2(1818, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 1788.0
+metadata/right_safe_x = 1852.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes2" unique_id=686105099]
+position = Vector2(0, -3)
+shape = SubResource("Spikes2")
+
+[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes2" unique_id=631561090]
+color = Color(0.92, 0.48, 0.43, 1)
+polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
+
+[node name="Base" type="Polygon2D" parent="Platforming/Spikes2" unique_id=1024525731]
+color = Color(0.32, 0.21, 0.29, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
+
+[node name="Lift2" type="AnimatableBody2D" parent="Platforming" unique_id=1893317690 groups=["level_floaters"]]
+position = Vector2(1818, 394)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift2" unique_id=1749991372]
+shape = SubResource("Lift2")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift2" unique_id=1922717133]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift2" unique_id=1574171580]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="Supply" type="Area2D" parent="."]
+position = Vector2(265, 413)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("supply")
+item_name = "Sky token"
+
+[node name="Token" type="Sprite2D" parent="Supply"]
+texture = ExtResource("token")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="RewindManager" parent="." instance=ExtResource("campaign_rewind")]
+
+[node name="Encounter" type="Node2D" parent="."]
+
+[node name="Weapon" parent="Encounter" instance=ExtResource("campaign_weapon")]
+position = Vector2(94, 420)
+
+[node name="Patrol1" parent="Encounter" instance=ExtResource("campaign_slime_purple")]
+position = Vector2(485, 418)
+detect_inactive = false
+patrol_distance = 24.0
+
+[node name="Patrol2" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
+position = Vector2(1740, 418)
+detect_inactive = false
+patrol_distance = 24.0
+
+[node name="Spikes3" type="Area2D" parent="Platforming"]
+position = Vector2(522, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 490.0
+metadata/right_safe_x = 554.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes3"]
+position = Vector2(0, -3)
+shape = SubResource("Spikes1")
+
+[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes3"]
+color = Color(0.92, 0.48, 0.43, 1)
+polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
+
+[node name="Base" type="Polygon2D" parent="Platforming/Spikes3"]
+color = Color(0.32, 0.21, 0.29, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
+
+[node name="Spikes4" type="Area2D" parent="Platforming"]
+position = Vector2(1699, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 1667.0
+metadata/right_safe_x = 1731.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes4"]
+position = Vector2(0, -3)
+shape = SubResource("Spikes1")
+
+[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes4"]
+color = Color(0.92, 0.48, 0.43, 1)
+polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
+
+[node name="Base" type="Polygon2D" parent="Platforming/Spikes4"]
+color = Color(0.32, 0.21, 0.29, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
+
+[node name="Lift3" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(522, 393)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift3"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift3"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift3"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift4" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(565, 368)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift4"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift4"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift5" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(1699, 393)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift5"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift5"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift6" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(1756, 368)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift6"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift6"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift6"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="RuinsGuard1" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
+position = Vector2(557, 418)
+detect_inactive = false
+patrol_distance = 18.0
+
+[node name="RuinsGuard2" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
+position = Vector2(1870, 418)
+detect_inactive = false
+patrol_distance = 18.0

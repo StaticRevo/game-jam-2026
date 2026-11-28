@@ -1,0 +1,290 @@
+[gd_scene format=3 uid="uid://d1pvqyelaaw66"]
+
+[ext_resource type="Script" uid="uid://bjndgdatxcwh3" path="res://scripts/combat/player_combat.gd" id="combat"]
+[ext_resource type="Script" uid="uid://mnib1hjyaeju" path="res://scripts/characters/playable_character.gd" id="controller"]
+[ext_resource type="Texture2D" uid="uid://cslmt7ln476cd" path="res://assets/sprites/FreeCat/4_Cat_Fall-Sheet.png" id="fall_sheet"]
+[ext_resource type="Texture2D" uid="uid://b5f8mjjcjlh50" path="res://assets/sprites/FreeCat/1_Cat_Idle-Sheet.png" id="idle_sheet"]
+[ext_resource type="Texture2D" uid="uid://cfdf8mpuy1fu0" path="res://assets/sprites/FreeCat/3_Cat_Jump-Sheet.png" id="jump_sheet"]
+[ext_resource type="Texture2D" uid="uid://cp58cde6opcm0" path="res://assets/sprites/FreeCat/2_Cat_Run-Sheet.png" id="run_sheet"]
+
+[sub_resource type="AtlasTexture" id="fall_0"]
+atlas = ExtResource("fall_sheet")
+region = Rect2(0, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fall_1"]
+atlas = ExtResource("fall_sheet")
+region = Rect2(32, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fall_2"]
+atlas = ExtResource("fall_sheet")
+region = Rect2(64, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fall_3"]
+atlas = ExtResource("fall_sheet")
+region = Rect2(96, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(0, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(32, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(64, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(96, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_4"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(128, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_5"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(160, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_6"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(192, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_7"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(224, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="jump_0"]
+atlas = ExtResource("jump_sheet")
+region = Rect2(0, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="jump_1"]
+atlas = ExtResource("jump_sheet")
+region = Rect2(32, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="jump_2"]
+atlas = ExtResource("jump_sheet")
+region = Rect2(64, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="jump_3"]
+atlas = ExtResource("jump_sheet")
+region = Rect2(96, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run_0"]
+atlas = ExtResource("run_sheet")
+region = Rect2(0, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run_1"]
+atlas = ExtResource("run_sheet")
+region = Rect2(32, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run_2"]
+atlas = ExtResource("run_sheet")
+region = Rect2(64, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run_3"]
+atlas = ExtResource("run_sheet")
+region = Rect2(96, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run_4"]
+atlas = ExtResource("run_sheet")
+region = Rect2(128, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run_5"]
+atlas = ExtResource("run_sheet")
+region = Rect2(160, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run_6"]
+atlas = ExtResource("run_sheet")
+region = Rect2(192, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run_7"]
+atlas = ExtResource("run_sheet")
+region = Rect2(224, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run_8"]
+atlas = ExtResource("run_sheet")
+region = Rect2(256, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run_9"]
+atlas = ExtResource("run_sheet")
+region = Rect2(288, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="character_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("fall_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("fall_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("fall_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("fall_3")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_7")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("jump_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("jump_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("jump_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("jump_3")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("run_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_9")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(12, 14)
+
+[sub_resource type="CircleShape2D" id="interaction_reach"]
+radius = 24.0
+
+[node name="Cat" type="CharacterBody2D" unique_id=1540230337 groups=["ginger", "playable_character"]]
+texture_filter = 1
+script = ExtResource("controller")
+move_speed = 165.0
+jump_speed = 340.0
+move_animation = &"run"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1023006518]
+position = Vector2(0, -12)
+sprite_frames = SubResource("character_frames")
+animation = &"run"
+autoplay = "idle"
+frame_progress = 0.6586179
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2042444314]
+position = Vector2(0, -7)
+shape = SubResource("body_shape")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=92644516]
+position = Vector2(0, -7)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1633399436]
+shape = SubResource("interaction_reach")
+
+[node name="Combat" type="Node2D" parent="." unique_id=835797503]
+script = ExtResource("combat")
+unarmed_damage = 12.0
+unarmed_range = 17.0
+unarmed_cooldown = 0.3
+unarmed_duration = 0.22
+unarmed_knockback = 48.0
+
+[node name="HeldWeapon" type="Sprite2D" parent="Combat" unique_id=460372695]
+visible = false
+scale = Vector2(0.65, 0.65)
+
+[node name="SwingSound" type="AudioStreamPlayer2D" parent="Combat" unique_id=913543913]
+volume_db = -11.0
+
+[node name="ImpactSound" type="AudioStreamPlayer2D" parent="Combat" unique_id=63902544]
+volume_db = -17.0

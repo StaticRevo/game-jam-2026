@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cvqvsn7ov0yt5"]
+
+[ext_resource type="Script" uid="uid://dy2esqgedj5d4" path="res://scripts/interactables/hazard_zone.gd" id="1_s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(160, 30)
+
+[node name="WaterHazard" type="Area2D" unique_id=1378481398]
+script = ExtResource("1_s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1948805883]
+position = Vector2(80, 15)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Placeholder" type="Polygon2D" parent="." unique_id=212137831]
+color = Color(0.235, 0.353, 0.29, 0.85)
+polygon = PackedVector2Array(0, 0, 160, 0, 160, 30, 0, 30)

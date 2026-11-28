@@ -1,0 +1,22 @@
+[gd_resource type="Theme" load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/PixelOperator8.ttf" id="regular"]
+[ext_resource type="FontFile" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="bold"]
+
+[resource]
+default_font = ExtResource("regular")
+default_font_size = 16
+Button/fonts/font = ExtResource("bold")
+CheckBox/fonts/font = ExtResource("bold")
+CheckButton/fonts/font = ExtResource("bold")
+HeadingLabel/base_type = &"Label"
+HeadingLabel/fonts/font = ExtResource("bold")
+LinkButton/fonts/font = ExtResource("bold")
+MenuBar/fonts/font = ExtResource("bold")
+MenuButton/fonts/font = ExtResource("bold")
+OptionButton/fonts/font = ExtResource("bold")
+PopupMenu/fonts/font = ExtResource("bold")
+RichTextLabel/fonts/bold_font = ExtResource("bold")
+RichTextLabel/fonts/bold_italics_font = ExtResource("bold")
+RichTextLabel/fonts/normal_font = ExtResource("regular")
+Window/fonts/title_font = ExtResource("bold")

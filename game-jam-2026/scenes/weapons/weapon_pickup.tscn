@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_pickup.gd" id="pickup"]
+
+[sub_resource type="RectangleShape2D" id="reach"]
+size = Vector2(22, 29)
+
+[node name="WeaponPickup" type="Area2D" groups=["interactable"]]
+texture_filter = 1
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("pickup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15)
+shape = SubResource("reach")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+
+[node name="Name" type="Label" parent="."]
+offset_left = -42
+offset_top = -46
+offset_right = 42
+offset_bottom = -34
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_outline_color = Color(0.04, 0.06, 0.1, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+mouse_filter = 2
