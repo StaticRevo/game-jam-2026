@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
 [ext_resource type="PackedScene" path="res://scenes/backgrounds/mountain_background.tscn" id="2_bg"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://scripts/story/story_level_start.gd" id="6_sls"]
 [ext_resource type="Script" path="res://scripts/story/level_exit.gd" id="7_exit"]
 [ext_resource type="Script" path="res://scripts/story/story_recap_label.gd" id="8_recap"]
+[ext_resource type="Script" path="res://scripts/story/title_card.gd" id="20_card"]
+[ext_resource type="Script" path="res://scripts/story/level_hint.gd" id="21_hint"]
 [ext_resource type="Script" path="res://scripts/story/story_conditional.gd" id="9_cond"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/enemy_mouse.tscn" id="11_mouse"]
 [ext_resource type="Script" path="res://scripts/story/kitten_chase.gd" id="12_chase"]
@@ -164,3 +166,14 @@ offset_top = 60.0
 offset_right = 600.0
 offset_bottom = 200.0
 script = ExtResource("8_recap")
+start_delay = 2.2
+
+[node name="LevelHint" type="Node" parent="."]
+script = ExtResource("21_hint")
+ginger_hint = "Mice fear Ginger. Head for the door."
+human_hint = "Mice catch the soldier! Let Ginger lead."
+
+[node name="TitleCard" type="CanvasLayer" parent="."]
+script = ExtResource("20_card")
+title = "The Swamp"
+hold_time = 1.2

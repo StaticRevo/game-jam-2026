@@ -16,6 +16,7 @@ func _react() -> void:
 		t.tween_property(self, "rotation", deg_to_rad(90), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		await t.finished
 		StoryFX.shards(self, shard_color, 8)
+		StoryFX.shake(self)
 		hide()
 	else:
 		var t := create_tween()

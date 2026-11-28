@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
 [ext_resource type="PackedScene" path="res://scenes/backgrounds/mountain_background.tscn" id="2_bg"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://scripts/story/story_level_start.gd" id="6_sls"]
 [ext_resource type="Script" path="res://scripts/story/level_exit.gd" id="7_exit"]
 [ext_resource type="Script" path="res://scripts/story/story_recap_label.gd" id="8_recap"]
+[ext_resource type="Script" path="res://scripts/story/title_card.gd" id="20_card"]
+[ext_resource type="Script" path="res://scripts/story/level_hint.gd" id="21_hint"]
 [ext_resource type="Script" path="res://scripts/story/feed_kitten_nudge.gd" id="9_nudge"]
 [ext_resource type="Script" path="res://scripts/story/noisy_object_nudge.gd" id="11_noisy"]
 [ext_resource type="Script" path="res://scripts/interactables/interaction_zone.gd" id="10_zone"]
@@ -93,15 +95,6 @@ hint_text = "Feed kitten"
 position = Vector2(0, -6)
 shape = SubResource("zone")
 
-[node name="Info" type="Label" parent="Story/HungryKitten"]
-offset_left = -60.0
-offset_top = -50.0
-offset_right = 80.0
-offset_bottom = -10.0
-theme_override_font_sizes/font_size = 8
-text = "A hungry kitten. Feed it? (E)"
-autowrap_mode = 2
-
 [node name="Vase" type="Node2D" parent="Story"]
 position = Vector2(500, 240)
 script = ExtResource("11_noisy")
@@ -123,15 +116,6 @@ hint_text = "Use vase"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Story/Vase/InteractionZone"]
 position = Vector2(0, -6)
 shape = SubResource("zone")
-
-[node name="Info" type="Label" parent="Story/Vase"]
-offset_left = -70.0
-offset_top = -50.0
-offset_right = 70.0
-offset_bottom = -10.0
-theme_override_font_sizes/font_size = 8
-text = "Ginger = loud, soldier = quiet"
-autowrap_mode = 2
 
 [node name="Exit" type="Area2D" parent="."]
 position = Vector2(780, 210)
@@ -165,3 +149,15 @@ offset_top = 60.0
 offset_right = 600.0
 offset_bottom = 200.0
 script = ExtResource("8_recap")
+start_delay = 0.0
+
+[node name="LevelHint" type="Node" parent="."]
+script = ExtResource("21_hint")
+ginger_hint = "You're Ginger: quick, but LOUD. Q to switch. The door is to the right."
+human_hint = "You're the soldier: slow, but quiet. Q to switch. The door is to the right."
+
+[node name="TitleCard" type="CanvasLayer" parent="."]
+script = ExtResource("20_card")
+title = "The Lost Whiskers"
+lines = "Ginger's whiskers are lost somewhere out there.\nEvery little thing you do may change what comes next."
+hold_time = 3.0

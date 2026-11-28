@@ -42,3 +42,16 @@ static func hop(node: Node2D, height: float = 8.0, times: int = 2) -> Tween:
 		t.tween_property(node, "position", base + Vector2(0, -height), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		t.tween_property(node, "position", base, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	return t
+
+
+## Shake the current camera a little (for smashes and bangs).
+static func shake(from: Node, strength: float = 3.0, time: float = 0.25) -> void:
+	var cam := from.get_viewport().get_camera_2d()
+	if cam == null:
+		return
+	var t := cam.create_tween()
+	var steps := 6
+	for i in steps:
+		var k := 1.0 - float(i) / steps
+		t.tween_property(cam, "offset", Vector2(randf_range(-1, 1), randf_range(-1, 1)) * strength * k, time / steps)
+	t.tween_property(cam, "offset", Vector2.ZERO, time / steps)

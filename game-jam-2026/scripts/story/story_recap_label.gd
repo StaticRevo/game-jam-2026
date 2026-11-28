@@ -7,6 +7,8 @@ extends Label
 @export var title: String = "Because of you..."
 ## false: only this level's lines. true: everything this game (use for the ending).
 @export var show_whole_game: bool = true
+## Wait this long before showing (e.g. until a title card has faded).
+@export var start_delay: float = 0.0
 ## Seconds between each line popping in.
 @export var line_delay: float = 0.9
 ## Seconds the box stays after the last line. 0 = stays on screen.
@@ -40,6 +42,7 @@ func _show() -> void:
 	modulate.a = 0.0
 	pivot_offset = Vector2(0, 0)
 	var t := create_tween()
+	t.tween_interval(start_delay)
 	t.tween_property(self, "modulate:a", 1.0, 0.4)
 	for line in lines:
 		t.tween_interval(line_delay)
