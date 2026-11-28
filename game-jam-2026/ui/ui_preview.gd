@@ -4,6 +4,7 @@ const SettingsService = preload("res://ui/player_settings.gd")
 @onready var player_settings := SettingsService.for_tree(get_tree()) as SettingsService
 
 const SettingsMenu = preload("res://ui/settings_menu.gd")
+const WoodPanel = preload("res://ui/wood_panel.gd")
 const MenuSounds = preload("res://ui/menu_sounds.gd")
 const InventoryMenu = preload("res://ui/inventory_menu.gd")
 
@@ -17,6 +18,10 @@ var inventory := InventoryMenu.new()
 @onready var items := $Menu/Panel/Margin/Items
 
 func _ready() -> void:
+	for child in items.get_children():
+		if child is Button:
+			WoodPanel.style_button(child)
+	items.get_node("Title").add_theme_color_override("font_color", WoodPanel.GOLD)
 	add_child(inventory)
 	inventory.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	inventory.closed.connect(_toggle_inventory)
