@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cpuao42euhkad"]
 
+[ext_resource type="PackedScene" path="res://scenes/cinematics/prologue_cottage.tscn" id="cottage"]
 [ext_resource type="Texture2D" uid="uid://cp7t2qfueg0on" path="res://assets/sprites/level_1/ground.png" id="ground"]
 [ext_resource type="PackedScene" uid="uid://cdoi2aqccf7s1" path="res://scenes/backgrounds/level_1_broken_house_parallax.tscn" id="house"]
 [ext_resource type="Script" uid="uid://cnpar2wngh6cv" path="res://scripts/prologue.gd" id="story"]
+[ext_resource type="PackedScene" path="res://scenes/cinematics/prologue_tornado.tscn" id="tornado"]
 
-[node name="Prologue" type="Control" unique_id=508538899]
+[node name="Prologue" type="Control" unique_id=787485607]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,10 +15,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("story")
 
-[node name="Opening" parent="." unique_id=1031903348 instance=ExtResource("house")]
+[node name="Opening" parent="." unique_id=530790092 instance=ExtResource("house")]
 source_height = 268
 
-[node name="Ground" type="Sprite2D" parent="." unique_id=1400454546]
+[node name="Ground" type="Sprite2D" parent="." unique_id=687805840]
 texture_filter = 1
 texture_repeat = 2
 texture = ExtResource("ground")
@@ -24,7 +26,11 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 32)
 
-[node name="Caption" type="PanelContainer" parent="." unique_id=2024747522]
+[node name="Cottage" parent="." unique_id=1073176769 instance=ExtResource("cottage")]
+
+[node name="Tornado" parent="." unique_id=1235243553 instance=ExtResource("tornado")]
+
+[node name="Caption" type="PanelContainer" parent="." unique_id=1199804168]
 layout_mode = 0
 anchor_left = 0.08
 anchor_top = 1.0
@@ -34,31 +40,31 @@ offset_top = -94.0
 offset_bottom = -16.0
 grow_vertical = 0
 
-[node name="Margin" type="MarginContainer" parent="Caption" unique_id=903926118]
+[node name="Margin" type="MarginContainer" parent="Caption" unique_id=561419079]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 8
 
-[node name="Rows" type="VBoxContainer" parent="Caption/Margin" unique_id=183651880]
+[node name="Rows" type="VBoxContainer" parent="Caption/Margin" unique_id=1236009017]
 layout_mode = 2
 
-[node name="Story" type="Label" parent="Caption/Margin/Rows" unique_id=563064287]
+[node name="Story" type="Label" parent="Caption/Margin/Rows" unique_id=92433899]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 19
 autowrap_mode = 3
 
-[node name="Actions" type="BoxContainer" parent="Caption/Margin/Rows" unique_id=174947530]
+[node name="Actions" type="BoxContainer" parent="Caption/Margin/Rows" unique_id=553708983]
 layout_mode = 2
 alignment = 2
 
-[node name="Skip" type="Button" parent="Caption/Margin/Rows/Actions" unique_id=933855501]
+[node name="Skip" type="Button" parent="Caption/Margin/Rows/Actions" unique_id=78962495]
 layout_mode = 2
 text = "Skip intro"
 flat = true
 
-[node name="Continue" type="Button" parent="Caption/Margin/Rows/Actions" unique_id=445112878]
+[node name="Continue" type="Button" parent="Caption/Margin/Rows/Actions" unique_id=1065143519]
 layout_mode = 2
 text = "Continue"

@@ -65,14 +65,14 @@ size = Vector2(48, 15)
 [sub_resource type="RectangleShape2D" id="Spikes1"]
 size = Vector2(24, 6)
 
-[sub_resource type="RectangleShape2D" id="Lift1"]
-size = Vector2(40, 8)
+[sub_resource type="RectangleShape2D" id="LiftWide"]
+size = Vector2(46, 8)
 
 [sub_resource type="RectangleShape2D" id="Spikes2"]
 size = Vector2(24, 6)
 
-[sub_resource type="RectangleShape2D" id="Lift2"]
-size = Vector2(40, 8)
+[sub_resource type="RectangleShape2D" id="LiftStandard"]
+size = Vector2(42, 8)
 
 [sub_resource type="RectangleShape2D" id="Runoff0"]
 size = Vector2(64, 6)
@@ -975,19 +975,19 @@ collision_mask = 0
 metadata/crossing = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift1" unique_id=2077680958]
-shape = SubResource("Lift1")
+shape = SubResource("LiftWide")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift1" unique_id=535063711]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
+uv = PackedVector2Array(0, 0, 46, 0, 43, 32, 3, 32)
+polygon = PackedVector2Array(-23, -4, 23, -4, 20, 4, -20, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift1" unique_id=1532286434]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-23, -4, 23, -4, 22, -2, -22, -2)
 
 [node name="Spikes2" type="Area2D" parent="Platforming" unique_id=2018844199]
 position = Vector2(1711, 418)
@@ -1016,7 +1016,7 @@ collision_mask = 0
 metadata/crossing = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift2" unique_id=1009948308]
-shape = SubResource("Lift2")
+shape = SubResource("LiftStandard")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift2" unique_id=538440716]
@@ -1028,7 +1028,7 @@ uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift2" unique_id=1677929395]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-21, -4, 21, -4, 20, -2, -20, -2)
 
 [node name="Spikes3" type="Area2D" parent="Platforming" unique_id=404635817]
 position = Vector2(1630, 418)
@@ -1076,7 +1076,7 @@ uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift3" unique_id=1188101223]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-23, -4, 23, -4, 22, -2, -22, -2)
 
 [node name="Lift4" type="AnimatableBody2D" parent="Platforming" unique_id=346344878 groups=["level_floaters"]]
 visible = false
@@ -1098,7 +1098,7 @@ uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift4" unique_id=1223495417]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-23, -4, 23, -4, 22, -2, -22, -2)
 
 [node name="Lift5" type="AnimatableBody2D" parent="Platforming" unique_id=1065123456 groups=["level_floaters"]]
 visible = false
@@ -1120,7 +1120,7 @@ uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift5" unique_id=1350017472]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-21, -4, 21, -4, 20, -2, -20, -2)
 
 [node name="Lift6" type="AnimatableBody2D" parent="Platforming" unique_id=1304269781 groups=["level_floaters"]]
 visible = false
@@ -1142,7 +1142,7 @@ uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift6" unique_id=691518899]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-23, -4, 23, -4, 22, -2, -22, -2)
 
 [node name="ShallowPool0" type="Area2D" parent="Platforming" unique_id=1346297166]
 position = Vector2(398, 418)

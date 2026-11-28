@@ -9,8 +9,8 @@ const BOOST_STAMINA_COST: float = 25.0
 
 const Consumable = preload("res://scripts/items/consumable_data.gd")
 const PotionPresentation = preload("res://scripts/characters/potion_presentation.gd")
-const SIP_AT := 0.25
-const DRINK_LENGTH := 0.46
+const SIP_AT := 0.27
+const DRINK_LENGTH := 0.54
 
 const HeavyCrate = preload("res://scripts/interactables/heavy_crate.gd")
 const Settings = preload("res://ui/player_settings.gd")
@@ -25,6 +25,7 @@ const Settings = preload("res://ui/player_settings.gd")
 @export var jump_stamina_cost: float = 22.0
 @export var stamina_recovery: float = 24.0
 
+var campaign_combat_scale := 1.0
 var is_active: bool = false
 var death_floor_y := INF
 var _dead := false
@@ -340,7 +341,7 @@ func is_using_consumable() -> bool:
 	return consuming_item != null
 
 func drink_lift() -> float:
-	return smoothstep(0.0, SIP_AT, consume_elapsed) * (1.0 - smoothstep(SIP_AT + 0.04, DRINK_LENGTH, consume_elapsed))
+	return smoothstep(0.0, SIP_AT, consume_elapsed) * (1.0 - smoothstep(SIP_AT + 0.085, DRINK_LENGTH, consume_elapsed))
 
 func use_consumable(data: Consumable) -> Dictionary:
 	if _dead or not is_in_group(&"human") or Rewind.blocks_events(self):
@@ -354,6 +355,9 @@ func use_consumable(data: Consumable) -> Dictionary:
 		return {"error": error}
 	_cancel_interaction_animation()
 	sprite.play(&"idle")
+	sprite.set_frame_and_progress(0, 0.0)
+	sprite.pause()
+	velocity.x = 0.0
 	consuming_item = data
 	consume_elapsed = 0.0
 	_sip_committed = false
@@ -365,7 +369,10 @@ func _advance_consumable(delta: float) -> void:
 		return
 	consume_elapsed += delta
 	var side := -1.0 if sprite.flip_h else 1.0
-	sprite.rotation = -side * 0.055 * drink_lift()
+	var lean := -side * 0.11 * drink_lift()
+	var feet := Vector2(0.0, 16.0 * sprite.scale.y)
+	sprite.rotation = lean
+	sprite.position = sprite_rest_position + feet - feet.rotated(lean)
 	if not _sip_committed and consume_elapsed >= SIP_AT:
 		_sip_committed = true
 		_commit_consumable(consuming_item)
@@ -374,7 +381,8 @@ func _advance_consumable(delta: float) -> void:
 
 func _commit_consumable(data: Consumable) -> void:
 	var error := data.restriction(self)
-	if error.is_empty() and not remove_inventory_item(String(data.item_id)):
+	var key := String(data.item_id)
+	if error.is_empty() and not inventory.has(key):
 		error = "None in inventory"
 	potion_feedback_left = 1.0
 	if not error.is_empty():
@@ -382,12 +390,15 @@ func _commit_consumable(data: Consumable) -> void:
 		potion_feedback_color = Color("#f2a39b")
 		return
 	potion_feedback_text = data.apply_to(self)
+	remove_inventory_item(key)
 	potion_feedback_color = data.effect_color()
 	_potion_visual.show_effect()
 
 func _finish_consumable() -> void:
 	if is_using_consumable():
 		sprite.rotation = 0.0
+		sprite.position = sprite_rest_position
+		sprite.play(&"idle")
 	consuming_item = null
 	consume_elapsed = 0.0
 	_sip_committed = false

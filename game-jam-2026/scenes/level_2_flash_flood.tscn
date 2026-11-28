@@ -12,7 +12,7 @@
 size = Vector2(70, 9)
 
 [sub_resource type="RectangleShape2D" id="SwampLog"]
-size = Vector2(22, 6)
+size = Vector2(30, 6)
 
 [sub_resource type="RectangleShape2D" id="Runoff1"]
 size = Vector2(63, 9)
@@ -119,8 +119,8 @@ one_way_collision = true
 [node name="Bark" type="Polygon2D" parent="Platforming/Driftwood0_0" index="1" unique_id=699614815]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-polygon = PackedVector2Array(-11, -3, 11, -3, 9, 3, -9, 3)
-uv = PackedVector2Array(0, 0, 22, 0, 20, 31, 2, 31)
+polygon = PackedVector2Array(-15, -3, 15, -3, 13, 3, -13, 3)
+uv = PackedVector2Array(0, 0, 30, 0, 28, 31, 2, 31)
 
 [node name="Driftwood0_1" type="AnimatableBody2D" parent="Platforming" parent_id_path=PackedInt32Array(2083579266) index="16" unique_id=1783289196]
 z_index = 1
@@ -136,8 +136,8 @@ one_way_collision = true
 [node name="Bark" type="Polygon2D" parent="Platforming/Driftwood0_1" index="1" unique_id=2057976485]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-polygon = PackedVector2Array(-11, -3, 11, -3, 9, 3, -9, 3)
-uv = PackedVector2Array(0, 0, 22, 0, 20, 31, 2, 31)
+polygon = PackedVector2Array(-15, -3, 15, -3, 13, 3, -13, 3)
+uv = PackedVector2Array(0, 0, 30, 0, 28, 31, 2, 31)
 
 [node name="Runoff1" type="Area2D" parent="Platforming" parent_id_path=PackedInt32Array(2083579266) index="17" unique_id=970572260]
 position = Vector2(1020.5, 418)
@@ -174,8 +174,8 @@ one_way_collision = true
 [node name="Bark" type="Polygon2D" parent="Platforming/Driftwood1_0" index="1" unique_id=564524355]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-polygon = PackedVector2Array(-11, -3, 11, -3, 9, 3, -9, 3)
-uv = PackedVector2Array(0, 0, 22, 0, 20, 31, 2, 31)
+polygon = PackedVector2Array(-15, -3, 15, -3, 13, 3, -13, 3)
+uv = PackedVector2Array(0, 0, 30, 0, 28, 31, 2, 31)
 
 [node name="Driftwood1_1" type="AnimatableBody2D" parent="Platforming" parent_id_path=PackedInt32Array(2083579266) index="19" unique_id=619393183]
 z_index = 1
@@ -191,8 +191,8 @@ one_way_collision = true
 [node name="Bark" type="Polygon2D" parent="Platforming/Driftwood1_1" index="1" unique_id=2086992607]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-polygon = PackedVector2Array(-11, -3, 11, -3, 9, 3, -9, 3)
-uv = PackedVector2Array(0, 0, 22, 0, 20, 31, 2, 31)
+polygon = PackedVector2Array(-15, -3, 15, -3, 13, 3, -13, 3)
+uv = PackedVector2Array(0, 0, 30, 0, 28, 31, 2, 31)
 
 [node name="Runoff2" type="Area2D" parent="Platforming" parent_id_path=PackedInt32Array(2083579266) index="20" unique_id=1370100686]
 position = Vector2(1225.5, 418)
@@ -229,8 +229,8 @@ one_way_collision = true
 [node name="Bark" type="Polygon2D" parent="Platforming/Driftwood2_0" index="1" unique_id=409840638]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-polygon = PackedVector2Array(-11, -3, 11, -3, 9, 3, -9, 3)
-uv = PackedVector2Array(0, 0, 22, 0, 20, 31, 2, 31)
+polygon = PackedVector2Array(-15, -3, 15, -3, 13, 3, -13, 3)
+uv = PackedVector2Array(0, 0, 30, 0, 28, 31, 2, 31)
 
 [node name="Driftwood2_1" type="AnimatableBody2D" parent="Platforming" parent_id_path=PackedInt32Array(2083579266) index="22" unique_id=1275184246]
 z_index = 1
@@ -246,10 +246,11 @@ one_way_collision = true
 [node name="Bark" type="Polygon2D" parent="Platforming/Driftwood2_1" index="1" unique_id=315716121]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-polygon = PackedVector2Array(-11, -3, 11, -3, 9, 3, -9, 3)
-uv = PackedVector2Array(0, 0, 22, 0, 20, 31, 2, 31)
+polygon = PackedVector2Array(-15, -3, 15, -3, 13, 3, -13, 3)
+uv = PackedVector2Array(0, 0, 30, 0, 28, 31, 2, 31)
 
 [node name="DisplacedGuard" parent="Encounter" parent_id_path=PackedInt32Array(1321696835) index="5" unique_id=1380773261 instance=ExtResource("guard")]
 position = Vector2(1319, 418)
+patrol_offsets = Vector2(-38, 40)
 patrol_distance = 23.0
 detect_inactive = false

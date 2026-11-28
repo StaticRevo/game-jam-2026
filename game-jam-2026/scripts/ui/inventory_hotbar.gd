@@ -84,35 +84,13 @@ func _ready() -> void:
 		_shortcuts.append(shortcut)
 
 func _process(_delta: float) -> void:
-	_actor = null
-	if gameplay_visible:
-		for actor in get_tree().get_nodes_in_group(&"human"):
-			if actor.is_in_group(&"playable_character") and actor.is_active and actor.is_alive():
-				_actor = actor
-				break
+	_actor = _active_human() if gameplay_visible else null
 	visible = _actor != null
 	if not visible:
 		hovered_slot = -1
 		return
 	_update_coin_balance(_actor.coins)
-	_items.clear()
-	_items.append({"name": "Fists"})
-	for weapon in _actor.combat.carried_weapons:
-		if is_instance_valid(weapon):
-			_items.append({"name": weapon.data.item_label(), "icon": weapon.data.texture, "data": weapon.data, "weapon": weapon})
-	var stack_indices := {}
-	for item in _actor.inventory:
-		var data: ItemData = _actor.inventory_data.get(item)
-		if data == null:
-			if not _fallback_items.has(item):
-				_fallback_items[item] = ItemData.token(item)
-			data = _fallback_items[item]
-		var index := int(stack_indices.get(item, -1))
-		if index >= 0 and int(_items[index].quantity) < data.max_stack:
-			_items[index].quantity += 1
-		elif _items.size() < SLOT_COUNT:
-			stack_indices[item] = _items.size()
-			_items.append({"name": data.item_label(), "data": data, "icon": data.texture, "quantity": 1})
+	_items = _build_items(_actor)
 	var selected: int = _actor.selected_inventory_slot
 	for index in SLOT_COUNT:
 		var item := _items[index] if index < _items.size() else {}
@@ -131,7 +109,35 @@ func _process(_delta: float) -> void:
 	var highlighted := _items[selected] if selected < _items.size() else {}
 	var caption: String = highlighted.get("name", "Empty hand" if selected == 0 else "Empty slot")
 	var amount: int = highlighted.get("quantity", 0)
-	_detail.text = caption + ("  x%d" % amount if amount > 1 else "")
+	var use_hint := "  ·  F Use" if highlighted.get("data") is Consumable else ""
+	_detail.text = caption + ("  x%d" % amount if amount > 1 else "") + use_hint
+
+func _active_human() -> Node:
+	for actor in get_tree().get_nodes_in_group(&"human"):
+		if actor.is_in_group(&"playable_character") and actor.is_active and actor.is_alive():
+			return actor
+	return null
+
+func _build_items(actor: Node) -> Array[Dictionary]:
+	var items: Array[Dictionary] = []
+	items.append({"name": "Fists"})
+	for weapon in actor.combat.carried_weapons:
+		if is_instance_valid(weapon):
+			items.append({"name": weapon.data.item_label(), "icon": weapon.data.texture, "data": weapon.data, "weapon": weapon})
+	var stack_indices := {}
+	for item in actor.inventory:
+		var data: ItemData = actor.inventory_data.get(item)
+		if data == null:
+			if not _fallback_items.has(item):
+				_fallback_items[item] = ItemData.token(item)
+			data = _fallback_items[item]
+		var index := int(stack_indices.get(item, -1))
+		if index >= 0 and int(items[index].quantity) < data.max_stack:
+			items[index].quantity += 1
+		elif items.size() < SLOT_COUNT:
+			stack_indices[item] = items.size()
+			items.append({"name": data.item_label(), "data": data, "icon": data.texture, "quantity": 1})
+	return items
 
 func _update_coin_balance(balance: int) -> void:
 	if balance == _shown_balance:
@@ -189,18 +195,30 @@ func _select_with_mouse(event: InputEvent, slot: int) -> void:
 		if is_instance_valid(_actor) and gameplay_visible and not get_tree().paused:
 			_actor.combat.select_inventory_slot(slot)
 
+func _input(event: InputEvent) -> void:
+	if not gameplay_visible or get_tree().paused or not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if (event.keycode if event.keycode != KEY_NONE else event.physical_keycode) != KEY_F:
+		return
+	var actor := _active_human()
+	if actor == null:
+		return
+	var items := _build_items(actor)
+	var slot: int = actor.selected_inventory_slot
+	if slot < 0 or slot >= items.size():
+		return
+	var data := items[slot].get("data") as Consumable
+	if data == null:
+		return
+	var result: Dictionary = actor.use_consumable(data)
+	if result.has("error"):
+		_inspector.show_item_notice(data, result.error, false)
+	get_viewport().set_input_as_handled()
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not gameplay_visible or not is_visible_in_tree() or not is_instance_valid(_actor) or not _actor.is_alive() or not _actor.is_active or get_tree().paused or not event is InputEventKey or not event.pressed or event.echo:
 		return
 	var key: int = event.keycode if event.keycode != KEY_NONE else event.physical_keycode
-	if key == KEY_F:
-		var slot: int = _actor.selected_inventory_slot
-		if slot < _items.size() and _items[slot].get("data") is Consumable:
-			var data: Consumable = _items[slot].data
-			var result: Dictionary = _actor.use_consumable(data)
-			if result.has("error"):
-				_inspector.show_item_notice(data, result.error, false)
-		get_viewport().set_input_as_handled()
-	elif key >= KEY_1 and key <= KEY_9:
+	if key >= KEY_1 and key <= KEY_9:
 		_actor.combat.select_inventory_slot(key - KEY_1)
 		get_viewport().set_input_as_handled()

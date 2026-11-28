@@ -36,14 +36,14 @@ func _ready() -> void:
 			if child.get_meta(&"calm_only", false):
 				child.queue_free()
 	clue = "Play each cap once in this order: " + ", ".join(PackedStringArray(melody)) + "."
-	$Platforming.configure_swamp_crossings([32.0, 24.0, 28.0][flood_stage], [0.0, 6.0, 4.0][flood_stage], [1.65, 1.1, 1.4][flood_stage])
+	$Platforming.configure_swamp_crossings([0.0, 6.0, 2.0][flood_stage], [0.0, 6.0, 4.0][flood_stage], [1.65, 1.1, 1.4][flood_stage])
 	var entrance_name: String = ["Deepwood Swamp", "High Water", "Flash Flood"][flood_stage]
 	if not route_title.is_empty():
 		entrance_name = route_title.trim_prefix("Chapter 2: ")
 	$Scenery/StartingSign.text = entrance_name
 	$HUD/Card/Rows/Header/Title.text = "Chapter 2: " + entrance_name
 	if flood_stage > 0:
-		_show_message(["", "High Water has four flooded stretches and fast, narrow driftwood.", "Cross three flooded hollows on drifting logs. Watch for the guard."][flood_stage], 7.0)
+		_show_message(["", "High Water has four flooded stretches. Time your jumps onto the drifting logs.", "Cross three flooded hollows on drifting logs. Watch for the guard."][flood_stage], 7.0)
 	get_viewport().size_changed.connect(_resize_hud)
 	_resize_hud()
 	$Sluice/BurrowMouse.hide()

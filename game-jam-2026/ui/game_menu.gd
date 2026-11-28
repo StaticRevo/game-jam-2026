@@ -36,10 +36,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if _overlay != null:
 			_close()
-		else:
+		elif not game.has_method(&"collapse_controls") or not game.collapse_controls():
 			_show_pause()
 
 func _open(panel: Control) -> void:
+	if game.has_method(&"collapse_controls"):
+		game.collapse_controls()
 	if _overlay != null:
 		_overlay.hide()
 		_overlay.queue_free()

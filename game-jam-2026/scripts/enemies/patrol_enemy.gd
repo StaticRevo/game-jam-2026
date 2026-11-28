@@ -16,6 +16,9 @@ const Restart = preload("res://scripts/interactables/level_restart.gd")
 @export_range(0.0, 1024.0) var patrol_distance := 48.0
 ## Confines all movement, including pursuit and knockback, to the patrol ground.
 @export var stay_in_patrol_range := false
+## Optional signed left/right patrol limits relative to the spawn point.
+@export var patrol_offsets := Vector2.ZERO
+@export_range(0.0, 1.0, 0.01) var patrol_turn_pause := 0.16
 @export var art_faces_left := false
 @export var starts_facing_left := false
 @export var play_emerge_on_spawn := true
@@ -54,6 +57,7 @@ const Restart = preload("res://scripts/interactables/level_restart.gd")
 @onready var health: float = max_health
 
 var _engaged_target: Node2D
+var _patrol_pause := 0.0
 var _stride := 0.0
 var _spawn := Vector2.ZERO
 var _spawn_x: float
@@ -100,7 +104,7 @@ func _ready() -> void:
 
 func rewind_properties() -> Array:
 	return [
-		&"_engaged_target", &"_stride", &"health", &"_patrol_direction", &"_state", &"_cooldown", &"_attack_direction",
+		&"_engaged_target", &"_patrol_pause", &"_stride", &"health", &"_patrol_direction", &"_state", &"_cooldown", &"_attack_direction",
 		&"_attack_spent", &"_grounded", &"_restart_pending", &"_knockback_x", &"_flash_remaining", &"collision_layer",
 		&"_behavior", &"_destination", &"_last_seen", &"_alert_left", &"_search_left", &"_search_origin_reached",
 		&"_route_cooldown", &"_route_points", &"_route_active", &"_route_speed", &"_launch_delay",
@@ -142,6 +146,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_route_cooldown = maxf(0.0, _route_cooldown - delta)
 	_backoff_left = maxf(0.0, _backoff_left - delta)
+	_patrol_pause = maxf(0.0, _patrol_pause - delta)
 	var desired_speed := 0.0
 	if _state == &"attack":
 		_behavior = &"attack"
@@ -209,8 +214,11 @@ func _navigate(delta: float) -> float:
 			return 0.0
 	if not ground_ahead or wall_ahead:
 		_stride = 0.0
-		if _behavior == &"patrol" and _ground_ahead(-direction):
-			_patrol_direction = -direction
+		if _behavior == &"patrol":
+			if _ground_ahead(-direction) and not test_move(global_transform, Vector2(-direction * 5.0, 0.0)):
+				_turn_patrol(-direction)
+			else:
+				_patrol_pause = patrol_turn_pause
 		elif wall_ahead and _grounded:
 			_update_blockage(direction * speed, delta)
 		return 0.0
@@ -258,19 +266,30 @@ func _choose_destination(target: Node2D, delta: float) -> float:
 			_destination.x += sweep * _patrol_direction * 24.0
 		return chase_speed * 0.82
 
-	if global_position.distance_to(_spawn) > maxf(14.0, patrol_distance + 3.0) or (_behavior == &"return" and global_position.distance_to(_spawn) > 10.0):
+	var span := patrol_offsets if patrol_distance > 0.0 and patrol_offsets.x < patrol_offsets.y else Vector2(-patrol_distance, patrol_distance)
+	var x := global_position.x - _spawn.x
+	var outside_lane := x < span.x - 7.0 or x > span.y + 7.0 or absf(global_position.y - _spawn.y) > 20.0
+	if outside_lane or (_behavior == &"return" and global_position.distance_to(_spawn) > 10.0):
 		_behavior = &"return"
 		_destination = _spawn
 		return chase_speed * 0.80
 
-	if patrol_distance <= 0.0:
+	if is_equal_approx(span.x, span.y):
 		_behavior = &"idle"
 		return 0.0
 	_behavior = &"patrol"
-	if (global_position.x - _spawn_x) * _patrol_direction >= patrol_distance - 3.0:
-		_patrol_direction *= -1.0
-	_destination = _spawn + Vector2(patrol_distance * _patrol_direction, 0.0)
+	if _patrol_pause > 0.0:
+		return 0.0
+	if _patrol_direction > 0.0 and x >= span.y - 3.0 or _patrol_direction < 0.0 and x <= span.x + 3.0:
+		_turn_patrol(-_patrol_direction)
+		return 0.0
+	_destination = _spawn + Vector2(span.y if _patrol_direction > 0.0 else span.x, 0.0)
 	return movement_speed
+
+func _turn_patrol(direction: float) -> void:
+	_patrol_direction = direction
+	_patrol_pause = patrol_turn_pause
+	_stride = 0.0
 
 func _update_blockage(desired_speed: float, delta: float) -> void:
 	if not _grounded or _route_active or _backoff_left > 0.0:
@@ -284,7 +303,7 @@ func _update_blockage(desired_speed: float, delta: float) -> void:
 		return
 	_blocked_time = 0.0
 	if _behavior == &"patrol":
-		_patrol_direction *= -1.0
+		_turn_patrol(-_patrol_direction)
 	else:
 		_backoff_direction = -signf(desired_speed)
 		_backoff_left = 0.32
