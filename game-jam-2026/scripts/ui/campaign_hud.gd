@@ -17,6 +17,9 @@ var milestone := Label.new()
 var enemy_title := Label.new()
 var health_text := Label.new()
 var portrait := TextureRect.new()
+var _rewind_button := Button.new()
+var _rewind_bar := ProgressBar.new()
+var _rewind_tint := ColorRect.new()
 var _enemy: Node2D
 var _portraits: Dictionary = {}
 var _presented_frame := false
@@ -66,6 +69,7 @@ func _ready() -> void:
 	enemy_card.hide()
 	enemy_card.modulate.a = 0.0
 	_add_potion_effects()
+	_add_rewind_control()
 
 func _make_card(card: PanelContainer, card_name: String) -> VBoxContainer:
 	card.name = card_name
@@ -78,7 +82,7 @@ func _make_card(card: PanelContainer, card_name: String) -> VBoxContainer:
 	card.add_child(rows)
 	return rows
 
-func _add_bar(rows: VBoxContainer, bar: ProgressBar, color: Color) -> void:
+func _add_bar(rows: Container, bar: ProgressBar, color: Color) -> void:
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = color
 	bar.add_theme_stylebox_override(&"fill", fill)
@@ -93,6 +97,7 @@ func _process(delta: float) -> void:
 	var rewinding: bool = level.rewind.is_rewinding
 	var shown := objective_card.visible and (not get_tree().paused or rewinding)
 	progress_card.visible = shown
+	_rewind_tint.visible = rewinding and shown
 	if not shown:
 		enemy_card.hide()
 		enemy_card.modulate.a = 0.0
@@ -100,10 +105,54 @@ func _process(delta: float) -> void:
 		_presented_frame = false
 		return
 
+	_update_rewind_control(rewinding)
 	_update_vitals_and_effects()
 	_update_progress(delta, rewinding)
 	_update_enemy(delta, rewinding)
 	_layout_cards()
+
+func _add_rewind_control() -> void:
+	_rewind_tint.color = Color(0.18, 0.32, 0.64, 0.16)
+	_rewind_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_rewind_tint)
+	move_child(_rewind_tint, 0)
+	_rewind_tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_rewind_tint.hide()
+
+	var row := HBoxContainer.new()
+	row.name = "RewindControls"
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override(&"separation", 8)
+	$Card/Rows.add_child(row)
+	$Card/Rows.move_child(row, $Card/Rows/Rule.get_index())
+	_rewind_button.name = "RewindButton"
+	_rewind_button.text = "Rewind"
+	_rewind_button.tooltip_text = "Hold this button or the shortcut to undo a hit or a missed jump. Release to resume."
+	_rewind_button.process_mode = Node.PROCESS_MODE_ALWAYS
+	_rewind_button.focus_mode = Control.FOCUS_NONE
+	_rewind_button.add_theme_font_size_override(&"font_size", 12)
+	_rewind_button.add_theme_color_override(&"font_color", Color("#c7dfff"))
+	_rewind_button.button_down.connect(func() -> void: level.rewind.button_held = true)
+	_rewind_button.button_up.connect(func() -> void: level.rewind.button_held = false)
+	row.add_child(_rewind_button)
+
+	_rewind_bar.name = "RewindHistory"
+	_add_bar(row, _rewind_bar, Color("#9abdf8"))
+	_rewind_bar.max_value = RewindManager.HISTORY_SECONDS
+	_rewind_bar.custom_minimum_size = Vector2(34.0, 5.0)
+	_rewind_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_rewind_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+func _update_rewind_control(rewinding: bool) -> void:
+	var history: float = level.rewind.get_history_seconds()
+	_rewind_bar.value = history
+	_rewind_button.disabled = not rewinding and (level.rewind.locked or level.rewind.recording_suspended or history <= 0.0)
+	if rewinding:
+		_rewind_button.text = "Rewinding  %.1fs" % history
+	elif level.rewind.locked:
+		_rewind_button.text = "Rewind locked"
+	else:
+		_rewind_button.text = "Hold %s to rewind" % level.settings.key_label(&"rewind")
 
 func _add_potion_effects() -> void:
 	var rows := $Card/Rows as VBoxContainer

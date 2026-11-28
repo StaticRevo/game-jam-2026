@@ -1,11 +1,15 @@
 extends Node2D
 
-const HOUSE = preload("res://assets/tiles/overworld/house_tiles.png")
-const ROOF_LEFT := Rect2(20, 0, 92, 97)
-const ROOF_RIGHT := Rect2(112, 0, 92, 97)
-const WALLS := Rect2(20, 97, 184, 107)
-const ART_SCALE := 0.51
+const HOUSE = preload("res://assets/background/House.png")
+const HOUSE_FEET := Vector2(42, 83)
+const ROOF_HINGE := Vector2(42, 46)
+const ART_SCALE := 1.38
 const STRIKE := 4.1
+
+# Source pixels along the lower edge of the roof on the flattened sprite.
+const ROOF_LEFT := [Vector2(0, 0), Vector2(42, 0), Vector2(42, 43), Vector2(39, 43), Vector2(13, 65), Vector2(0, 65)]
+const ROOF_RIGHT := [Vector2(42, 0), Vector2(82, 0), Vector2(82, 65), Vector2(71, 65), Vector2(45, 43), Vector2(42, 43)]
+const WALLS := [Vector2(0, 65), Vector2(13, 65), Vector2(39, 43), Vector2(45, 43), Vector2(71, 65), Vector2(82, 65), Vector2(82, 96), Vector2(0, 96)]
 
 var wreck: Texture2D
 var _clock := -1.0
@@ -24,32 +28,36 @@ func present(time: float, at: Vector2, unit: float, funnel: Vector2, aftermath: 
 func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * _unit)
 	var damage := 1.0 if _after else smoothstep(STRIKE + 0.34, STRIKE + 1.8, _clock)
-	if damage < 1.0:
-		var tint := Color(1.0, 0.97, 0.91, 1.0 - damage)
-		draw_rect(Rect2(-30, -56, 61, 51), Color(0.28, 0.20, 0.17, tint.a))
-		for row in 8:
-			draw_rect(Rect2(-30, -54 + row * 6, 61, 1), Color(0.39, 0.28, 0.22, tint.a))
-		draw_texture_rect_region(HOUSE, Rect2(Vector2(-46, -54), WALLS.size * ART_SCALE), WALLS, tint)
+	if _clock < STRIKE and not _after:
+		draw_texture_rect(HOUSE, Rect2(-HOUSE_FEET * ART_SCALE, HOUSE.get_size() * ART_SCALE), false)
+	elif damage < 1.0:
+		_draw_house_piece(WALLS, HOUSE_FEET, 1.0 - damage)
 	if damage > 0.0 and wreck != null:
 		draw_texture_rect(wreck, Rect2(-50, -94, 101, 94), false, Color(1, 1, 1, damage))
-	if not _after:
+	if _clock >= STRIKE and not _after:
 		_draw_roof(ROOF_LEFT, -1.0, STRIKE)
 		_draw_roof(ROOF_RIGHT, 1.0, STRIKE + 0.32)
 		_draw_debris()
 	draw_set_transform(Vector2.ZERO)
 
-func _draw_roof(region: Rect2, side: float, release: float) -> void:
+func _draw_house_piece(source: PackedVector2Array, pivot: Vector2, opacity: float) -> void:
+	var points := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	for pixel in source:
+		points.append((pixel - pivot) * ART_SCALE)
+		uvs.append(pixel / HOUSE.get_size())
+	draw_polygon(points, PackedColorArray([Color(1, 1, 1, opacity)]), uvs, HOUSE)
+
+func _draw_roof(source: PackedVector2Array, side: float, release: float) -> void:
 	var flight := smoothstep(release, release + 1.28, _clock)
 	if flight >= 1.0:
 		return
-	var hinge := Vector2(0, -54)
+	var hinge := (ROOF_HINGE - HOUSE_FEET) * ART_SCALE
 	var lift := sin(flight * PI * 0.68) * 67
 	var destination := _funnel.lerp(Vector2.ZERO, 0.32) + Vector2(0, -48)
 	var at := hinge.lerp(destination, flight) + Vector2(side * flight * 13.0, -lift)
-	var wobble := sin(_clock * 17.0 + side) * 0.035 * smoothstep(1.8, 3.8, _clock)
-	draw_set_transform((at * _unit).round(), side * (wobble + flight * 2.45), Vector2.ONE * _unit)
-	var origin := Vector2(-region.size.x * ART_SCALE if side < 0.0 else 0.0, -region.size.y * ART_SCALE)
-	draw_texture_rect_region(HOUSE, Rect2(origin, region.size * ART_SCALE), region, Color(1, 0.97, 0.91, 1.0 - smoothstep(0.72, 1.0, flight)))
+	draw_set_transform(at * _unit, side * flight * 2.45, Vector2.ONE * _unit)
+	_draw_house_piece(source, ROOF_HINGE, 1.0 - smoothstep(0.72, 1.0, flight))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * _unit)
 
 func _draw_debris() -> void:

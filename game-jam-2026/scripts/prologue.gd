@@ -35,6 +35,7 @@ var ginger: AnimatedSprite2D
 @onready var tornado: Storm = $Tornado
 @onready var cottage = $Cottage
 @onready var ground: Sprite2D = $Ground
+@onready var soil: ColorRect = $Ground/Soil
 @onready var caption: PanelContainer = $Caption
 @onready var next_button: Button = $Caption/Margin/Rows/Actions/Continue
 
@@ -44,6 +45,7 @@ func _ready() -> void:
 	var damaged = opening.composite.get_node("BrokenHouse")
 	cottage.wreck = damaged.get_node("Tile").texture
 	damaged.hide()
+	opening.composite.get_node("GroundTrim").hide()
 	_human_offset = human.position
 	_ginger_offset = ginger.position
 	$Caption/Margin/Rows/Actions/Skip.pressed.connect(_start_chapter)
@@ -104,6 +106,8 @@ func update_backgrounds() -> void:
 	ground.position.y = _house_feet.y
 	ground.scale = Vector2(1.0, 1.25) * _scene_zoom
 	ground.region_rect.size.x = ceilf(size.x / _scene_zoom) + 64.0
+	# Continue the tile's solid bottom row past the viewport edge, including camera shake.
+	soil.size = Vector2(ground.region_rect.size.x, ceilf((size.y - ground.position.y) / ground.scale.y) - soil.position.y + 4.0)
 
 func _update_opening_camera() -> void:
 	if _presented_pan_x == _pan_x:

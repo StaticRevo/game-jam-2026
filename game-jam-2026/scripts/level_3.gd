@@ -89,11 +89,6 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	ambient_time += delta
-	for cloud: Polygon2D in $Clouds.get_children():
-		cloud.offset.x = sin(ambient_time * 0.28 + cloud.position.x * 0.013) * 31.0
-	for ripple: Polygon2D in $Ripples.get_children():
-		ripple.offset.x = sin(ambient_time * 1.3 + ripple.position.x) * 16.0
-		ripple.modulate.a = 0.45 + 0.45 * absf(sin(ambient_time + ripple.position.y))
 	if first_bridge_open or not reaction_caption.is_empty():
 		$Machines/WindRotor.rotation += delta * 2.9
 	if ground_pin:

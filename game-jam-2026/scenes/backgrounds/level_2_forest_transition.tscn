@@ -1,18 +1,24 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://db77ubevbpg3i"]
 
-[ext_resource type="Script" path="res://scripts/backgrounds/level_2_parallax_transition.gd" id="transition"]
-[ext_resource type="PackedScene" path="res://scenes/backgrounds/level_2_dark_forest_parallax.tscn" id="forest"]
 [ext_resource type="PackedScene" path="res://scenes/backgrounds/level_2_dark_forest_ending_parallax.tscn" id="ending"]
+[ext_resource type="PackedScene" path="res://scenes/backgrounds/level_2_dark_forest_parallax.tscn" id="forest"]
+[ext_resource type="Script" uid="uid://0yswdys1wkgp" path="res://scripts/backgrounds/level_2_parallax_transition.gd" id="transition"]
 
-[node name="ForestParallax" type="Node2D"]
+[node name="ForestParallax" type="Node2D" unique_id=1874808107]
+process_mode = 3
+process_priority = 1110
 script = ExtResource("transition")
 
-[node name="Opening" parent="." instance=ExtResource("forest")]
+[node name="Opening" parent="." unique_id=1900777402 instance=ExtResource("forest")]
+process_mode = 3
+process_priority = 1100
 
-[node name="Destination" parent="." instance=ExtResource("ending")]
+[node name="Destination" parent="." unique_id=960099540 instance=ExtResource("ending")]
+process_mode = 3
+process_priority = 1100
 
-[node name="TransitionStart" type="Marker2D" parent="."]
+[node name="TransitionStart" type="Marker2D" parent="." unique_id=1628620233]
 position = Vector2(1360, 418)
 
-[node name="TransitionEnd" type="Marker2D" parent="."]
+[node name="TransitionEnd" type="Marker2D" parent="." unique_id=288303310]
 position = Vector2(1530, 418)

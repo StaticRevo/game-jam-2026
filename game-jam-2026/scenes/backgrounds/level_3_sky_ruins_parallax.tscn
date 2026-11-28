@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/background/level_3_sky_ruins_background_final-Sheet_layered.png" id="sheet"]
+[ext_resource type="Script" path="res://scripts/backgrounds/atlas_parallax.gd" id="layout"]
+[ext_resource type="Script" path="res://scripts/backgrounds/atlas_parallax_layer.gd" id="layer"]
+
+[sub_resource type="AtlasTexture" id="SunsetSky"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 480, 270)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="HighCloudCeiling"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 270, 480, 270)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="GoldenCloudBanks"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 540, 480, 270)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="DriftingClouds"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 810, 480, 270)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="FloatingRuins"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1350, 480, 270)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="LowCloudSea"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1080, 480, 270)
+filter_clip = true
+
+[node name="SkyRuinsParallax" type="CanvasLayer"]
+layer = -2
+script = ExtResource("layout")
+source_height = 270
+editor_camera_center = Vector2(350, 285)
+
+[node name="Display" type="SubViewportContainer" parent="."]
+texture_filter = 1
+mouse_filter = 2
+
+[node name="RenderViewport" type="SubViewport" parent="Display"]
+disable_3d = true
+gui_disable_input = true
+transparent_bg = true
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Composite" type="Node2D" parent="Display/RenderViewport"]
+texture_filter = 1
+
+[node name="SunsetSky" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/SunsetSky"]
+texture = SubResource("SunsetSky")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/SunsetSky"]
+texture = SubResource("SunsetSky")
+centered = false
+flip_h = true
+
+[node name="HighCloudCeiling" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.06, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/HighCloudCeiling"]
+texture = SubResource("HighCloudCeiling")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/HighCloudCeiling"]
+texture = SubResource("HighCloudCeiling")
+centered = false
+flip_h = true
+
+[node name="GoldenCloudBanks" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.18, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/GoldenCloudBanks"]
+texture = SubResource("GoldenCloudBanks")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/GoldenCloudBanks"]
+texture = SubResource("GoldenCloudBanks")
+centered = false
+flip_h = true
+
+[node name="DriftingClouds" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.27, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/DriftingClouds"]
+texture = SubResource("DriftingClouds")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/DriftingClouds"]
+texture = SubResource("DriftingClouds")
+centered = false
+flip_h = true
+
+[node name="FloatingRuins" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.39, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/FloatingRuins"]
+texture = SubResource("FloatingRuins")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/FloatingRuins"]
+texture = SubResource("FloatingRuins")
+centered = false
+flip_h = true
+
+[node name="LowCloudSea" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+scroll_scale = Vector2(0.54, 0)
+follow_viewport = false
+ignore_camera_scroll = true
+script = ExtResource("layer")
+
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/LowCloudSea"]
+texture = SubResource("LowCloudSea")
+centered = false
+
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/LowCloudSea"]
+texture = SubResource("LowCloudSea")
+centered = false
+flip_h = true
