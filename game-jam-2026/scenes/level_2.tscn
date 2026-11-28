@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dirravn31ou33"]
 
+[ext_resource type="Script" path="res://scripts/story/level_2_choices.gd" id="story_choices"]
+
 [ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
@@ -1483,3 +1485,6 @@ patrol_distance = 18.0
 position = Vector2(1660, 418)
 detect_inactive = false
 patrol_distance = 18.0
+
+[node name="StoryChoices" type="Node" parent="."]
+script = ExtResource("story_choices")

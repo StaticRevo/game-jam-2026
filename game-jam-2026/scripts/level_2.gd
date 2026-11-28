@@ -129,6 +129,8 @@ func _play_note(mushroom: Sprite2D) -> void:
 		_show_message("The swamp echoes note %d of 3." % notes)
 
 func _pedal_held() -> bool:
+	if $StoryChoices.dog_on_pedal():  # Butterfly effect: the dog from Level 1
+		return true
 	return human.is_on_floor() and absf(human.position.x - $Crossing/Pedal.position.x) <= 17.0 and absf(human.position.y - 399.0) < 5.0
 
 func _start_crossing() -> void:
@@ -316,3 +318,6 @@ func puzzle_interaction_prompt() -> Dictionary:
 				if ginger.position.distance_to(mushroom.position) <= 28.0:
 					return {"target": mushroom, "label": "Play note"}
 	return {}
+
+func campaign_objective(actor: CharacterBody2D, objective: String) -> String:
+	return $StoryChoices.objective(super(actor, objective))  # Butterfly effect hints

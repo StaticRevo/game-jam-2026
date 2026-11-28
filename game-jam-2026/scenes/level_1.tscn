@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://ouyvyid7wlf8"]
 
+[ext_resource type="Script" path="res://scripts/story/level_1_choices.gd" id="story_choices"]
+
 [ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 
 [ext_resource type="Script" uid="uid://djlx8ye825vbn" path="res://scripts/level_1.gd" id="1"]
@@ -713,3 +715,6 @@ detect_inactive = false
 position = Vector2(1319, 418)
 patrol_distance = 18.0
 detect_inactive = false
+
+[node name="StoryChoices" type="Node" parent="."]
+script = ExtResource("story_choices")

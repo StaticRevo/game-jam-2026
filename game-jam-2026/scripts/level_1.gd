@@ -241,6 +241,9 @@ func _update_prompt() -> void:
 	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective
 
 func puzzle_interaction_prompt() -> Dictionary:
+	var story_prompt: Dictionary = $StoryChoices.prompt_for(active)  # Butterfly effect choices
+	if not story_prompt.is_empty():
+		return story_prompt
 	if active == ginger:
 		if house_pedal_held and not cheese_started and _near($CheeseChain/Cheese):
 			return {"target": $CheeseChain/Cheese, "label": "Drop cheese"}
