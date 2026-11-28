@@ -369,7 +369,7 @@ func choose_owlet(by_human: bool) -> void:
 	ButterflySignal.spawn(owlet)
 	if by_human:
 		owlet_choice = "helped"
-		StoryState.set_choice("l2_owlet", "owl_helps", 1.0, "You lifted a lost owlet back to its branch, so its mother answered the tower bell in the Sky Ruins.")
+		StoryState.set_choice("l2_owlet", "owl_helps", 1.0, "You lifted a lost owlet back to its branch, so its mother flipped the high switch for you in the Sky Ruins.")
 		StoryFX.hearts(owlet)
 		owlet.set_flying(true)
 		await ReactionJuice.swoop(level, owlet, OWLET_SPOT + Vector2(10, -110), 0.9, -30.0, false)

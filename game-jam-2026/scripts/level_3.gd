@@ -12,9 +12,6 @@ var route := Route.QUIET
 var hatch_open := false
 var first_bridge_open := false
 var ground_pin := false
-## Set by StoryChoices when you saved the owlet in Level 2: the tower bell
-## can be rung right away and the mother owl raises the crossing for you.
-var owl_bell := false
 var loft_pin := false
 var second_bridge_open := false
 var final_gate_open := false
@@ -167,9 +164,6 @@ func _interact() -> void:
 	if active.position.distance_to(Vector2(911, 370)) < 37.0 and not second_bridge_open:
 		_hint("Set the dial to LOW for the low switch. Then use HIGH for the switch on the ledge.", 8.0)
 		return
-	if owl_bell and not second_bridge_open and _near($Machines/Bell):
-		_raise_skybridge(true)
-		return
 	if active == human and not second_bridge_open and ((_near($Machines/DrainPin) and not ground_pin) or (_near($Machines/LoftPin) and not loft_pin)):
 		_hint("This switch is too small for human hands. Switch to Ginger (%s)." % settings.key_label(&"switch_character"))
 		return
@@ -180,7 +174,7 @@ func _interact() -> void:
 			else:
 				ground_pin = true
 				$Machines/DrainPin.modulate = Color("#91e5b9")
-				_hint("Low switch on! Turn the dial to HIGH.")
+				_hint("Both switches are on! Set the dial to BRIDGE." if loft_pin else "Low switch on! Turn the dial to HIGH.")
 		elif _near($Machines/LoftPin) and not loft_pin:
 			if route != Route.LOFT or not ground_pin:
 				_hint("Press the low switch first, then set the dial to HIGH.")
@@ -221,16 +215,11 @@ func _release_wind() -> void:
 	first_bridge_open = true
 	_end_reaction()
 
-func _raise_skybridge(by_owl: bool = false) -> void:
+func _raise_skybridge() -> void:
 	var bell: Node2D = $Machines/Bell
 	var bridge: StaticBody2D = $Machines/SecondBridge
-	if by_owl:
-		await present_reaction("The mother owl heard the bell! She's waking the old mill for us!", bell)
-	else:
-		await present_reaction("Ginger rang the bell so hard the catch shook loose!", bell)
+	await present_reaction("Ginger rang the bell so hard the catch shook loose!", bell)
 	await _ring_bell(bell)
-	if by_owl and has_node("StoryChoices") and $StoryChoices.has_method("owl_answers_bell"):
-		$StoryChoices.owl_answers_bell()
 	var lifts: Array[AnimatableBody2D] = []
 	for child in $Platforming.get_children():
 		if child is AnimatableBody2D and child.get_meta(&"crossing", 0) == 2:
@@ -355,8 +344,6 @@ func puzzle_interaction_prompt() -> Dictionary:
 			return {"target": $Machines/Wedge, "label": "Release"}
 		return {}
 	if not second_bridge_open:
-		if owl_bell and _near($Machines/Bell):
-			return {"target": $Machines/Bell, "label": "Ring bell"}
 		if active == human and ((_near($Machines/DrainPin) and not ground_pin) or (_near($Machines/LoftPin) and not loft_pin)):
 			return {"target": $Machines/DrainPin if _near($Machines/DrainPin) else $Machines/LoftPin, "label": "Ginger only"}
 		if active == human and _near($Machines/Selector):

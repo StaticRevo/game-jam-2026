@@ -1,8 +1,8 @@
 extends "res://scripts/story/level_2_choices.gd"
 ## Level 3 (Sky Ruins) reacts to the owlet choice from Level 2:
-##   "owl_helps": the owlet's mother nests on the tower bell. Ring it any time
-##                and she wakes the old mill: stepping stones and skybridge rise
-##                without the switches (a shortcut).
+##   "owl_helps": the owlet's mother perches on the high switch and flips it
+##                for you (with the fed mice doing the low one, a kind run
+##                only needs the dial, the pedal and the bell).
 ##   "owl_angry": an extra guard patrols near the start.
 ## At the exit, the "Because of you..." card shows the whole game's story.
 ## level_3.gd adds this node itself (named StoryChoices).
@@ -25,7 +25,6 @@ func _apply_level_3() -> void:
 			extra.position = guard.position + Vector2(-130, 0)
 			guard.get_parent().add_child(extra)
 	if StoryState.happens("owl_helps"):
-		level.set("owl_bell", true)
 		_perch_owl()
 	if StoryState.happens("owl_helps") or StoryState.happens("owl_angry"):
 		_opening_level_3.call_deferred()
@@ -39,6 +38,7 @@ func _opening_level_3() -> void:
 	level.set("silent_reactions", true)  # no caption box: the shot speaks for itself
 	if StoryState.happens("owl_helps") and perched_owl != null:
 		await _memory(perched_owl, _owl_icon())
+		await _owl_flips_switch()
 	elif StoryState.happens("owl_angry"):
 		var extra := level.get_node_or_null("Encounter/AngryOwlGuard") as Node2D
 		if extra != null:
@@ -49,33 +49,36 @@ func _opening_level_3() -> void:
 	level.set("silent_reactions", was_silent)
 
 
-## The owlet's mother waits on top of the tower bell.
+## The owlet's mother waits beside the high switch on the ledge.
 func _perch_owl() -> void:
-	var bell := level.get_node("Machines/Bell") as Node2D
+	var pin := level.get_node("Machines/LoftPin") as Node2D
 	perched_owl = preload("res://scripts/story_owl.gd").new()
-	perched_owl.name = "BellOwl"
+	perched_owl.name = "SwitchOwl"
 	perched_owl.z_index = 4
 	level.get_node("Machines").add_child(perched_owl)
-	perched_owl.position = bell.position + Vector2(0, -30)
+	perched_owl.position = pin.position + Vector2(18, -6)
+	perched_owl.flip_h = true
 
 
-## Ringing the bell: the mother owl takes off and circles over the water.
-func owl_answers_bell() -> void:
-	if perched_owl == null:
-		return
-	StoryFX.exclaim(perched_owl, 22.0)
+## She hops onto the switch, pulls it down, then flies home.
+func _owl_flips_switch() -> void:
+	var pin := level.get_node("Machines/LoftPin") as Node2D
+	level.set("reaction_caption", "memory")
+	level.set("reaction_focus", pin)
 	perched_owl.set_flying(true)
-	var start := perched_owl.position
-	var fly := level.create_tween()
-	fly.tween_method(func(t: float) -> void:
-		perched_owl.position = start + Vector2(140.0 * t, -60.0 * sin(t * PI) - 40.0 * t)
-		perched_owl.flip_h = false
-	, 0.0, 1.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await fly.finished
-	# Job done: she heads home over the ruins.
+	var hop := level.create_tween()
+	hop.tween_property(perched_owl, "position", pin.position + Vector2(0, -14), 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	hop.tween_property(perched_owl, "position", pin.position + Vector2(0, -6), 0.15).set_ease(Tween.EASE_IN)
+	await hop.finished
+	ReactionJuice.squash(level, pin)
+	StoryFX.sparkles(pin, 6)
+	level.set("loft_pin", true)
+	pin.modulate = Color("#91e5b9")
+	await level.get_tree().create_timer(0.4).timeout
 	var leave := level.create_tween()
-	leave.tween_property(perched_owl, "position", perched_owl.position + Vector2(420, -260), 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	leave.tween_property(perched_owl, "position", perched_owl.position + Vector2(380, -240), 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	leave.tween_callback(perched_owl.queue_free)
+	await level.get_tree().create_timer(0.5).timeout
 
 
 func missed_lines() -> Array[String]:

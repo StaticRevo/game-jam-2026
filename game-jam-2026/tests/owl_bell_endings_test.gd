@@ -17,23 +17,37 @@ func _level3(owl: String) -> Node:
 
 func _run():
 	var l = await _level3("owl_helps")
-	check(l.owl_bell, "saved owlet: bell shortcut unlocked")
-	check(l.has_node("Machines/BellOwl"), "mother owl perches on the bell")
+	await create_timer(3.0).timeout
+	check(l.loft_pin and not l.ground_pin, "saved owlet: mother owl flipped only the high switch")
+	check(l.reaction_caption.is_empty(), "owl scene finished, player can move")
 	l.first_bridge_open = true
 	l.active = l.human
 	l.human.position = l.get_node("Machines/Bell").position + Vector2(-10, 0)
-	check(l.puzzle_interaction_prompt().get("label", "") == "Ring bell", "human sees Ring bell prompt with no switches on")
 	l._interact()
-	await create_timer(14.0).timeout
-	check(l.second_bridge_open, "owl bell raised the skybridge without switches")
+	await create_timer(1.0).timeout
+	check(not l.second_bridge_open, "bell still needs the rest of the puzzle (no shortcut)")
+	l.ground_pin = true; l.route = 3
+	l._raise_skybridge()
+	await create_timer(12.0).timeout
+	check(l.second_bridge_open, "bell cinematic raises the skybridge")
 	var up := 0
 	for c in l.get_node("Platforming").get_children():
 		if c is AnimatableBody2D and c.get_meta(&"crossing", 0) == 2 and c.visible and c.collision_layer == 1 and is_equal_approx(c.modulate.a, 1.0):
 			up += 1
 	check(up == 3, "all 3 stepping platforms rose and are solid (%d)" % up)
 
+	var route = l.get_node("SideTrail") if l.has_node("SideTrail") else null
+	for c in l.get_children():
+		if c.get_script() != null and c.get_script().resource_path.ends_with("chain_route.gd"): route = c
+	check(route != null and route.locked(), "owl only: Bell tower shortcut still locked")
+	StoryState.set_choice("l1_mouse", "mice_help", 1.0, "t")
+	check(not route.locked(), "mouse fed + owl saved: Bell tower shortcut unlocked")
+
 	l = await _level3("")
-	check(not l.owl_bell, "no owl choice: no shortcut")
+	for c in l.get_children():
+		if c.get_script() != null and c.get_script().resource_path.ends_with("chain_route.gd"): route = c
+	check(route.locked() and not route.can_interact(l.active), "no kind choices: can't ring the little bell")
+	check(not l.loft_pin, "no owl choice: high switch still off")
 	l.first_bridge_open = true
 	l.active = l.human
 	l.human.position = l.get_node("Machines/DrainPin").position + Vector2(-8, 0)

@@ -7,7 +7,7 @@ const LINES := {
 	"frightened_mouse": ["l1_mouse", "The fleeing mouse knocked the spillway wide open and woke a guard in the ruins."],
 	"dog_follows": ["l1_dog", "You made friends with the dog, so it followed you and held the pedal."],
 	"startled_dog": ["l1_dog", "The dog bolted through the spillway gate. A flash flood swept the low trail."],
-	"owl_helps": ["l2_owlet", "You lifted a lost owlet back to its branch, so its mother answered the tower bell in the Sky Ruins."],
+	"owl_helps": ["l2_owlet", "You lifted a lost owlet back to its branch, so its mother flipped the high switch for you in the Sky Ruins."],
 	"owl_angry": ["l2_owlet", "Ginger chased a lost owlet. Its cries woke an extra guard in the Sky Ruins."],
 }
 const PRESETS := {
