@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://ouyvyid7wlf8"]
 
-[ext_resource type="Script" path="res://scripts/story/level_1_choices.gd" id="story_choices"]
-
 [ext_resource type="Script" uid="uid://djlx8ye825vbn" path="res://scripts/level_1.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://fsg11ik81dqv" path="res://assets/sprites/level_1/brace.png" id="art_brace"]
 [ext_resource type="Texture2D" uid="uid://bb62114bgliti" path="res://assets/sprites/level_1/cheese.png" id="art_cheese"]
@@ -15,7 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://bot1qgex6srj3" path="res://assets/sprites/level_1/lever.png" id="art_lever"]
 [ext_resource type="Texture2D" uid="uid://butiumbfswf86" path="res://assets/sprites/level_1/logs.png" id="art_logs"]
 [ext_resource type="Texture2D" uid="uid://v1fsw3rn1ens" path="res://assets/sprites/level_1/mouse.png" id="art_mouse"]
-[ext_resource type="Texture2D" uid="uid://bn38utperis4l" path="res://assets/sprites/level_1/owl_sheet.png" id="art_owl"]
 [ext_resource type="Texture2D" uid="uid://b6a6wtl80xykn" path="res://assets/sprites/level_1/shelf.png" id="art_shelf"]
 [ext_resource type="PackedScene" uid="uid://d1pvqyelaaw66" path="res://scenes/characters/cat.tscn" id="campaign_cat"]
 [ext_resource type="PackedScene" uid="uid://mw3sutpmakye" path="res://scenes/rewind/rewind_manager.tscn" id="campaign_rewind"]
@@ -25,11 +22,11 @@
 [ext_resource type="PackedScene" path="res://scenes/backgrounds/level_1_parallax_transition.tscn" id="house_parallax"]
 [ext_resource type="PackedScene" uid="uid://0gm4a3un6qjm" path="res://scenes/level_hud.tscn" id="hud"]
 [ext_resource type="PackedScene" uid="uid://b2a7yfj5a2yrs" path="res://scenes/enemies/mushroom_mob.tscn" id="mushroom"]
-[ext_resource type="Texture2D" uid="uid://di4floyji06eh" path="res://assets/background/level_1/house_and_garden.png" id="home_background"]
-[ext_resource type="PackedScene" uid="uid://0gm4a3un6qjm" path="res://scenes/level_hud.tscn" id="hud"]
 [ext_resource type="Texture2D" uid="uid://6vtdodmv6txg" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
 [ext_resource type="Script" uid="uid://bfrkafovei485" path="res://scripts/level_platforming.gd" id="platforming_fix"]
+[ext_resource type="Script" uid="uid://bjnjqesnl3sbp" path="res://scripts/story/level_1_choices.gd" id="story_choices"]
 [ext_resource type="Script" uid="uid://hngb8bctn46m" path="res://scripts/coin_drop.gd" id="supply"]
+[ext_resource type="Script" path="res://scripts/story_owl.gd" id="story_owl"]
 
 [sub_resource type="RectangleShape2D" id="Box1"]
 size = Vector2(500, 40)
@@ -381,11 +378,11 @@ position = Vector2(463, 411.75)
 scale = Vector2(0.78125, 0.625)
 texture = ExtResource("art_mouse")
 
-[node name="Owl" type="AnimatedSprite2D" parent="CheeseChain" unique_id=1290095419]
+[node name="Owl" type="Sprite2D" parent="CheeseChain" unique_id=1290095419]
 texture_filter = 1
 position = Vector2(468, 202)
 scale = Vector2(0.095, 0.095)
-animation = &""
+script = ExtResource("story_owl")
 
 [node name="ShelfBrace" type="Sprite2D" parent="CheeseChain" unique_id=1445955504]
 position = Vector2(494, 390)
@@ -767,5 +764,5 @@ text = "Flowerpot"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StoryChoices" type="Node" parent="."]
+[node name="StoryChoices" type="Node" parent="." unique_id=1021024002]
 script = ExtResource("story_choices")
