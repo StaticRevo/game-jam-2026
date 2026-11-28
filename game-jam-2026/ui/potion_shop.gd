@@ -9,7 +9,6 @@ var feedback := Label.new()
 var feedback_tween: Tween
 var _sound := AudioStreamPlayer.new()
 const BUY_SOUND = preload("res://assets/sounds/coin.wav")
-const USE_SOUND = preload("res://assets/sounds/power_up.wav")
 var wallet: Actor
 var drinker: Actor
 var balance := Label.new()
@@ -61,7 +60,7 @@ func _ready() -> void:
 	scroll.add_child(cards)
 	for kind: String in catalog:
 		_add_item(cards, kind)
-	feedback.add_theme_font_size_override(&"font_size", 8)
+	feedback.add_theme_font_size_override(&"font_size", 12)
 	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	feedback.custom_minimum_size.y = 18
 	column.add_child(feedback)
@@ -146,7 +145,7 @@ func _add_item(cards: VBoxContainer, kind: String) -> void:
 	var price := data.price
 	var cost := "%d coin" % price if price == 1 else "%d coins" % price
 	buy_buttons[kind] = _button(actions, "Buy · " + cost, _buy.bind(kind))
-	use_buttons[kind] = _button(actions, "Eat" if kind == "Berries" else "Drink", _drink.bind(kind))
+	use_buttons[kind] = _button(actions, "Human eats" if kind == "Berries" else "Human drinks", _drink.bind(kind))
 
 func _button(row: Container, caption: String, action: Callable) -> Button:
 	var button := Button.new()
@@ -179,12 +178,12 @@ func _buy(kind: String) -> void:
 
 func _drink(kind: String) -> void:
 	var data: Consumable = catalog[kind]
-	var result := wallet.use_consumable(data, drinker)
-	var success := not result.has("error")
-	if success:
-		_play_feedback(USE_SOUND)
-	_message("%s consumed  %s" % [data.item_label(), result.get("effect", "")] if success else result.error, success)
-	_refresh()
+	var result := wallet.use_consumable(data)
+	if result.has("error"):
+		_message(result.error, false)
+		return
+	# Return to live gameplay so the Human can perform the sip and commit its effect.
+	closed.emit()
 
 func _play_feedback(stream: AudioStream) -> void:
 	if not _sound.playing:

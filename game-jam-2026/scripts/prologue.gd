@@ -105,8 +105,8 @@ func _process(delta: float) -> void:
 
 func _position_actors() -> void:
 	var distance := minf(beat_time / 7.0, 1.0) * 0.17 if beat == 2 else 0.0
-	var human_scale := _scene_zoom * 1.30
-	var ginger_scale := _scene_zoom * 1.50
+	var human_scale := _scene_zoom * 1.50
+	var ginger_scale := _scene_zoom * 1.85
 	human.scale = Vector2.ONE * human_scale
 	ginger.scale = Vector2.ONE * ginger_scale
 	var human_feet := Vector2(size.x * (0.55 - distance), ground.position.y)

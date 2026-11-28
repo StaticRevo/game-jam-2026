@@ -6,6 +6,7 @@ signal defeated
 enum Detection { BOTH, HUMAN, GINGER, DISABLED }
 
 const Rewind = preload("res://scripts/rewind/rewind_manager.gd")
+const PlatformRoute = preload("res://scripts/enemies/platform_route.gd")
 const Vision = preload("res://scripts/enemies/enemy_vision.gd")
 const Restart = preload("res://scripts/interactables/level_restart.gd")
 
@@ -26,6 +27,17 @@ const Restart = preload("res://scripts/interactables/level_restart.gd")
 @export_flags_2d_physics var vision_mask := 1
 @export_range(0.0, 400.0) var chase_speed := 52.0
 
+@export_group("Navigation")
+@export_range(1.0, 1024.0) var pursuit_range := 160.0
+@export_range(0.0, 600.0) var jump_speed := 0.0
+@export_range(0.0, 160.0) var safe_drop := 24.0
+@export_range(0.0, 10.0) var search_duration := 1.5
+@export_range(0.0, 1.0, 0.05) var aggression := 0.5
+@export var debug_navigation := false:
+	set(value):
+		debug_navigation = value
+		queue_redraw()
+
 @export_group("Combat")
 @export_range(1.0, 500.0) var max_health := 30.0
 @export_range(0.0, 500.0) var attack_damage := 15.0
@@ -41,7 +53,22 @@ const Restart = preload("res://scripts/interactables/level_restart.gd")
 
 var _engaged_target: Node2D
 var _stride := 0.0
+var _spawn := Vector2.ZERO
 var _spawn_x: float
+var _behavior: StringName = &"idle"
+var _destination := Vector2.ZERO
+var _last_seen := Vector2.ZERO
+var _alert_left := 0.0
+var _search_left := 0.0
+var _search_origin_reached := false
+var _route_cooldown := 0.0
+var _route_points := PackedVector2Array()
+var _route_active := false
+var _route_speed := 0.0
+var _launch_delay := 0.0
+var _blocked_time := 0.0
+var _backoff_left := 0.0
+var _backoff_direction := 0.0
 var _patrol_direction := 1.0
 var _state: StringName = &"idle"
 var _cooldown := 0.0
@@ -53,12 +80,14 @@ var _knockback_x := 0.0
 var _flash_remaining := 0.0
 
 func _ready() -> void:
-	_spawn_x = global_position.x
+	_spawn = global_position
+	_spawn_x = _spawn.x
+	_destination = _spawn
 	_patrol_direction = -1.0 if starts_facing_left else 1.0
 	_face(_patrol_direction)
 	var sensor := $DetectionArea/CollisionShape2D as CollisionShape2D
 	var circle := CircleShape2D.new()
-	circle.radius = detection_radius
+	circle.radius = maxf(detection_radius, pursuit_range)
 	sensor.shape = circle
 	for group in [&"human", &"ginger"]:
 		for character in get_tree().get_nodes_in_group(group):
@@ -71,6 +100,9 @@ func rewind_properties() -> Array:
 	return [
 		&"_engaged_target", &"_stride", &"health", &"_patrol_direction", &"_state", &"_cooldown", &"_attack_direction",
 		&"_attack_spent", &"_grounded", &"_restart_pending", &"_knockback_x", &"_flash_remaining", &"collision_layer",
+		&"_behavior", &"_destination", &"_last_seen", &"_alert_left", &"_search_left", &"_search_origin_reached",
+		&"_route_cooldown", &"_route_points", &"_route_active", &"_route_speed", &"_launch_delay",
+		&"_blocked_time", &"_backoff_left", &"_backoff_direction",
 	]
 
 func is_alive() -> bool:
@@ -100,69 +132,174 @@ func _physics_process(delta: float) -> void:
 	if _flash_remaining == 0.0:
 		sprite.modulate = Color.WHITE
 	_cooldown = maxf(0.0, _cooldown - delta)
-	var direction := 0.0
-	var speed := movement_speed
-	var patrolling := false
-	match _state:
-		&"attack":
-			_update_attack()
-		&"hurt", &"emerge":
-			if not sprite.is_playing():
-				_set_state(&"idle")
-		&"death":
-			if not sprite.is_playing():
-				hide()
-		_:
-			var target := _find_target()
-			_engaged_target = target
-			if target != null:
-				direction = signf(target.global_position.x - global_position.x)
-				speed = chase_speed
-				if _in_attack_range(target):
-					if direction != 0.0:
-						_face(direction)
-					direction = 0.0
-					if _cooldown == 0.0:
-						_attack_spent = false
-						_set_state(&"attack")
-			elif patrol_distance > 0.0:
-				patrolling = true
-				if (global_position.x - _spawn_x) * _patrol_direction >= patrol_distance:
-					_patrol_direction *= -1.0
-				direction = _patrol_direction
-
-			if direction != 0.0 and speed > 0.0 and avoid_ledges and _grounded and not _ground_ahead(direction):
-				if target == null:
-					_patrol_direction *= -1.0
-				direction = 0.0
-				_stride = 0.0
-			if _state != &"attack":
-				if absf(_stride) > 1.0 or (direction != 0.0 and speed > 0.0):
-					_set_state(movement_animation)
-				else:
-					_set_state(&"idle")
-
 	if _state == &"death":
+		_behavior = &"death"
 		velocity = Vector2.ZERO
+		if not sprite.is_playing():
+			hide()
 		return
+	_route_cooldown = maxf(0.0, _route_cooldown - delta)
+	_backoff_left = maxf(0.0, _backoff_left - delta)
+	var desired_speed := 0.0
+	if _state == &"attack":
+		_behavior = &"attack"
+		_update_attack()
+	elif _state == &"hurt" or _state == &"emerge":
+		if not sprite.is_playing():
+			_set_state(&"idle")
+	else:
+		desired_speed = _navigate(delta)
+		if _state != &"attack":
+			var moving := absf(desired_speed) > 1.0 or absf(_stride) > 2.0 or _route_active
+			_set_state(movement_animation if moving else &"idle")
+
 	_knockback_x = move_toward(_knockback_x, 0.0, 360.0 * delta)
-	_stride = move_toward(_stride, direction * speed, 400.0 * delta) if _state == movement_animation else 0.0
+	if _route_active:
+		_launch_delay = maxf(0.0, _launch_delay - delta)
+		_stride = _route_speed if _launch_delay <= 0.0 else 0.0
+	else:
+		_stride = move_toward(_stride, desired_speed, lerpf(260.0, 520.0, aggression) * delta)
 	if _state == movement_animation:
-		if absf(_stride) > 1.0 and (direction != 0.0 or absf(_stride) > 8.0):
+		if absf(_stride) > 3.0:
 			_face(_stride)
 		var cadence := clampf(absf(_stride) / maxf(1.0, movement_speed), 0.55, 1.65)
 		if not is_equal_approx(sprite.get_playing_speed(), cadence):
 			sprite.play(sprite.animation, cadence)
+	elif not _route_active:
+		_stride = 0.0
 	velocity.x = _stride + _knockback_x
 	velocity += get_gravity() * delta
 	move_and_slide()
 	_grounded = is_on_floor()
-	if patrolling and direction != 0.0 and is_on_wall():
-		_patrol_direction *= -1.0
+	if _route_active and (_grounded and velocity.y >= 0.0 or is_on_wall() or is_on_ceiling()):
+		_route_active = false
+		_route_points.clear()
+		_route_cooldown = 0.28
+	_update_blockage(desired_speed, delta)
+	if debug_navigation:
+		queue_redraw()
+
+func _navigate(delta: float) -> float:
+	var target := _find_target()
+	var speed := _choose_destination(target, delta)
+	if _route_active or speed <= 0.0:
+		return 0.0
+	var displacement := _destination - global_position
+	var direction := signf(displacement.x)
+	if _backoff_left > 0.0:
+		return _backoff_direction * movement_speed if _ground_ahead(_backoff_direction) else 0.0
+	var ground_ahead := direction == 0.0 or not avoid_ledges or _ground_ahead(direction)
+	var wall_ahead := direction != 0.0 and test_move(global_transform, Vector2(direction * 5.0, 0.0))
+	var needs_route := not ground_ahead or wall_ahead or displacement.y < -14.0
+	if _grounded and needs_route and _behavior != &"patrol" and _route_cooldown == 0.0:
+		_route_cooldown = lerpf(0.55, 0.28, aggression)
+		var route := PlatformRoute.plan(self, _destination, direction if direction != 0.0 else _patrol_direction, maxf(speed, chase_speed), jump_speed, safe_drop)
+		if not route.is_empty():
+			_route_points = route.points
+			_route_speed = route.horizontal
+			_launch_delay = route.delay
+			_route_active = true
+			velocity.y = -route.jump
+			return 0.0
+	if not ground_ahead or wall_ahead:
 		_stride = 0.0
+		if _behavior == &"patrol" and _ground_ahead(-direction):
+			_patrol_direction = -direction
+		elif wall_ahead and _grounded:
+			_update_blockage(direction * speed, delta)
+		return 0.0
+	if absf(displacement.x) < 4.0:
+		return 0.0
+	return direction * speed
+
+func _choose_destination(target: Node2D, delta: float) -> float:
+	if target != null:
+		if target != _engaged_target:
+			_behavior = &"alert"
+			_alert_left = lerpf(0.25, 0.04, aggression)
+		_engaged_target = target
+		var feet := target.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		_last_seen = target.global_position
+		if feet != null and feet.shape != null:
+			_last_seen = feet.to_global(Vector2(0.0, feet.shape.get_rect().end.y))
+		_destination = _last_seen
+		_search_left = search_duration
+		_search_origin_reached = false
+		if _alert_left > 0.0:
+			_alert_left = maxf(0.0, _alert_left - delta)
+			return 0.0
+		_behavior = &"pursuit"
+		if not _route_active and _in_attack_range(target):
+			var direction := signf(target.global_position.x - global_position.x)
+			if direction != 0.0:
+				_face(direction)
+			if _cooldown == 0.0:
+				_attack_spent = false
+				_set_state(&"attack")
+				_behavior = &"attack"
+			return 0.0
+		return chase_speed
+
+	_engaged_target = null
+	if _search_left > 0.0:
+		_behavior = &"search"
+		_search_left = maxf(0.0, _search_left - delta)
+		if global_position.distance_to(_last_seen) < 16.0:
+			_search_origin_reached = true
+		_destination = _last_seen
+		if _search_origin_reached:
+			var sweep := -1.0 if _search_left < search_duration * 0.4 else 1.0
+			_destination.x += sweep * _patrol_direction * 24.0
+		return chase_speed * 0.82
+
+	if global_position.distance_to(_spawn) > maxf(14.0, patrol_distance + 3.0) or (_behavior == &"return" and global_position.distance_to(_spawn) > 10.0):
+		_behavior = &"return"
+		_destination = _spawn
+		return chase_speed * 0.80
+
+	if patrol_distance <= 0.0:
+		_behavior = &"idle"
+		return 0.0
+	_behavior = &"patrol"
+	if (global_position.x - _spawn_x) * _patrol_direction >= patrol_distance - 3.0:
+		_patrol_direction *= -1.0
+	_destination = _spawn + Vector2(patrol_distance * _patrol_direction, 0.0)
+	return movement_speed
+
+func _update_blockage(desired_speed: float, delta: float) -> void:
+	if not _grounded or _route_active or _backoff_left > 0.0:
+		_blocked_time = 0.0
+		return
+	if absf(desired_speed) > 3.0 and (is_on_wall() or absf(get_real_velocity().x) < 1.0):
+		_blocked_time += delta
+	elif absf(desired_speed) > 3.0:
+		_blocked_time = 0.0
+	if _blocked_time < 0.45:
+		return
+	_blocked_time = 0.0
+	if _behavior == &"patrol":
+		_patrol_direction *= -1.0
+	else:
+		_backoff_direction = -signf(desired_speed)
+		_backoff_left = 0.32
+	_stride = 0.0
+
+func _draw() -> void:
+	if not debug_navigation:
+		return
+	draw_arc(to_local(detection_area.global_position), detection_radius, 0.0, TAU, 36, Color("#48dbc1a8"), 1.0)
+	draw_arc(to_local(_spawn), pursuit_range, 0.0, TAU, 40, Color("#e3ad6a70"), 1.0)
+	if _route_points.size() > 1:
+		var points := PackedVector2Array()
+		for point in _route_points:
+			points.append(to_local(point))
+		draw_polyline(points, Color("#ffd369"), 1.0)
+	elif _behavior != &"idle":
+		draw_line(Vector2.ZERO, to_local(_destination), Color("#ffd36980"))
+	draw_string(ThemeDB.fallback_font, Vector2(-26, -42), String(_behavior).capitalize(), HORIZONTAL_ALIGNMENT_LEFT, -1.0, 10, Color.WHITE)
 
 func is_engaged_with(actor: Node2D) -> bool:
-	return is_alive() and _engaged_target == actor
+	return is_alive() and _engaged_target == actor and _behavior in [&"alert", &"pursuit", &"attack"]
 
 func _find_target(attacking := false) -> Node2D:
 	if detection == Detection.DISABLED or Rewind.blocks_contacts(self):
@@ -180,7 +317,10 @@ func _find_target(attacking := false) -> Node2D:
 			continue
 		if not detect_inactive and body.get("is_active") == false:
 			continue
-		if detection_area.global_position.distance_squared_to(body.global_position) > detection_radius * detection_radius:
+		var radius := maxf(detection_radius, pursuit_range) if not attacking and body == _engaged_target else detection_radius
+		if not attacking and global_position.distance_to(_spawn) > pursuit_range:
+			continue
+		if not attacking and detection_area.global_position.distance_squared_to(body.global_position) > radius * radius:
 			continue
 		if not Vision.can_see(self, detection_area.global_position, body, vision_mask):
 			continue
@@ -189,6 +329,8 @@ func _find_target(attacking := false) -> Node2D:
 			if (side != 0.0 and side != _attack_direction) or not _in_attack_range(body):
 				continue
 		var distance := global_position.distance_squared_to(body.global_position)
+		if not attacking and body.get("is_active") == true:
+			distance *= 0.75
 		if distance < best_distance:
 			best_distance = distance
 			nearest = body
@@ -214,7 +356,8 @@ func _in_attack_range(target: Node2D) -> bool:
 	return absf(offset.x) <= attack_range and absf(offset.y) <= attack_height
 
 func _ground_ahead(direction: float) -> bool:
-	var origin := global_position + Vector2(direction * 12.0, -3.0)
+	var bounds: Rect2 = $CollisionShape2D.shape.get_rect()
+	var origin := global_position + Vector2(direction * (bounds.size.x * 0.5 + 4.0), -3.0)
 	var query := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0, 12), collision_mask, [get_rid()])
 	return not get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 

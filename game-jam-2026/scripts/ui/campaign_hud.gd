@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+const Consumable = preload("res://scripts/items/consumable_data.gd")
 const ENEMY_WIDTH := 182.0
 const PROGRESS_WIDTH := 172.0
 const INSET := 14.0
@@ -21,6 +22,8 @@ var _portraits: Dictionary = {}
 var _presented_frame := false
 var _previous_health := -1.0
 var _hit_flash := 0.0
+var _effects := HBoxContainer.new()
+var _effect_labels: Dictionary[StringName, Label] = {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -62,6 +65,7 @@ func _ready() -> void:
 	_add_bar(enemy_rows, enemy_value, Color("#e47a70"))
 	enemy_card.hide()
 	enemy_card.modulate.a = 0.0
+	_add_potion_effects()
 
 func _make_card(card: PanelContainer, card_name: String) -> VBoxContainer:
 	card.name = card_name
@@ -96,9 +100,53 @@ func _process(delta: float) -> void:
 		_presented_frame = false
 		return
 
+	_update_vitals_and_effects()
 	_update_progress(delta, rewinding)
 	_update_enemy(delta, rewinding)
 	_layout_cards()
+
+func _add_potion_effects() -> void:
+	var rows := $Card/Rows as VBoxContainer
+	rows.add_child(_effects)
+	rows.move_child(_effects, $Card/Rows/Vitals.get_index() + 1)
+	_effects.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_effects.add_theme_constant_override(&"separation", 12)
+	var items := Consumable.catalog()
+	for timer in [&"speed_potion_time", &"shield_potion_time"]:
+		var data: Consumable = items.Speed if timer == &"speed_potion_time" else items.Shield
+		var effect := HBoxContainer.new()
+		effect.mouse_filter = Control.MOUSE_FILTER_PASS
+		effect.tooltip_text = "%s · Human\n%s" % [data.item_label(), data.effect_text()]
+		_effects.add_child(effect)
+		var icon := TextureRect.new()
+		icon.custom_minimum_size = Vector2(18.0, 18.0)
+		icon.texture = data.texture
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		effect.add_child(icon)
+		var duration := Label.new()
+		duration.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		duration.add_theme_font_size_override(&"font_size", 12)
+		duration.add_theme_color_override(&"font_color", data.effect_color())
+		effect.add_child(duration)
+		_effect_labels[timer] = duration
+	_effects.hide()
+
+func _update_vitals_and_effects() -> void:
+	var actor = level.active
+	if is_instance_valid(actor):
+		$Card/Rows/Vitals/Health.value = 100.0 * actor.health / actor.max_health
+		$Card/Rows/Vitals/Stamina.value = 100.0 * actor.stamina / actor.max_stamina
+	var visible_effect := false
+	for timer in _effect_labels:
+		var seconds: float = level.human.get(timer)
+		var duration := _effect_labels[timer]
+		duration.text = "%ds" % ceili(seconds)
+		duration.get_parent().visible = seconds > 0.0
+		visible_effect = visible_effect or seconds > 0.0
+	_effects.visible = visible_effect
 
 func _update_progress(delta: float, rewinding: bool) -> void:
 	var state: Dictionary = level.campaign_progress()

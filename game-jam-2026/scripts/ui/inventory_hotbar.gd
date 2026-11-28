@@ -197,9 +197,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		var slot: int = _actor.selected_inventory_slot
 		if slot < _items.size() and _items[slot].get("data") is Consumable:
 			var data: Consumable = _items[slot].data
-			var result: Dictionary = _actor.use_consumable(data, _actor)
-			var success := not result.has("error")
-			_inspector.show_item_notice(data, "%s  %s" % [data.item_label(), result.get("effect", "")] if success else result.error, success, true)
+			var result: Dictionary = _actor.use_consumable(data)
+			if result.has("error"):
+				_inspector.show_item_notice(data, result.error, false)
 		get_viewport().set_input_as_handled()
 	elif key >= KEY_1 and key <= KEY_9:
 		_actor.combat.select_inventory_slot(key - KEY_1)

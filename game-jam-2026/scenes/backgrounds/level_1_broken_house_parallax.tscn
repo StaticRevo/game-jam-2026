@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cdoi2aqccf7s1"]
 
-[ext_resource type="Script" path="res://scripts/backgrounds/atlas_parallax.gd" id="layout"]
-[ext_resource type="Script" path="res://scripts/backgrounds/atlas_parallax_layer.gd" id="layer"]
-[ext_resource type="Texture2D" path="res://assets/background/level_1_broken_house_background_final_aseprite-Sheet.png" id="sheet"]
+[ext_resource type="Script" uid="uid://was1rbicoagr" path="res://scripts/backgrounds/atlas_parallax_layer.gd" id="layer"]
+[ext_resource type="Script" uid="uid://dick7n6a8l12b" path="res://scripts/backgrounds/atlas_parallax.gd" id="layout"]
+[ext_resource type="Texture2D" uid="uid://gfgrs0q7kvmi" path="res://assets/background/level_1_broken_house_background_final_aseprite-Sheet.png" id="sheet"]
 
 [sub_resource type="AtlasTexture" id="Sky"]
 atlas = ExtResource("sheet")
@@ -12,6 +12,11 @@ filter_clip = true
 [sub_resource type="AtlasTexture" id="CloudBank"]
 atlas = ExtResource("sheet")
 region = Rect2(0, 268, 480, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Canopy"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 536, 480, 268)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="CloudWisp"]
@@ -49,9 +54,9 @@ atlas = ExtResource("sheet")
 region = Rect2(0, 2412, 480, 268)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="Canopy"]
+[sub_resource type="AtlasTexture" id="BrokenHouse"]
 atlas = ExtResource("sheet")
-region = Rect2(0, 536, 480, 268)
+region = Rect2(2, 2836, 101, 94)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="GroundTrim"]
@@ -59,201 +64,224 @@ atlas = ExtResource("sheet")
 region = Rect2(0, 2948, 480, 268)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="BrokenHouse"]
-atlas = ExtResource("sheet")
-region = Rect2(2, 2836, 101, 94)
-filter_clip = true
-
-[node name="BrokenHouseParallax" type="CanvasLayer"]
+[node name="BrokenHouseParallax" type="CanvasLayer" unique_id=366499515]
+process_mode = 3
+process_priority = 1100
 layer = -2
 script = ExtResource("layout")
+source_height = null
 
-[node name="Display" type="SubViewportContainer" parent="."]
+[node name="Display" type="SubViewportContainer" parent="." unique_id=1170490274]
 texture_filter = 1
+offset_right = 1152.0
+offset_bottom = 648.0
 mouse_filter = 2
 
-[node name="RenderViewport" type="SubViewport" parent="Display"]
+[node name="RenderViewport" type="SubViewport" parent="Display" unique_id=1598738217]
 disable_3d = true
-gui_disable_input = true
 transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
 size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
-[node name="Composite" type="Node2D" parent="Display/RenderViewport"]
+[node name="Composite" type="Node2D" parent="Display/RenderViewport" unique_id=1012740836]
 texture_filter = 1
 
-[node name="Sky" type="Parallax2D" parent="Display/RenderViewport/Composite"]
-scroll_scale = Vector2(0.015, 0.0)
+[node name="Sky" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=1021504326]
+scroll_scale = Vector2(0.015, 0)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
-repeat_horizontally = true
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/Sky"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/Sky" unique_id=834400251]
+position = Vector2(nan, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("Sky")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/Sky"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/Sky" unique_id=710604029]
+position = Vector2(inf, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("Sky")
 centered = false
-position = Vector2(480, 0)
 flip_h = true
 
-[node name="CloudBank" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+[node name="CloudBank" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=1998662252]
 scroll_scale = Vector2(0.07, 0.06)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
-repeat_horizontally = true
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudBank"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudBank" unique_id=1827746762]
+position = Vector2(nan, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("CloudBank")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudBank"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudBank" unique_id=368997527]
+position = Vector2(inf, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("CloudBank")
 centered = false
-position = Vector2(480, 0)
 flip_h = true
 
-[node name="Canopy" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+[node name="Canopy" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=1042975220]
 scroll_scale = Vector2(0.8, 0.2)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
 repeat_horizontally = false
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/Canopy"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/Canopy" unique_id=722149515]
+position = Vector2(-460.80002, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("Canopy")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/Canopy"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/Canopy" unique_id=912666050]
+visible = false
+scale = Vector2(inf, inf)
 texture = SubResource("Canopy")
 centered = false
-visible = false
 flip_h = true
 
-[node name="CloudWisp" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+[node name="CloudWisp" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=133350151]
 scroll_scale = Vector2(0.12, 0.08)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
-repeat_horizontally = true
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudWisp"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudWisp" unique_id=1183307994]
+position = Vector2(nan, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("CloudWisp")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudWisp"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/CloudWisp" unique_id=2075094012]
+position = Vector2(inf, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("CloudWisp")
 centered = false
-position = Vector2(480, 0)
 flip_h = true
 
-[node name="FarMountains" type="Parallax2D" parent="Display/RenderViewport/Composite"]
-scroll_scale = Vector2(0.17, 0.0)
+[node name="FarMountains" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=921616603]
+scroll_scale = Vector2(0.17, 0)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
-repeat_horizontally = true
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/FarMountains"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/FarMountains" unique_id=1089989885]
+position = Vector2(nan, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("FarMountains")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/FarMountains"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/FarMountains" unique_id=1475690532]
+position = Vector2(inf, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("FarMountains")
 centered = false
-position = Vector2(480, 0)
 flip_h = true
 
-[node name="MiddleMountains" type="Parallax2D" parent="Display/RenderViewport/Composite"]
-scroll_scale = Vector2(0.24, 0.0)
+[node name="MiddleMountains" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=2044983929]
+scroll_scale = Vector2(0.24, 0)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
-repeat_horizontally = true
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/MiddleMountains"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/MiddleMountains" unique_id=78154402]
+position = Vector2(nan, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("MiddleMountains")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/MiddleMountains"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/MiddleMountains" unique_id=1276311237]
+position = Vector2(inf, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("MiddleMountains")
 centered = false
-position = Vector2(480, 0)
 flip_h = true
 
-[node name="NearMountains" type="Parallax2D" parent="Display/RenderViewport/Composite"]
-scroll_scale = Vector2(0.36, 0.0)
+[node name="NearMountains" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=1771434374]
+scroll_scale = Vector2(0.36, 0)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
-repeat_horizontally = true
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/NearMountains"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/NearMountains" unique_id=689264107]
+position = Vector2(nan, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("NearMountains")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/NearMountains"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/NearMountains" unique_id=962410622]
+position = Vector2(inf, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("NearMountains")
 centered = false
-position = Vector2(480, 0)
 flip_h = true
 
-[node name="DistantWoodland" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+[node name="DistantWoodland" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=409346302]
 scroll_scale = Vector2(0.42, 0.1)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
-repeat_horizontally = true
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/DistantWoodland"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/DistantWoodland" unique_id=924808303]
+position = Vector2(nan, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("DistantWoodland")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/DistantWoodland"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/DistantWoodland" unique_id=1853383554]
+position = Vector2(inf, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("DistantWoodland")
 centered = false
-position = Vector2(480, 0)
 flip_h = true
 
-[node name="ForestEdge" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+[node name="ForestEdge" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=2101168598]
 scroll_scale = Vector2(0.52, 0.13)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
-repeat_horizontally = true
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/ForestEdge"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/ForestEdge" unique_id=374876125]
+position = Vector2(nan, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("ForestEdge")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/ForestEdge"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/ForestEdge" unique_id=747684633]
+position = Vector2(inf, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("ForestEdge")
 centered = false
-position = Vector2(480, 0)
 flip_h = true
 
-[node name="Pines" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+[node name="Pines" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=1720391712]
 scroll_scale = Vector2(0.68, 0.18)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
 repeat_horizontally = false
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/Pines"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/Pines" unique_id=1224159101]
+position = Vector2(-391.68, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("Pines")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/Pines"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/Pines" unique_id=13711132]
+visible = false
+scale = Vector2(inf, inf)
 texture = SubResource("Pines")
 centered = false
-visible = false
 flip_h = true
 
-[node name="BrokenHouse" type="Parallax2D" parent="Display/RenderViewport/Composite"]
-scroll_scale = Vector2(1.0, 0.0)
+[node name="BrokenHouse" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=1216210441]
+scroll_scale = Vector2(1, 0)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
@@ -262,30 +290,34 @@ use_world_anchor = true
 world_anchor = Vector2(108, 418)
 source_pivot = Vector2(50, 94)
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/BrokenHouse"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/BrokenHouse" unique_id=836153235]
+position = Vector2(inf_neg, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("BrokenHouse")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/BrokenHouse"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/BrokenHouse" unique_id=1574232474]
+visible = false
+scale = Vector2(inf, inf)
 texture = SubResource("BrokenHouse")
 centered = false
-visible = false
 flip_h = true
 
-[node name="GroundTrim" type="Parallax2D" parent="Display/RenderViewport/Composite"]
+[node name="GroundTrim" type="Parallax2D" parent="Display/RenderViewport/Composite" unique_id=1162951114]
 scroll_scale = Vector2(0.86, 0.15)
 follow_viewport = false
 ignore_camera_scroll = true
 script = ExtResource("layer")
-repeat_horizontally = true
 
-[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim"]
+[node name="Tile" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim" unique_id=2053475382]
+position = Vector2(nan, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("GroundTrim")
 centered = false
 
-[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim"]
+[node name="Mirror" type="Sprite2D" parent="Display/RenderViewport/Composite/GroundTrim" unique_id=1264766117]
+position = Vector2(inf, inf_neg)
+scale = Vector2(inf, inf)
 texture = SubResource("GroundTrim")
 centered = false
-position = Vector2(480, 0)
 flip_h = true
-

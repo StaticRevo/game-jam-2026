@@ -1,6 +1,7 @@
 extends "res://scripts/items/item_data.gd"
 
 enum Effect { HEALTH, STAMINA, SPEED, SHIELD }
+const SPEED_MULTIPLIER := 1.5
 const SHEET := preload("res://assets/sprites/32x32.png")
 static var _catalog: Dictionary = {}
 
@@ -39,9 +40,17 @@ func effect_text() -> String:
 	match effect:
 		Effect.HEALTH: return "Restores %.0f HP." % amount
 		Effect.STAMINA: return "Restores %.0f stamina." % amount
-		Effect.SPEED: return "Run faster for %.0f s." % duration
-		Effect.SHIELD: return "Blocks damage for %.0f s." % duration
+		Effect.SPEED: return "+%d%% movement speed for %.0f s." % [roundi((SPEED_MULTIPLIER - 1.0) * 100.0), duration]
+		Effect.SHIELD: return "Blocks incoming damage for %.0f s." % duration
 	return ""
+
+func effect_color() -> Color:
+	match effect:
+		Effect.HEALTH: return Color("#ff9e8c")
+		Effect.STAMINA: return Color("#a9e5a1")
+		Effect.SPEED: return Color("#ffce76")
+		Effect.SHIELD: return Color("#c7b1fa")
+	return Color.WHITE
 
 func restriction(target: Node) -> String:
 	if not is_instance_valid(target) or not target.is_alive():

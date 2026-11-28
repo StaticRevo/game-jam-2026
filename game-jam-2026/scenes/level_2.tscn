@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dirravn31ou33"]
 
+[ext_resource type="PackedScene" path="res://scenes/backgrounds/level_2_dark_forest_parallax.tscn" id="swamp_parallax"]
+
 [ext_resource type="Script" path="res://scripts/story/level_2_choices.gd" id="story_choices"]
 
 [ext_resource type="Texture2D" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
@@ -102,188 +104,10 @@ progression_milestones = Dictionary[StringName, String]({
 &"boardwalk_open": "Boardwalk opened"
 })
 
+[node name="ForestParallax" parent="." instance=ExtResource("swamp_parallax")]
+
 [node name="Scenery" type="Node2D" parent="." unique_id=1100228706]
 z_index = -2
-
-[node name="Sky" type="Polygon2D" parent="Scenery" unique_id=176708551]
-position = Vector2(925, 240)
-color = Color(0.08, 0.13, 0.19, 1)
-polygon = PackedVector2Array(-1500, -425, 1500, -425, 1500, 425, -1500, 425)
-
-[node name="Trunk0" type="Polygon2D" parent="Scenery" unique_id=1768888338]
-position = Vector2(-25, 230)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-8.5, -202.5, 8.5, -202.5, 8.5, 202.5, -8.5, 202.5)
-
-[node name="Crown0" type="Polygon2D" parent="Scenery" unique_id=837050429]
-position = Vector2(-25, 100)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk1" type="Polygon2D" parent="Scenery" unique_id=475076051]
-position = Vector2(53, 230)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-12.5, -202.5, 12.5, -202.5, 12.5, 202.5, -12.5, 202.5)
-
-[node name="Crown1" type="Polygon2D" parent="Scenery" unique_id=254951065]
-position = Vector2(53, 100)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk2" type="Polygon2D" parent="Scenery" unique_id=1937940733]
-position = Vector2(131, 230)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-16.5, -202.5, 16.5, -202.5, 16.5, 202.5, -16.5, 202.5)
-
-[node name="Crown2" type="Polygon2D" parent="Scenery" unique_id=2076612397]
-position = Vector2(131, 100)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk3" type="Polygon2D" parent="Scenery" unique_id=141955065]
-position = Vector2(209, 230)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-8.5, -202.5, 8.5, -202.5, 8.5, 202.5, -8.5, 202.5)
-
-[node name="Crown3" type="Polygon2D" parent="Scenery" unique_id=1221317935]
-position = Vector2(209, 100)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk4" type="Polygon2D" parent="Scenery" unique_id=666648509]
-position = Vector2(287, 230)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-12.5, -202.5, 12.5, -202.5, 12.5, 202.5, -12.5, 202.5)
-
-[node name="Crown4" type="Polygon2D" parent="Scenery" unique_id=583586387]
-position = Vector2(287, 100)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk5" type="Polygon2D" parent="Scenery" unique_id=878919113]
-position = Vector2(365, 230)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-16.5, -202.5, 16.5, -202.5, 16.5, 202.5, -16.5, 202.5)
-
-[node name="Crown5" type="Polygon2D" parent="Scenery" unique_id=892010814]
-position = Vector2(365, 100)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk6" type="Polygon2D" parent="Scenery" unique_id=186354243]
-position = Vector2(443, 230)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-8.5, -202.5, 8.5, -202.5, 8.5, 202.5, -8.5, 202.5)
-
-[node name="Crown6" type="Polygon2D" parent="Scenery" unique_id=2011340626]
-position = Vector2(443, 100)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk7" type="Polygon2D" parent="Scenery" unique_id=1334047116]
-position = Vector2(521, 230)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-12.5, -202.5, 12.5, -202.5, 12.5, 202.5, -12.5, 202.5)
-
-[node name="Crown7" type="Polygon2D" parent="Scenery" unique_id=186852888]
-position = Vector2(521, 100)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk8" type="Polygon2D" parent="Scenery" unique_id=828528800]
-position = Vector2(599, 230)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-16.5, -202.5, 16.5, -202.5, 16.5, 202.5, -16.5, 202.5)
-
-[node name="Crown8" type="Polygon2D" parent="Scenery" unique_id=1928179202]
-position = Vector2(599, 100)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk9" type="Polygon2D" parent="Scenery" unique_id=2108944492]
-position = Vector2(677, 230)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-8.5, -202.5, 8.5, -202.5, 8.5, 202.5, -8.5, 202.5)
-
-[node name="Crown9" type="Polygon2D" parent="Scenery" unique_id=1925956574]
-position = Vector2(677, 100)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk10" type="Polygon2D" parent="Scenery" unique_id=483430872]
-position = Vector2(755, 230)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-12.5, -202.5, 12.5, -202.5, 12.5, 202.5, -12.5, 202.5)
-
-[node name="Crown10" type="Polygon2D" parent="Scenery" unique_id=1785701566]
-position = Vector2(755, 100)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk11" type="Polygon2D" parent="Scenery" unique_id=1459977677]
-position = Vector2(833, 230)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-16.5, -202.5, 16.5, -202.5, 16.5, 202.5, -16.5, 202.5)
-
-[node name="Crown11" type="Polygon2D" parent="Scenery" unique_id=1702288426]
-position = Vector2(833, 100)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk12" type="Polygon2D" parent="Scenery" unique_id=328393774]
-position = Vector2(911, 230)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-8.5, -202.5, 8.5, -202.5, 8.5, 202.5, -8.5, 202.5)
-
-[node name="Crown12" type="Polygon2D" parent="Scenery" unique_id=103501289]
-position = Vector2(911, 100)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk13" type="Polygon2D" parent="Scenery" unique_id=350426095]
-position = Vector2(989, 230)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-12.5, -202.5, 12.5, -202.5, 12.5, 202.5, -12.5, 202.5)
-
-[node name="Crown13" type="Polygon2D" parent="Scenery" unique_id=1647942568]
-position = Vector2(989, 100)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk14" type="Polygon2D" parent="Scenery" unique_id=85967707]
-position = Vector2(1067, 230)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-16.5, -202.5, 16.5, -202.5, 16.5, 202.5, -16.5, 202.5)
-
-[node name="Crown14" type="Polygon2D" parent="Scenery" unique_id=1372464337]
-position = Vector2(1067, 100)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk15" type="Polygon2D" parent="Scenery" unique_id=1994296786]
-position = Vector2(1145, 230)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-8.5, -202.5, 8.5, -202.5, 8.5, 202.5, -8.5, 202.5)
-
-[node name="Crown15" type="Polygon2D" parent="Scenery" unique_id=1831702894]
-position = Vector2(1145, 100)
-color = Color(0.1, 0.19, 0.23, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Trunk16" type="Polygon2D" parent="Scenery" unique_id=285504388]
-position = Vector2(1223, 230)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-12.5, -202.5, 12.5, -202.5, 12.5, 202.5, -12.5, 202.5)
-
-[node name="Crown16" type="Polygon2D" parent="Scenery" unique_id=1898888945]
-position = Vector2(1223, 100)
-color = Color(0.11, 0.23, 0.25, 1)
-polygon = PackedVector2Array(-70, 80, -35, 38, -54, 42, 0, -80, 55, 42, 34, 39, 72, 80)
-
-[node name="Water" type="Polygon2D" parent="Scenery" unique_id=414277843]
-position = Vector2(710, 473)
-color = Color(0.13, 0.32, 0.36, 1)
-polygon = PackedVector2Array(-122.5, -57, 122.5, -57, 122.5, 57, -122.5, 57)
 
 [node name="Ripple0" type="Polygon2D" parent="Scenery" unique_id=1077242789]
 position = Vector2(611, 437)
@@ -1395,12 +1219,12 @@ position = Vector2(94, 418)
 
 [node name="Patrol1" parent="Encounter" unique_id=1882338750 instance=ExtResource("campaign_slime_green")]
 position = Vector2(417, 418)
-patrol_distance = 24.0
+patrol_distance = 48.0
 detect_inactive = false
 
 [node name="Patrol2" parent="Encounter" unique_id=1509873745 instance=ExtResource("campaign_slime_purple")]
 position = Vector2(1134, 418)
-patrol_distance = 24.0
+patrol_distance = 48.0
 detect_inactive = false
 
 [node name="Beam" type="Line2D" parent="Sluice"]
@@ -1543,12 +1367,12 @@ polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 [node name="RuinsGuard1" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
 position = Vector2(897, 418)
 detect_inactive = false
-patrol_distance = 18.0
+patrol_distance = 42.0
 
 [node name="RuinsGuard2" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
 position = Vector2(1660, 418)
 detect_inactive = false
-patrol_distance = 18.0
+patrol_distance = 42.0
 
 [node name="ShallowPool0" type="Area2D" parent="Platforming"]
 position = Vector2(398.0, 418)

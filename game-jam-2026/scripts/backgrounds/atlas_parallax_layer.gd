@@ -18,7 +18,7 @@ func layout(viewport_size: Vector2, pixel_scale: float, offset: Vector2) -> void
 	# Snap the strip width once so adjacent copies always share the same pixel boundary.
 	_tile_width = ceilf(first.texture.get_width() * pixel_scale)
 	var strip_scale := _tile_width / first.texture.get_width() if repeat_horizontally else pixel_scale
-	_base = Vector2(0.0, viewport_size.y - 268.0 * pixel_scale) + placement_offset + offset
+	_base = Vector2(0.0, viewport_size.y - first.texture.get_height() * pixel_scale) + placement_offset + offset
 	var count := ceili(viewport_size.x / _tile_width) + 2 if repeat_horizontally and not use_world_anchor else 1
 	while _tiles.size() < count:
 		var tile := Sprite2D.new()
