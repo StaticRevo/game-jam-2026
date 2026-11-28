@@ -1,4 +1,4 @@
-﻿extends Area2D
+extends Area2D
 
 signal shop_requested
 var elapsed := 0.0
@@ -8,7 +8,7 @@ func _process(delta: float) -> void:
 	$Cat.frame = floori(elapsed * 6) % $Cat.hframes
 
 func interaction_hint() -> String:
-	return "Trade with Clover"
+	return "Shop"
 
 func can_interact(actor: Node2D) -> bool:
 	return actor == get_parent().get("active") and get_parent().can_shop()

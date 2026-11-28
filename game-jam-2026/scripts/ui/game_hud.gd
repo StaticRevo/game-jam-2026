@@ -110,11 +110,9 @@ func update_status(ginger: PlayableCharacter, human: PlayableCharacter, active: 
 	var use_key := settings.key_label(&"interact")
 	var switch_key := settings.key_label(&"switch_character")
 	var pause_key := settings.key_label(&"pause_game")
-	$Screen/Guide/Rows/Controls.text = "A / D  Move     Space  Jump     Shift  Boost     %s  Switch     %s  Interact     LMB  Attack     G  Drop     %s  Pause     Tab  Stats     R  Restart" % [switch_key, use_key, pause_key]
-	var target := active.get_interaction_target()
-	if target != null:
-		var action: String = target.interaction_hint() if target.has_method(&"interaction_hint") else "Interact"
-		hint.text = "[%s]  %s" % [use_key, action]
+	$Screen/Guide/Rows/Controls.text = "A / D  Move     Space  Jump     Shift  Boost     %s  Switch     %s  Interact     LMB  Attack     G  Drop     F  Use item     %s  Pause     Tab  Stats     R  Restart" % [switch_key, use_key, pause_key]
+	if active.get_interaction_target() != null:
+		hint.text = ""
 	elif human_active:
 		hint.text = "Walk into the crate to push it. Look for the lever and the supply pickup."
 	else:

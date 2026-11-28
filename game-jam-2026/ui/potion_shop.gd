@@ -3,10 +3,13 @@ extends ColorRect
 signal closed
 
 const Actor = preload("res://scripts/characters/playable_character.gd")
-const PRICES := {"Health": 3, "Speed": 2, "Shield": 4, "Berries": 1}
-const DETAILS := {"Health": "Restore 40 HP", "Speed": "Run 50% faster for 10s", "Shield": "Block enemy damage for 8s", "Berries": "Restore 30 stamina"}
-const SHEET = preload("res://assets/sprites/32x32.png")
-const TILES := {"Health": Vector2i(5,31), "Speed": Vector2i(8,31), "Shield": Vector2i(9,31), "Berries": Vector2i(3,27)}
+const Consumable = preload("res://scripts/items/consumable_data.gd")
+var catalog := Consumable.catalog()
+var feedback := Label.new()
+var feedback_tween: Tween
+var _sound := AudioStreamPlayer.new()
+const BUY_SOUND = preload("res://assets/sounds/coin.wav")
+const USE_SOUND = preload("res://assets/sounds/power_up.wav")
 var wallet: Actor
 var drinker: Actor
 var balance := Label.new()
@@ -20,10 +23,12 @@ const ACCENTS := {"Health": "#ed997b", "Speed": "#edc46f", "Shield": "#bda9e6", 
 var panel := PanelContainer.new()
 
 func _ready() -> void:
+	_sound.volume_db = -14.0
+	add_child(_sound)
 	color = Color("#10171ce0")
 	add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.add_theme_stylebox_override("panel", _box("#182d30", "#9ab898", 12, 1))
+	panel.add_theme_stylebox_override("panel", _box("#32251d", "#a47c57", 12, 2))
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)
 	panel.add_child(column)
@@ -54,8 +59,12 @@ func _ready() -> void:
 	cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cards.add_theme_constant_override("separation", 6)
 	scroll.add_child(cards)
-	for kind: String in PRICES:
+	for kind: String in catalog:
 		_add_item(cards, kind)
+	feedback.add_theme_font_size_override(&"font_size", 8)
+	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	feedback.custom_minimum_size.y = 18
+	column.add_child(feedback)
 	var back := _button(column, "Back to game", func(): closed.emit())
 	back.grab_focus()
 	resized.connect(_fit)
@@ -101,7 +110,7 @@ func _label(caption: String, pixels: int, tint: String) -> Label:
 
 func _add_item(cards: VBoxContainer, kind: String) -> void:
 	var card := PanelContainer.new()
-	var style := _box("#253c3f", ACCENTS[kind], 7, 0)
+	var style := _box("#453227", ACCENTS[kind], 7, 0)
 	style.border_width_left = 3
 	card.add_theme_stylebox_override("panel", style)
 	cards.add_child(card)
@@ -110,24 +119,31 @@ func _add_item(cards: VBoxContainer, kind: String) -> void:
 	var info := HBoxContainer.new()
 	info.add_theme_constant_override("separation", 8)
 	body.add_child(info)
-	info.add_child(_icon(SHEET, Rect2(Vector2(TILES[kind]) * 32, Vector2(32,32)), 32))
+	var data: Consumable = catalog[kind]
+	var item_icon := TextureRect.new()
+	item_icon.texture = data.texture
+	item_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	item_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	item_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	item_icon.custom_minimum_size = Vector2(32, 32)
+	info.add_child(item_icon)
 	var copy := VBoxContainer.new()
 	copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_child(copy)
 	var name_line := HBoxContainer.new()
 	copy.add_child(name_line)
-	var item_name := "Trail berries" if kind == "Berries" else "%s potion" % kind
+	var item_name := data.item_label()
 	var title := _label(item_name, 16, "#fff1d8")
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_line.add_child(title)
 	stock[kind] = _label("", 12, "#c4d8c9")
 	name_line.add_child(stock[kind])
-	var detail := _label(DETAILS[kind], 13, "#d0ddd5")
+	var detail := _label(data.effect_text(), 13, "#d0ddd5")
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	copy.add_child(detail)
 	var actions := HBoxContainer.new()
 	body.add_child(actions)
-	var price := int(PRICES[kind])
+	var price := data.price
 	var cost := "%d coin" % price if price == 1 else "%d coins" % price
 	buy_buttons[kind] = _button(actions, "Buy · " + cost, _buy.bind(kind))
 	use_buttons[kind] = _button(actions, "Eat" if kind == "Berries" else "Drink", _drink.bind(kind))
@@ -137,45 +153,49 @@ func _button(row: Container, caption: String, action: Callable) -> Button:
 	button.text = caption
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.add_theme_font_size_override("font_size", 13)
-	button.add_theme_stylebox_override("normal", _box("#365650", "#658b73", 5, 1))
-	button.add_theme_stylebox_override("hover", _box("#48695b", "#dbbf83", 5, 1))
-	button.add_theme_stylebox_override("pressed", _box("#29453c", "#dbbf83", 5, 1))
-	button.add_theme_stylebox_override("disabled", _box("#293837", "#43534d", 5, 1))
+	button.add_theme_stylebox_override("normal", _box("#5a412e", "#8c6b4c", 5, 1))
+	button.add_theme_stylebox_override("hover", _box("#6d5034", "#dbbf83", 5, 1))
+	button.add_theme_stylebox_override("pressed", _box("#3e2a20", "#dbbf83", 5, 1))
+	button.add_theme_stylebox_override("disabled", _box("#342b24", "#5c5047", 5, 1))
 	row.add_child(button)
 	button.pressed.connect(action)
 	return button
 
 func _refresh() -> void:
 	balance.text = "%d coins" % wallet.coins
-	for kind: String in PRICES:
-		stock[kind].text = "Owned %d" % wallet.potions[kind]
-		buy_buttons[kind].disabled = wallet.coins < PRICES[kind]
-		use_buttons[kind].disabled = not _can_drink(kind)
-
+	for kind: String in catalog:
+		var data: Consumable = catalog[kind]
+		var owned := wallet.inventory.count(String(data.item_id))
+		stock[kind].text = "Owned %d" % owned
+		use_buttons[kind].disabled = owned == 0
 
 func _buy(kind: String) -> void:
-	if wallet.coins >= PRICES[kind]:
-		wallet.coins -= PRICES[kind]
-		wallet.potions[kind] += 1
+	var data: Consumable = catalog[kind]
+	var failure := wallet.buy_consumable(data)
+	if failure.is_empty():
+		_play_feedback(BUY_SOUND)
+	_message(data.item_label() + " purchased" if failure.is_empty() else failure, failure.is_empty())
 	_refresh()
-
-func _can_drink(kind: String) -> bool:
-	if wallet.potions[kind] <= 0 or not drinker.is_alive():
-		return false
-	match kind:
-		"Berries": return drinker.stamina < drinker.max_stamina
-		"Health": return drinker.health < drinker.max_health
-		"Speed": return drinker.speed_potion_time <= 0
-		"Shield": return drinker.shield_potion_time <= 0
-	return false
 
 func _drink(kind: String) -> void:
-	if not _can_drink(kind):
-		return
-	wallet.potions[kind] -= 1
-	match kind:
-		"Berries": drinker.stamina = minf(drinker.max_stamina, drinker.stamina + 30)
-		"Health": drinker.change_health(40)
-		"Speed": drinker.speed_potion_time = 10
-		"Shield": drinker.shield_potion_time = 8
+	var data: Consumable = catalog[kind]
+	var result := wallet.use_consumable(data, drinker)
+	var success := not result.has("error")
+	if success:
+		_play_feedback(USE_SOUND)
+	_message("%s consumed  %s" % [data.item_label(), result.get("effect", "")] if success else result.error, success)
 	_refresh()
+
+func _play_feedback(stream: AudioStream) -> void:
+	if not _sound.playing:
+		_sound.stream = stream
+		_sound.play()
+
+func _message(message: String, success: bool) -> void:
+	if feedback_tween != null:
+		feedback_tween.kill()
+	feedback.text = message
+	feedback.modulate = Color("#b5e6a1") if success else Color("#f2a39b")
+	feedback_tween = create_tween()
+	feedback_tween.tween_interval(1.6)
+	feedback_tween.tween_property(feedback, "modulate:a", 0.0, 0.24)

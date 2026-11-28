@@ -54,7 +54,7 @@ func setup_campaign() -> void:
 	if scene_file_path == entry.get("scene", ""):
 		$Characters/Human.inventory.assign(entry.items)
 		$Characters/Human.coins = entry.get("coins", 0)
-		$Characters/Human.potions.merge(entry.get("potions", {}), true)
+		$Characters/Human.inventory_data = entry.get("item_data", {}).duplicate()
 	elif get_tree().has_meta(ENTRY_BAG):
 		get_tree().remove_meta(ENTRY_BAG)
 
@@ -62,7 +62,7 @@ func restart_level() -> void:
 	get_tree().reload_current_scene()
 
 func continue_campaign(next_scene: String) -> void:
-	get_tree().set_meta(ENTRY_BAG, {"scene": next_scene, "items": $Characters/Human.inventory.duplicate(), "coins": $Characters/Human.coins, "potions": $Characters/Human.potions.duplicate()})
+	get_tree().set_meta(ENTRY_BAG, {"scene": next_scene, "items": $Characters/Human.inventory.duplicate(), "coins": $Characters/Human.coins, "item_data": $Characters/Human.inventory_data.duplicate()})
 	get_tree().change_scene_to_file(next_scene)
 
 func _toggle_controls(expanded: bool) -> void:
@@ -101,7 +101,7 @@ func refresh_controls() -> void:
 	var caption: String = get("reaction_caption")
 	_update_hud_presentation(caption)
 
-	$HUD/Card/Rows/Controls.text = "A/D Move   Space Jump   %s Switch   %s Interact   %s Pause   R Restart   Click Attack   G Drop   T Rewind   %s Boost" % [
+	$HUD/Card/Rows/Controls.text = "A/D Move   Space Jump   %s Switch   %s Interact   %s Pause   R Restart   Click Attack   G Drop   F Use item   T Rewind   %s Boost" % [
 		settings.key_label(&"switch_character"), settings.key_label(&"interact"),
 		settings.key_label(&"pause_game"), InputMap.action_get_events("speed_boost")[0].as_text()]
 
@@ -147,11 +147,20 @@ func can_shop() -> bool:
 func near_supply(actor: CharacterBody2D) -> bool:
 	return $Supply.can_interact(actor) and actor.position.distance_to($Supply.position) <= 30.0
 
-func campaign_objective(actor: CharacterBody2D, objective: String) -> String:
-	if actor.get_interaction_target() != null:
-		return "%s  %s" % [settings.key_label(&"interact"), actor.get_interaction_target().interaction_hint()]
+func campaign_interaction_prompt(actor: CharacterBody2D) -> Dictionary:
+	if not can_shop():
+		return {}
+	var target = actor.get_interaction_target()
+	if target != null:
+		return {"target": target}
 	if near_supply(actor):
-		return "%s  Pick up %s" % [settings.key_label(&"interact"), $Supply.item_name]
+		return {"target": $Supply}
+	return puzzle_interaction_prompt()
+
+func puzzle_interaction_prompt() -> Dictionary:
+	return {}
+
+func campaign_objective(_actor: CharacterBody2D, objective: String) -> String:
 	return objective
 
 

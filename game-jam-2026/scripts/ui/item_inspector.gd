@@ -4,7 +4,11 @@ const ItemData = preload("res://scripts/items/item_data.gd")
 const WeaponData = preload("res://scripts/combat/weapon_data.gd")
 const Rewind = preload("res://scripts/rewind/rewind_manager.gd")
 const COIN_SOUND = preload("res://assets/sounds/coin.wav")
-const STAT_NAMES := {"damage": "Damage", "speed": "Attacks/sec", "cooldown": "Cooldown (s)", "range": "Range (px)", "dps": "DPS", "knockback": "Knockback"}
+const Consumable = preload("res://scripts/items/consumable_data.gd")
+const Prompt = preload("res://scripts/ui/interaction_prompt.gd")
+const USE_SOUND = preload("res://assets/sounds/power_up.wav")
+const STAT_NAMES := {"damage": "Damage", "speed": "Attacks/sec"}
+var _prompt := Prompt.new()
 
 var hotbar: Control
 var _panel := PanelContainer.new()
@@ -27,6 +31,7 @@ func _ready() -> void:
 	add_to_group(&"item_inspector")
 	_pickup_audio.volume_db = -14.0
 	add_child(_pickup_audio)
+	add_child(_prompt)
 	add_child(_panel)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.modulate.a = 0.0
@@ -97,12 +102,21 @@ func _process(delta: float) -> void:
 	_last_actor = actor
 	var nearest: Node2D
 	var best_distance := 21.0 * 21.0
-	var target = human.get_interaction_target() if allowed and actor == human else null
+	var target: Node2D
+	var prompt_label := ""
+	if allowed:
+		var level := get_tree().current_scene
+		if level != null and level.has_method(&"campaign_interaction_prompt"):
+			var prompt: Dictionary = level.campaign_interaction_prompt(actor)
+			target = prompt.get("target")
+			prompt_label = prompt.get("label", "")
+		else:
+			target = actor.get_interaction_target()
+		if is_instance_valid(target) and prompt_label.is_empty():
+			prompt_label = target.prompt_label() if target.has_method(&"prompt_label") else (target.interaction_hint() if target.has_method(&"interaction_hint") else "Use")
+	_prompt.update_prompt(delta, target, prompt_label, allowed)
 	for visual in get_tree().get_nodes_in_group(&"ground_item_visual"):
 		visual.highlighted = allowed and target == visual.get_parent()
-		visual.prompt = ""
-		if visual.highlighted:
-			visual.prompt = "[%s] %s" % [_interaction_key(), visual.get_parent().interaction_hint()]
 		if allowed and visual.is_visible_in_tree():
 			var screen := visual.sprite.get_global_transform_with_canvas().origin as Vector2
 			var distance := mouse.distance_squared_to(screen)
@@ -136,6 +150,8 @@ func _process(delta: float) -> void:
 		var min_y := minf(82.0, maxf(8.0, viewport.y - _panel.size.y - 86.0))
 		var max_position := (viewport - _panel.size - Vector2(8, 8)).max(Vector2(8, min_y))
 		_panel.position = pos.clamp(Vector2(8, min_y), max_position)
+		if _prompt.visible and Rect2(_panel.position, _panel.size).intersects(_prompt.get_global_rect()):
+			_panel.position.y = clampf(_prompt.position.y - _panel.size.y - 6.0, min_y, max_position.y)
 		var hud := hotbar.get_parent()
 		while hud != null and not hud is CanvasLayer:
 			hud = hud.get_parent()
@@ -161,24 +177,24 @@ func _present(data: ItemData, human: Node, equipped: bool, ground: bool, in_rang
 	var tint := data.color() if data != null else ItemData.COLORS[0]
 	var text := "[b][color=#%s]%s[/color][/b]\n" % [tint.to_html(false), name_text]
 	if data != null:
-		text += "%s  |  %s%s\n" % [data.rarity_label(), data.category, "  |  Equipped" if equipped else ""]
+		text += data.rarity_label() + ("  |  Equipped" if equipped else "") + "\n"
 	elif data == null:
 		text += "Melee  |  Empty hand\n"
 	if data is WeaponData or (data == null and human != null):
 		var stats: Dictionary = data.combat_stats() if data is WeaponData else _baseline(human, true)
 		var baseline := _baseline(human, false) if ground and human != null else {}
-		if not baseline.is_empty():
-			var weapon = human.combat.equipped_weapon
-			text += "[color=#a8aebf]vs %s[/color]\n" % (weapon.data.item_label() if is_instance_valid(weapon) else "Unarmed")
 		for key in STAT_NAMES:
 			var value: float = stats[key]
 			text += "%s: %.2f" % [STAT_NAMES[key], value]
 			if not baseline.is_empty():
 				var difference: float = value - baseline[key]
 				if absf(difference) > 0.005:
-					var better := difference < 0.0 if key == "cooldown" else difference > 0.0
-					text += " [color=%s](%+.2f)[/color]" % ["#8cdb8a" if better else "#ff9f9c", difference]
+					text += " [color=%s]%+.2f[/color]" % ["#8cdb8a" if difference > 0.0 else "#ff9f9c", difference]
 			text += "\n"
+	if data is Consumable:
+		text += data.effect_text() + "\n"
+		if not ground and _last_actor == human:
+			text += "[F] Use selected slot\n"
 	if data != null:
 		if not data.description.is_empty():
 			text += "\n" + data.description + "\n"
@@ -187,8 +203,8 @@ func _present(data: ItemData, human: Node, equipped: bool, ground: bool, in_rang
 	if ground:
 		if _last_actor != human:
 			text += "\nHuman only"
-		elif in_range:
-			text += "\n[%s] Pick up" % _interaction_key()
+		elif in_range and not _prompt.visible:
+			text += "\n[%s] Pick up" % Prompt.interaction_key()
 	var key_text := text
 	if key_text != _current_key:
 		_current_key = key_text
@@ -208,23 +224,20 @@ func _baseline(human: Node, unarmed: bool) -> Dictionary:
 		return combat.equipped_weapon.data.combat_stats()
 	return WeaponData.attack_stats(combat.unarmed_damage, combat.unarmed_cooldown, combat.unarmed_duration, combat.unarmed_range, combat.unarmed_knockback)
 
-func _interaction_key() -> String:
-	for event in InputMap.action_get_events(&"interact"):
-		if event is InputEventKey:
-			return OS.get_keycode_string(event.keycode if event.keycode != KEY_NONE else event.physical_keycode)
-	return "E"
-
 func show_pickup(data: ItemData, success: bool, _screen_position: Vector2) -> void:
+	show_item_notice(data, data.item_label() + (" equipped" if data is WeaponData else " collected") if success else "Inventory full", success)
+
+func show_item_notice(data: ItemData, message: String, success: bool, consumed := false) -> void:
 	if not _can_show():
 		return
 	if _notice_tween != null:
 		_notice_tween.kill()
-	if success:
-		_pickup_audio.stream = data.pickup_sound if data.pickup_sound != null else COIN_SOUND
+	if success and not _pickup_audio.playing:
+		_pickup_audio.stream = USE_SOUND if consumed else (data.pickup_sound if data.pickup_sound != null else COIN_SOUND)
 		_pickup_audio.pitch_scale = 1.0 + data.rarity * 0.06
 		_pickup_audio.play()
 	_notice_icon.texture = data.texture
-	_notice_label.text = "%s  /  %s" % [data.item_label(), data.rarity_label()] if success else "Inventory full"
+	_notice_label.text = message
 	_notice_label.add_theme_color_override(&"font_color", data.color() if success else Color("#ff9f9c"))
 	(_notice.get_theme_stylebox(&"panel") as StyleBoxFlat).border_color = data.color()
 	_notice.reset_size()

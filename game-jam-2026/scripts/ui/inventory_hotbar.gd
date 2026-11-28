@@ -3,6 +3,7 @@ extends VBoxContainer
 const SLOT_COUNT := 9
 const ItemData = preload("res://scripts/items/item_data.gd")
 const Rewind = preload("res://scripts/rewind/rewind_manager.gd")
+const Consumable = preload("res://scripts/items/consumable_data.gd")
 const Inspector = preload("res://scripts/ui/item_inspector.gd")
 
 var _slots: Array[PanelContainer] = []
@@ -15,6 +16,11 @@ var hovered_slot := -1
 var _normal := StyleBoxFlat.new()
 var _selected := StyleBoxFlat.new()
 var _items: Array[Dictionary] = []
+var _shortcuts: Array[Label] = []
+var _previous_items: Array[Dictionary] = []
+var _pending_highlights: Dictionary = {}
+var _slot_pulses: Dictionary = {}
+var _inspector: Inspector
 var _actor: Node
 var gameplay_visible := true:
 	set(value):
@@ -26,17 +32,17 @@ var gameplay_visible := true:
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
-	var inspector := Inspector.new()
-	inspector.hotbar = self
-	add_child(inspector)
-	_normal.bg_color = Color(0.12, 0.15, 0.19)
-	_normal.border_color = Color(0.32, 0.38, 0.45)
+	_inspector = Inspector.new()
+	_inspector.hotbar = self
+	add_child(_inspector)
+	_normal.bg_color = Color("#241a17")
+	_normal.border_color = Color("#594433")
 	_normal.set_border_width_all(2)
 	_selected = _normal.duplicate()
 	_selected.border_color = Color(0.92, 0.75, 0.42)
 	for index in SLOT_COUNT:
 		var slot := PanelContainer.new()
-		slot.custom_minimum_size = Vector2(30, 30)
+		slot.custom_minimum_size = Vector2(32, 32)
 		slot.mouse_filter = Control.MOUSE_FILTER_STOP
 		slot.mouse_entered.connect(func() -> void: hovered_slot = index)
 		slot.mouse_exited.connect(func() -> void:
@@ -45,11 +51,16 @@ func _ready() -> void:
 		)
 		_row.add_child(slot)
 		_slots.append(slot)
+		var padding := MarginContainer.new()
+		padding.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for edge in ["left", "right", "top", "bottom"]:
+			padding.add_theme_constant_override("margin_" + edge, 4)
+		slot.add_child(padding)
 		var icon := TextureRect.new()
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		slot.add_child(icon)
+		padding.add_child(icon)
 		_icons.append(icon)
 		var count := Label.new()
 		count.add_theme_font_size_override(&"font_size", 8)
@@ -58,6 +69,15 @@ func _ready() -> void:
 		count.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		slot.add_child(count)
 		_counts.append(count)
+		var shortcut := Label.new()
+		shortcut.text = str(index + 1)
+		shortcut.add_theme_font_size_override(&"font_size", 8)
+		shortcut.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		shortcut.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		shortcut.add_theme_color_override(&"font_outline_color", Color("#20130e"))
+		shortcut.add_theme_constant_override(&"outline_size", 3)
+		slot.add_child(shortcut)
+		_shortcuts.append(shortcut)
 
 func _process(_delta: float) -> void:
 	_actor = null
@@ -92,11 +112,28 @@ func _process(_delta: float) -> void:
 		_slots[index].add_theme_stylebox_override(&"panel", _slot_style(item.get("data"), index == selected, index == hovered_slot))
 		_update_icon(index, item.get("icon"))
 		var quantity: int = item.get("quantity", 0)
-		_counts[index].text = "%d  x%d" % [index + 1, quantity] if quantity > 1 else ("1 •" if index == 0 and not item.is_empty() else str(index + 1))
+		_counts[index].text = str(quantity) if quantity > 0 else ("E" if index == 0 and not item.is_empty() else "")
+		var previous := _previous_items[index] if index < _previous_items.size() else {}
+		if not item.is_empty() and (item.get("data") != previous.get("data") or quantity > int(previous.get("quantity", 0))):
+			_pending_highlights[index] = true
+		if Rewind.blocks_events(self):
+			_pending_highlights.clear()
+		elif not get_tree().paused and _pending_highlights.erase(index):
+			_pulse_slot(index)
+	_previous_items = _items.duplicate(true)
 	var highlighted := _items[selected] if selected < _items.size() else {}
 	var caption: String = highlighted.get("name", "Empty hand" if selected == 0 else "Empty slot")
 	var amount: int = highlighted.get("quantity", 0)
 	_detail.text = caption + ("  x%d" % amount if amount > 1 else "")
+
+func _pulse_slot(index: int) -> void:
+	if _slot_pulses.has(index):
+		_slot_pulses[index].kill()
+	var slot := _slots[index]
+	slot.modulate = Color(1.45, 1.22, 0.8)
+	var pulse := create_tween()
+	pulse.tween_property(slot, "modulate", Color.WHITE, 0.45)
+	_slot_pulses[index] = pulse
 
 func _update_icon(index: int, texture: Texture2D) -> void:
 	var icon := _icons[index]
@@ -129,6 +166,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not gameplay_visible or not is_visible_in_tree() or not is_instance_valid(_actor) or not _actor.is_alive() or not _actor.is_active or get_tree().paused or not event is InputEventKey or not event.pressed or event.echo:
 		return
 	var key: int = event.keycode if event.keycode != KEY_NONE else event.physical_keycode
-	if key >= KEY_1 and key <= KEY_9:
+	if key == KEY_F:
+		var slot: int = _actor.selected_inventory_slot
+		if slot < _items.size() and _items[slot].get("data") is Consumable:
+			var data: Consumable = _items[slot].data
+			var result: Dictionary = _actor.use_consumable(data, _actor)
+			var success := not result.has("error")
+			_inspector.show_item_notice(data, "%s  %s" % [data.item_label(), result.get("effect", "")] if success else result.error, success, true)
+		get_viewport().set_input_as_handled()
+	elif key >= KEY_1 and key <= KEY_9:
 		_actor.selected_inventory_slot = key - KEY_1
 		get_viewport().set_input_as_handled()

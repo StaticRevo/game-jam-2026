@@ -29,7 +29,6 @@ var boost_time_remaining: float = 0.0
 @onready var sprite_rest_position: Vector2 = $AnimatedSprite2D.position
 
 var coins := 0
-var potions := {"Health": 0, "Speed": 0, "Shield": 0, "Berries": 0}
 var speed_potion_time := 0.0
 var shield_potion_time := 0.0
 
@@ -52,7 +51,7 @@ func _ready() -> void:
 			peer.add_collision_exception_with(self)
 
 func rewind_properties() -> Array:
-	return [&"is_active", &"boost_time_remaining", &"health", &"stamina", &"inventory", &"inventory_data", &"selected_inventory_slot", &"grounded"]
+	return [&"is_active", &"boost_time_remaining", &"health", &"stamina", &"inventory", &"inventory_data", &"coins", &"speed_potion_time", &"shield_potion_time", &"selected_inventory_slot", &"grounded"]
 
 func capture_rewind_state() -> Array:
 	return interaction_motion.capture()
@@ -233,3 +232,26 @@ func remove_inventory_item(item_name: String) -> bool:
 		return false
 	inventory.remove_at(index)
 	return true
+
+func buy_consumable(data: Resource) -> String:
+	if _dead or not is_in_group(&"human") or Rewind.blocks_events(self):
+		return "Purchase unavailable"
+	if coins < data.price:
+		return "Not enough coins"
+	if not add_inventory_item(data.item_label(), data):
+		return "Inventory full"
+	coins -= data.price
+	return ""
+
+func use_consumable(data: Resource, recipient: Node) -> Dictionary:
+	if _dead or not is_in_group(&"human") or Rewind.blocks_events(self):
+		return {"error": "Item unavailable"}
+	var key := String(data.item_id)
+	if not inventory.has(key):
+		return {"error": "None in inventory"}
+	var error: String = data.restriction(recipient)
+	if not error.is_empty():
+		return {"error": error}
+	if not remove_inventory_item(key):
+		return {"error": "None in inventory"}
+	return {"effect": data.apply_to(recipient)}

@@ -19,6 +19,9 @@ func _ready() -> void:
 func rewind_properties() -> Array:
 	return [&"holder"]
 
+func prompt_label() -> String:
+	return "Pick up"
+
 func interaction_hint() -> String:
 	return "Equip " + data.item_label()
 
