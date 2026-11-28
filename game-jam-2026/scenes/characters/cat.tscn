@@ -249,7 +249,7 @@ animations = [{
 "name": &"run",
 "speed": 12.0
 }, {
-"frames": [{"duration": 1.0, "texture": SubResource("attack_0")}, {"duration": 1.0, "texture": SubResource("attack_1")}, {"duration": 1.0, "texture": SubResource("attack_2")}, {"duration": 1.0, "texture": SubResource("attack_3")}, {"duration": 1.0, "texture": SubResource("attack_4")}, {"duration": 1.0, "texture": SubResource("attack_5")}, {"duration": 1.0, "texture": SubResource("attack_6")}, {"duration": 1.0, "texture": SubResource("attack_7")}],
+"frames": [{"duration": 1.15, "texture": SubResource("attack_0")}, {"duration": 0.85, "texture": SubResource("attack_1")}, {"duration": 0.8, "texture": SubResource("attack_2")}, {"duration": 0.65, "texture": SubResource("attack_3")}, {"duration": 1.05, "texture": SubResource("attack_4")}, {"duration": 0.95, "texture": SubResource("attack_5")}, {"duration": 1.0, "texture": SubResource("attack_6")}, {"duration": 1.3, "texture": SubResource("attack_7")}],
 "loop": 0,
 "name": &"attack",
 "speed": 16.0

@@ -1,5 +1,6 @@
 extends Node2D
 
+const CharacterScale = preload("res://scripts/characters/campaign_character_scale.gd")
 const CampaignActor = preload("res://scripts/characters/playable_character.gd")
 const CoinDrop = preload("res://scripts/coin_drop.gd")
 const GameMenu = preload("res://ui/game_menu.gd")
@@ -54,15 +55,7 @@ func setup_campaign() -> void:
 	add_child(_music)
 	$HUD/Card/Rows/Help.toggled.connect(_toggle_controls)
 	for actor in [$Characters/Human, $Characters/Ginger]:
-		# The puzzle coordinates use body centers. The shared character scenes use feet.
-		var half_height := 19.0 if actor == $Characters/Human else 10.0
-		var shape := RectangleShape2D.new()
-		shape.size = Vector2(16, 24) if actor == $Characters/Human else Vector2(12, 14)
-		actor.get_node("CollisionShape2D").shape = shape
-		actor.get_node("CollisionShape2D").position = Vector2(0, half_height - shape.size.y / 2.0)
-		actor.sprite.position.y += half_height
-		actor.sprite_rest_position = actor.sprite.position
-		actor.interaction_area.position.y = 0.0
+		CharacterScale.configure(actor)
 		actor.set_physics_process(false)
 		actor.died.connect(_on_campaign_death)
 		_spawn_collision[actor] = Vector2i(actor.collision_layer, actor.collision_mask)

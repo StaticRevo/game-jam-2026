@@ -251,5 +251,6 @@ uv = PackedVector2Array(0, 0, 22, 0, 20, 31, 2, 31)
 
 [node name="DisplacedGuard" parent="Encounter" parent_id_path=PackedInt32Array(1321696835) index="5" unique_id=1380773261 instance=ExtResource("guard")]
 position = Vector2(1319, 418)
+patrol_offsets = Vector2(-38, 40)
 patrol_distance = 23.0
 detect_inactive = false

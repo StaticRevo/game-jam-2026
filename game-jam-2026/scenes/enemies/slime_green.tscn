@@ -80,7 +80,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
-"speed": 11.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -156,11 +156,11 @@ animations = [{
 }],
 "loop": 1,
 "name": &"move",
-"speed": 8.0
+"speed": 7.0
 }]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(12, 11)
+size = Vector2(16, 14)
 
 [sub_resource type="CircleShape2D" id="detection"]
 radius = 72.0
@@ -171,26 +171,31 @@ collision_layer = 2
 script = ExtResource("enemy")
 movement_speed = 31.0
 patrol_distance = 64.0
-detection_radius = 92.0
+detection_radius = 96.0
 chase_speed = 53.0
 pursuit_range = 145.0
 jump_speed = 250.0
 safe_drop = 24.0
 search_duration = 1.3
 aggression = 0.32
+patrol_turn_pause = 0.24
+attack_range = 23.0
+attack_height = 26.0
+attack_cooldown = 0.75
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=600919004]
-position = Vector2(0, -12)
+position = Vector2(0, -15.6)
+scale = Vector2(1.3, 1.3)
 sprite_frames = SubResource("animations")
 animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=944957682]
-position = Vector2(0, -5.5)
+position = Vector2(0, -7)
 shape = SubResource("body")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=241760148]
-position = Vector2(0, -6)
+position = Vector2(0, -8)
 collision_layer = 0
 monitorable = false
 

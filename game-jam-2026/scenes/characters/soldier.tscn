@@ -216,7 +216,7 @@ animations = [{
 "speed": 16.0
 },
 {
-"frames": [{"duration": 1.0, "texture": SubResource("idle_1")}, {"duration": 1.0, "texture": SubResource("run_2")}, {"duration": 1.0, "texture": SubResource("run_3")}, {"duration": 1.0, "texture": SubResource("run_4")}, {"duration": 1.0, "texture": SubResource("idle_1")}],
+"frames": [{"duration": 1.2, "texture": SubResource("idle_1")}, {"duration": 0.85, "texture": SubResource("run_2")}, {"duration": 0.95, "texture": SubResource("run_3")}, {"duration": 0.45, "texture": SubResource("run_3")}, {"duration": 1.6, "texture": SubResource("idle_2")}],
 "loop": false,
 "name": &"attack_fists",
 "speed": 16.0

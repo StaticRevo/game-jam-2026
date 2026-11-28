@@ -807,16 +807,19 @@ amount = 1
 position = Vector2(94, 420)
 
 [node name="MushroomPatrol" parent="Encounter" unique_id=121733056 groups=["mushroom_spawn"] instance=ExtResource("mushroom")]
-position = Vector2(691, 418)
+position = Vector2(677, 418)
+patrol_offsets = Vector2(-13, 7)
 detect_inactive = false
 
 [node name="MushroomHouse" parent="Encounter" unique_id=227765745 groups=["mushroom_spawn"] instance=ExtResource("mushroom")]
 position = Vector2(334, 420)
+patrol_offsets = Vector2(-96, 14)
 patrol_distance = 95.848
 detect_inactive = false
 
 [node name="MushroomExit" parent="Encounter" unique_id=943278350 groups=["mushroom_spawn"] instance=ExtResource("mushroom")]
-position = Vector2(1319, 418)
+position = Vector2(1339, 418)
+patrol_offsets = Vector2(-12, 45)
 patrol_distance = 18.0
 detect_inactive = false
 

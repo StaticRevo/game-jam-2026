@@ -4,6 +4,7 @@ const HumanPose = preload("res://scripts/combat/human_weapon_pose.gd")
 const WeaponData = preload("res://scripts/combat/weapon_data.gd")
 const Rewind = preload("res://scripts/rewind/rewind_manager.gd")
 const Vision = preload("res://scripts/enemies/enemy_vision.gd")
+const PAW_SWIPE = preload("res://assets/sounds/sword_slash.mp3")
 const PUNCH = preload("res://assets/sounds/punch.mp3")
 const IMPACT = preload("res://assets/sounds/hurt.wav")
 const ENEMY_MASK := 2 | 16
@@ -94,12 +95,14 @@ func _physics_process(delta: float) -> void:
 		if is_attacking() and not started:
 			_remaining = maxf(0.0, _remaining - delta)
 			var progress := _progress()
-			if not _hit_done and progress >= _impact_progress() and not Rewind.blocks_contacts(self):
-				_hit_done = true
-				_resolve_hit()
 			if is_attacking():
 				_pose(progress)
-			else:
+			if not _hit_done and progress >= _impact_progress() and not Rewind.blocks_contacts(self):
+				_hit_done = true
+				if _profile == null:
+					_play_unarmed_contact()
+				_resolve_hit()
+			if not is_attacking():
 				_reset_pose()
 	_attack_requested = false
 	_drop_requested = false
@@ -179,11 +182,14 @@ func _begin_attack() -> void:
 		var speed := frames.get_frame_count(clip) / (frames.get_animation_speed(clip) * _duration)
 		actor.sprite.play(clip, speed)
 		actor.sprite.set_frame_and_progress(0, 0.0)
+		if _profile == null:
+			actor.sprite.pause()
 	else:
 		actor.sprite.pause()
 	_pose(0.0)
-	var sound: AudioStream = _profile.attack_sound if _profile != null else PUNCH
+	var sound: AudioStream = _profile.attack_sound if _profile != null else null
 	if sound != null:
+		swing_sound.pitch_scale = 1.0
 		swing_sound.stream = sound
 		swing_sound.play()
 
@@ -213,7 +219,15 @@ func _impact_progress() -> float:
 	if _uses_sword_clip():
 		return 0.28
 	if _profile == null:
-		return 0.50
+		var frames: SpriteFrames = actor.sprite.sprite_frames
+		var clip := _attack_clip()
+		if not frames.has_animation(clip):
+			return 0.50
+		var contact := 4 if actor.is_in_group(&"ginger") else 2
+		var before := 0.0
+		for frame in mini(contact, frames.get_frame_count(clip) - 1):
+			before += frames.get_frame_duration(clip, frame)
+		return before / _clip_weight(frames, clip)
 	match _profile.attack_animation:
 		WeaponData.AttackStyle.SHOOT:
 			return 0.60
@@ -227,9 +241,34 @@ func _impact_progress() -> float:
 func _progress() -> float:
 	return 1.0 - _remaining / _duration if _duration > 0.0 else 1.0
 
+func _clip_weight(frames: SpriteFrames, clip: StringName) -> float:
+	var total := 0.0
+	for frame in frames.get_frame_count(clip):
+		total += frames.get_frame_duration(clip, frame)
+	return total
+
+func _play_unarmed_contact() -> void:
+	var paw: bool = actor.is_in_group(&"ginger")
+	swing_sound.stream = PAW_SWIPE if paw else PUNCH
+	swing_sound.pitch_scale = 1.35 if paw else 1.0
+	swing_sound.play()
+
 func _pose(progress: float) -> void:
 	actor.sprite.flip_h = _direction < 0.0
-	if actor.sprite.sprite_frames.has_animation(_attack_clip()):
+	var frames: SpriteFrames = actor.sprite.sprite_frames
+	var clip := _attack_clip()
+	if frames.has_animation(clip):
+		if _profile == null:
+			var weight := progress * _clip_weight(frames, clip)
+			for frame in frames.get_frame_count(clip):
+				var length := frames.get_frame_duration(clip, frame)
+				if weight < length:
+					actor.sprite.set_frame_and_progress(frame, weight / length)
+					break
+				weight -= length
+			var cat: bool = actor.is_in_group(&"ginger")
+			var punch := smoothstep(0.18, 0.43, progress) * (1.0 - smoothstep(0.53, 0.88, progress))
+			actor.sprite.position = actor.sprite_rest_position + Vector2(_direction * punch * (1.6 if cat else 3.0), 0.0)
 		return
 	var lunge := sin(progress * PI)
 	var amount := 3.0
@@ -262,12 +301,13 @@ func _sync_weapon() -> void:
 	held_sprite.z_index = 1
 
 func _resolve_hit() -> void:
-	var reach := _profile.attack_range if _profile != null else unarmed_range
+	var hit_scale: float = actor.campaign_combat_scale
+	var reach := (_profile.attack_range if _profile != null else unarmed_range) * hit_scale
 	var damage := _profile.damage if _profile != null else unarmed_damage
 	var knockback := _profile.knockback if _profile != null else unarmed_knockback
 	var body: CollisionShape2D = actor.get_node("CollisionShape2D")
 	var feet := body.global_position + Vector2.DOWN * body.shape.get_rect().size.y * 0.5
-	var origin := feet + Vector2.UP * (15.0 if actor.is_in_group(&"human") else 7.0)
+	var origin := feet + Vector2.UP * (15.0 if actor.is_in_group(&"human") else 7.0) * hit_scale
 	var space := get_world_2d().direct_space_state
 	if _profile != null and _profile.weapon_type == WeaponData.WeaponType.RANGED:
 		var endpoint := origin + Vector2(_direction * reach, 0)
@@ -276,7 +316,7 @@ func _resolve_hit() -> void:
 		var excluded := _player_bodies()
 		# A narrow shot band covers short enemies without reaching the floor.
 		for offset in [-5.0, 0.0, 6.0]:
-			var lane := Vector2(0, offset)
+			var lane := Vector2(0, offset * hit_scale)
 			var query := PhysicsRayQueryParameters2D.create(origin + lane, endpoint + lane, ENEMY_MASK | 1, excluded)
 			query.collide_with_areas = true
 			query.hit_from_inside = true
@@ -292,7 +332,7 @@ func _resolve_hit() -> void:
 			_damage_enemy(closest.collider, damage, knockback, closest.position)
 	else:
 		var shape := RectangleShape2D.new()
-		shape.size = Vector2(reach, 24.0)
+		shape.size = Vector2(reach, 24.0 * hit_scale)
 		var query := PhysicsShapeQueryParameters2D.new()
 		query.shape = shape
 		query.collision_mask = ENEMY_MASK
@@ -332,7 +372,7 @@ func _draw() -> void:
 	if not is_attacking() or not _hit_done:
 		return
 	var fade := clampf((1.0 - _progress()) * 2.0, 0.0, 1.0)
-	var tint := Color(1, 0.87, 0.57, fade)
+	var tint := Color(0.94, 0.87, 1.0, fade) if actor.is_in_group(&"ginger") else Color(1, 0.87, 0.57, fade)
 	var y := -15.0 if actor.is_in_group(&"human") else -7.0
 	if _trail_end != Vector2.ZERO:
 		var start := to_local(_trail_origin)
@@ -347,8 +387,8 @@ func _draw() -> void:
 				draw_polyline(PackedVector2Array([tip - head.rotated(0.55), tip, tip - head.rotated(-0.55)]), tint)
 		else:
 			draw_line(start, end, Color(tint, tint.a * 0.55), 1.0)
-	elif (_profile != null and not _uses_sword_clip()) or actor.is_in_group(&"ginger"):
-		var range_px := _profile.attack_range if _profile != null else unarmed_range
+	elif _profile != null and not _uses_sword_clip():
+		var range_px := (_profile.attack_range if _profile != null else unarmed_range) * float(actor.campaign_combat_scale)
 		draw_polyline(PackedVector2Array([
 			Vector2(_direction * range_px * 0.55, y - 7),
 			Vector2(_direction * range_px, y - 2),

@@ -1044,12 +1044,14 @@ amount = 1
 position = Vector2(94, 418)
 
 [node name="Patrol1" parent="Encounter" unique_id=1882338750 instance=ExtResource("campaign_slime_green")]
-position = Vector2(417, 418)
+position = Vector2(461, 418)
+patrol_offsets = Vector2(-16, 55)
 patrol_distance = 48.0
 detect_inactive = false
 
 [node name="Patrol2" parent="Encounter" unique_id=1509873745 instance=ExtResource("campaign_slime_purple")]
 position = Vector2(1134, 418)
+patrol_offsets = Vector2(-57, 40)
 patrol_distance = 48.0
 detect_inactive = false
 
@@ -1192,11 +1194,13 @@ polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="RuinsGuard1" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
 position = Vector2(897, 418)
+patrol_offsets = Vector2(-9, 71)
 detect_inactive = false
 patrol_distance = 42.0
 
 [node name="RuinsGuard2" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
 position = Vector2(1660, 418)
+patrol_offsets = Vector2(-5, 24)
 detect_inactive = false
 patrol_distance = 42.0
 
