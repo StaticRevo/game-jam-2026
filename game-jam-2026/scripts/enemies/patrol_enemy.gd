@@ -39,6 +39,7 @@ const Restart = preload("res://scripts/interactables/level_restart.gd")
 @onready var detection_area: Area2D = $DetectionArea
 @onready var health: float = max_health
 
+var _engaged_target: Node2D
 var _stride := 0.0
 var _spawn_x: float
 var _patrol_direction := 1.0
@@ -68,7 +69,7 @@ func _ready() -> void:
 
 func rewind_properties() -> Array:
 	return [
-		&"_stride", &"health", &"_patrol_direction", &"_state", &"_cooldown", &"_attack_direction",
+		&"_engaged_target", &"_stride", &"health", &"_patrol_direction", &"_state", &"_cooldown", &"_attack_direction",
 		&"_attack_spent", &"_grounded", &"_restart_pending", &"_knockback_x", &"_flash_remaining", &"collision_layer",
 	]
 
@@ -113,6 +114,7 @@ func _physics_process(delta: float) -> void:
 				hide()
 		_:
 			var target := _find_target()
+			_engaged_target = target
 			if target != null:
 				direction = signf(target.global_position.x - global_position.x)
 				speed = chase_speed
@@ -158,6 +160,9 @@ func _physics_process(delta: float) -> void:
 	if patrolling and direction != 0.0 and is_on_wall():
 		_patrol_direction *= -1.0
 		_stride = 0.0
+
+func is_engaged_with(actor: Node2D) -> bool:
+	return is_alive() and _engaged_target == actor
 
 func _find_target(attacking := false) -> Node2D:
 	if detection == Detection.DISABLED or Rewind.blocks_contacts(self):

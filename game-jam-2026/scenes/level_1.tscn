@@ -13,18 +13,17 @@
 [ext_resource type="Texture2D" uid="uid://bot1qgex6srj3" path="res://assets/sprites/level_1/lever.png" id="art_lever"]
 [ext_resource type="Texture2D" uid="uid://butiumbfswf86" path="res://assets/sprites/level_1/logs.png" id="art_logs"]
 [ext_resource type="Texture2D" uid="uid://v1fsw3rn1ens" path="res://assets/sprites/level_1/mouse.png" id="art_mouse"]
-[ext_resource type="Texture2D" uid="uid://c3a8w8trb7wgw" path="res://assets/sprites/level_1/owl.png" id="art_owl"]
 [ext_resource type="Texture2D" uid="uid://b6a6wtl80xykn" path="res://assets/sprites/level_1/shelf.png" id="art_shelf"]
 [ext_resource type="PackedScene" uid="uid://d1pvqyelaaw66" path="res://scenes/characters/cat.tscn" id="campaign_cat"]
 [ext_resource type="PackedScene" uid="uid://mw3sutpmakye" path="res://scenes/rewind/rewind_manager.tscn" id="campaign_rewind"]
 [ext_resource type="PackedScene" uid="uid://co16dt04am7qk" path="res://scenes/characters/soldier.tscn" id="campaign_soldier"]
 [ext_resource type="PackedScene" path="res://scenes/weapons/sword.tscn" id="campaign_weapon"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/mushroom_mob.tscn" id="mushroom"]
 [ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 [ext_resource type="PackedScene" path="res://scenes/backgrounds/level_1_parallax_transition.tscn" id="house_parallax"]
 [ext_resource type="PackedScene" uid="uid://0gm4a3un6qjm" path="res://scenes/level_hud.tscn" id="hud"]
+[ext_resource type="PackedScene" uid="uid://b2a7yfj5a2yrs" path="res://scenes/enemies/mushroom_mob.tscn" id="mushroom"]
 [ext_resource type="Script" uid="uid://bfrkafovei485" path="res://scripts/level_platforming.gd" id="platforming_fix"]
-[ext_resource type="Script" path="res://scripts/coin_drop.gd" id="supply"]
+[ext_resource type="Script" uid="uid://hngb8bctn46m" path="res://scripts/coin_drop.gd" id="supply"]
 
 [sub_resource type="RectangleShape2D" id="Box1"]
 size = Vector2(500, 40)
@@ -80,6 +79,11 @@ size = Vector2(40, 8)
 [node name="Level1" type="Node2D" unique_id=477391387]
 texture_filter = 1
 script = ExtResource("1")
+progression_milestones = Dictionary[StringName, String]({
+&"cheese_finished": "Shelf lowered",
+&"garden_latch_open": "Garden unlocked",
+&"pot_finished": "Log bridge ready"
+})
 
 [node name="BackgroundTransition" parent="." unique_id=1470778934 instance=ExtResource("house_parallax")]
 process_mode = 3
@@ -385,8 +389,7 @@ texture = ExtResource("art_mouse")
 texture_filter = 1
 position = Vector2(468, 202)
 scale = Vector2(0.095, 0.095)
-sprite_frames = ExtResource("art_owl")
-animation = &"idle"
+animation = &""
 
 [node name="ShelfBrace" type="Sprite2D" parent="CheeseChain" unique_id=1445955504]
 position = Vector2(494, 390)
@@ -688,7 +691,6 @@ collision_mask = 3
 script = ExtResource("supply")
 amount = 1
 
-
 [node name="RewindManager" parent="." unique_id=1046265110 instance=ExtResource("campaign_rewind")]
 
 [node name="Encounter" type="Node2D" parent="." unique_id=2016001851]
@@ -698,12 +700,11 @@ position = Vector2(94, 420)
 
 [node name="MushroomPatrol" parent="Encounter" unique_id=121733056 groups=["mushroom_spawn"] instance=ExtResource("mushroom")]
 position = Vector2(691, 418)
-patrol_distance = 24.0
 detect_inactive = false
 
 [node name="MushroomHouse" parent="Encounter" unique_id=227765745 groups=["mushroom_spawn"] instance=ExtResource("mushroom")]
-position = Vector2(458, 418)
-patrol_distance = 18.0
+position = Vector2(334, 420)
+patrol_distance = 95.848
 detect_inactive = false
 
 [node name="MushroomExit" parent="Encounter" unique_id=943278350 groups=["mushroom_spawn"] instance=ExtResource("mushroom")]

@@ -25,7 +25,8 @@ attack_range = 175.0
 attack_cooldown = 0.72
 attack_duration = 0.45
 knockback = 55.0
-hand_rotation_degrees = 0.0
+grip_offset = Vector2(2, -2)
+hand_rotation_degrees = 28.0
 
 [node name="Bow" instance=ExtResource("pickup")]
 data = SubResource("profile")

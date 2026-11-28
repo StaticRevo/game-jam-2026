@@ -2,14 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/characters/playable_character.gd" id="controller"]
 [ext_resource type="Script" path="res://scripts/combat/player_combat.gd" id="combat"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Character/male_hero-idle.png" id="idle_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Character/male_hero-walk.png" id="walk_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Character/male_hero-run.png" id="run_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Character/male_hero-jump.png" id="jump_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Character/male_hero-fall.png" id="fall_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Character/male_hero-fall_loop.png" id="fall_loop_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Character/male_hero-combo_1.png" id="combo_1_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Character/male_hero-combo_1_end.png" id="combo_1_end_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Updated_Character/hero_idle_animation_final.png" id="idle_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Updated_Character/hero_run_animation_final.png" id="run_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Updated_Character/hero_jump_animation_final.png" id="jump_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Updated_Character/hero_attack_animation_final.png" id="swing_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Updated_Character/hero_last_attack_combo_final.png" id="recover_sheet"]
 
 [sub_resource type="AtlasTexture" id="idle_0"]
 atlas = ExtResource("idle_sheet")
@@ -61,56 +58,6 @@ atlas = ExtResource("idle_sheet")
 region = Rect2(1152, 0, 128, 128)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="walk_0"]
-atlas = ExtResource("walk_sheet")
-region = Rect2(0, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="walk_1"]
-atlas = ExtResource("walk_sheet")
-region = Rect2(128, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="walk_2"]
-atlas = ExtResource("walk_sheet")
-region = Rect2(256, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="walk_3"]
-atlas = ExtResource("walk_sheet")
-region = Rect2(384, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="walk_4"]
-atlas = ExtResource("walk_sheet")
-region = Rect2(512, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="walk_5"]
-atlas = ExtResource("walk_sheet")
-region = Rect2(640, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="walk_6"]
-atlas = ExtResource("walk_sheet")
-region = Rect2(768, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="walk_7"]
-atlas = ExtResource("walk_sheet")
-region = Rect2(896, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="walk_8"]
-atlas = ExtResource("walk_sheet")
-region = Rect2(1024, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="walk_9"]
-atlas = ExtResource("walk_sheet")
-region = Rect2(1152, 0, 128, 128)
-filter_clip = true
-
 [sub_resource type="AtlasTexture" id="run_0"]
 atlas = ExtResource("run_sheet")
 region = Rect2(0, 0, 128, 128)
@@ -136,237 +83,162 @@ atlas = ExtResource("run_sheet")
 region = Rect2(512, 0, 128, 128)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="run_5"]
-atlas = ExtResource("run_sheet")
-region = Rect2(640, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="swing_0"]
+atlas = ExtResource("swing_sheet")
+region = Rect2(0, 0, 128, 128)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="run_6"]
-atlas = ExtResource("run_sheet")
-region = Rect2(768, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="swing_1"]
+atlas = ExtResource("swing_sheet")
+region = Rect2(128, 0, 128, 128)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="run_7"]
-atlas = ExtResource("run_sheet")
-region = Rect2(896, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="swing_2"]
+atlas = ExtResource("swing_sheet")
+region = Rect2(256, 0, 128, 128)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="run_8"]
-atlas = ExtResource("run_sheet")
-region = Rect2(1024, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="recover_0"]
+atlas = ExtResource("recover_sheet")
+region = Rect2(0, 0, 128, 128)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="run_9"]
-atlas = ExtResource("run_sheet")
-region = Rect2(1152, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="recover_1"]
+atlas = ExtResource("recover_sheet")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="recover_2"]
+atlas = ExtResource("recover_sheet")
+region = Rect2(256, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="recover_3"]
+atlas = ExtResource("recover_sheet")
+region = Rect2(384, 0, 128, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="jump_0"]
 atlas = ExtResource("jump_sheet")
-region = Rect2(0, 0, 128, 128)
+region = Rect2(28, 0, 72, 128)
+margin = Rect2(28, 0, 56, 0)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="jump_1"]
 atlas = ExtResource("jump_sheet")
-region = Rect2(128, 0, 128, 128)
+region = Rect2(154, 0, 72, 128)
+margin = Rect2(28, 0, 56, 0)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="jump_2"]
 atlas = ExtResource("jump_sheet")
-region = Rect2(256, 0, 128, 128)
+region = Rect2(285, 0, 72, 128)
+margin = Rect2(28, 0, 56, 0)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="jump_3"]
 atlas = ExtResource("jump_sheet")
-region = Rect2(384, 0, 128, 128)
+region = Rect2(412, 0, 72, 128)
+margin = Rect2(28, 0, 56, 0)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="jump_4"]
 atlas = ExtResource("jump_sheet")
-region = Rect2(512, 0, 128, 128)
+region = Rect2(509, 0, 72, 128)
+margin = Rect2(28, 0, 56, 0)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="jump_5"]
 atlas = ExtResource("jump_sheet")
-region = Rect2(640, 0, 128, 128)
+region = Rect2(601, 0, 72, 128)
+margin = Rect2(28, 0, 56, 0)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="fall_0"]
-atlas = ExtResource("fall_sheet")
-region = Rect2(0, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="fall_1"]
-atlas = ExtResource("fall_sheet")
-region = Rect2(128, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="fall_2"]
-atlas = ExtResource("fall_sheet")
-region = Rect2(256, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="fall_3"]
-atlas = ExtResource("fall_sheet")
-region = Rect2(384, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="fall_loop_0"]
-atlas = ExtResource("fall_loop_sheet")
-region = Rect2(0, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="fall_loop_1"]
-atlas = ExtResource("fall_loop_sheet")
-region = Rect2(128, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="fall_loop_2"]
-atlas = ExtResource("fall_loop_sheet")
-region = Rect2(256, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="combo_1_0"]
-atlas = ExtResource("combo_1_sheet")
-region = Rect2(0, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="combo_1_1"]
-atlas = ExtResource("combo_1_sheet")
-region = Rect2(128, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="combo_1_2"]
-atlas = ExtResource("combo_1_sheet")
-region = Rect2(256, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="combo_1_end_0"]
-atlas = ExtResource("combo_1_end_sheet")
-region = Rect2(0, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="combo_1_end_1"]
-atlas = ExtResource("combo_1_end_sheet")
-region = Rect2(128, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="combo_1_end_2"]
-atlas = ExtResource("combo_1_end_sheet")
-region = Rect2(256, 0, 128, 128)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="combo_1_end_3"]
-atlas = ExtResource("combo_1_end_sheet")
-region = Rect2(384, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="jump_6"]
+atlas = ExtResource("jump_sheet")
+region = Rect2(695, 0, 72, 128)
+margin = Rect2(28, 0, 56, 0)
 filter_clip = true
 
 [sub_resource type="SpriteFrames" id="character_frames"]
-animations = [
-{
-"frames": [
-{"duration": 1.0, "texture": SubResource("idle_0")},
-{"duration": 1.0, "texture": SubResource("idle_1")},
-{"duration": 1.0, "texture": SubResource("idle_2")},
-{"duration": 1.0, "texture": SubResource("idle_3")},
-{"duration": 1.0, "texture": SubResource("idle_4")},
-{"duration": 1.0, "texture": SubResource("idle_5")},
-{"duration": 1.0, "texture": SubResource("idle_6")},
-{"duration": 1.0, "texture": SubResource("idle_7")},
-{"duration": 1.0, "texture": SubResource("idle_8")},
-{"duration": 1.0, "texture": SubResource("idle_9")}
-],
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("idle_0")}, {"duration": 1.0, "texture": SubResource("idle_1")}, {"duration": 1.0, "texture": SubResource("idle_2")}, {"duration": 1.0, "texture": SubResource("idle_3")}, {"duration": 1.0, "texture": SubResource("idle_4")}, {"duration": 1.0, "texture": SubResource("idle_5")}, {"duration": 1.0, "texture": SubResource("idle_6")}, {"duration": 1.0, "texture": SubResource("idle_7")}, {"duration": 1.0, "texture": SubResource("idle_8")}, {"duration": 1.0, "texture": SubResource("idle_9")}],
 "loop": true,
 "name": &"idle",
 "speed": 8.0
 },
 {
-"frames": [
-{"duration": 1.0, "texture": SubResource("walk_0")},
-{"duration": 1.0, "texture": SubResource("walk_1")},
-{"duration": 1.0, "texture": SubResource("walk_2")},
-{"duration": 1.0, "texture": SubResource("walk_3")},
-{"duration": 1.0, "texture": SubResource("walk_4")},
-{"duration": 1.0, "texture": SubResource("walk_5")},
-{"duration": 1.0, "texture": SubResource("walk_6")},
-{"duration": 1.0, "texture": SubResource("walk_7")},
-{"duration": 1.0, "texture": SubResource("walk_8")},
-{"duration": 1.0, "texture": SubResource("walk_9")}
-],
+"frames": [{"duration": 1.0, "texture": SubResource("run_0")}, {"duration": 1.0, "texture": SubResource("run_1")}, {"duration": 1.0, "texture": SubResource("run_2")}, {"duration": 1.0, "texture": SubResource("run_3")}, {"duration": 1.0, "texture": SubResource("run_4")}],
 "loop": true,
 "name": &"walk",
-"speed": 12.0
+"speed": 8.0
 },
 {
-"frames": [
-{"duration": 1.0, "texture": SubResource("run_0")},
-{"duration": 1.0, "texture": SubResource("run_1")},
-{"duration": 1.0, "texture": SubResource("run_2")},
-{"duration": 1.0, "texture": SubResource("run_3")},
-{"duration": 1.0, "texture": SubResource("run_4")},
-{"duration": 1.0, "texture": SubResource("run_5")},
-{"duration": 1.0, "texture": SubResource("run_6")},
-{"duration": 1.0, "texture": SubResource("run_7")},
-{"duration": 1.0, "texture": SubResource("run_8")},
-{"duration": 1.0, "texture": SubResource("run_9")}
-],
+"frames": [{"duration": 1.0, "texture": SubResource("run_0")}, {"duration": 1.0, "texture": SubResource("run_1")}, {"duration": 1.0, "texture": SubResource("run_2")}, {"duration": 1.0, "texture": SubResource("run_3")}, {"duration": 1.0, "texture": SubResource("run_4")}],
 "loop": true,
 "name": &"run",
-"speed": 15.0
+"speed": 13.0
 },
 {
-"frames": [
-{"duration": 1.0, "texture": SubResource("jump_0")},
-{"duration": 1.0, "texture": SubResource("jump_1")},
-{"duration": 1.0, "texture": SubResource("jump_2")},
-{"duration": 1.0, "texture": SubResource("jump_3")},
-{"duration": 1.0, "texture": SubResource("jump_4")},
-{"duration": 1.0, "texture": SubResource("jump_5")}
-],
+"frames": [{"duration": 1.0, "texture": SubResource("jump_0")}, {"duration": 1.0, "texture": SubResource("jump_1")}, {"duration": 1.0, "texture": SubResource("jump_2")}, {"duration": 1.0, "texture": SubResource("jump_3")}],
 "loop": false,
 "name": &"jump",
-"speed": 18.0
+"speed": 13.0
 },
 {
-"frames": [
-{"duration": 1.0, "texture": SubResource("fall_0")},
-{"duration": 1.0, "texture": SubResource("fall_1")},
-{"duration": 1.0, "texture": SubResource("fall_2")},
-{"duration": 1.0, "texture": SubResource("fall_3")}
-],
+"frames": [{"duration": 1.0, "texture": SubResource("jump_4")}, {"duration": 1.0, "texture": SubResource("jump_5")}],
 "loop": false,
 "name": &"fall_start",
-"speed": 15.0
+"speed": 14.0
 },
 {
-"frames": [
-{"duration": 1.0, "texture": SubResource("fall_loop_0")},
-{"duration": 1.0, "texture": SubResource("fall_loop_1")},
-{"duration": 1.0, "texture": SubResource("fall_loop_2")}
-],
-"loop": true,
+"frames": [{"duration": 1.0, "texture": SubResource("jump_6")}],
+"loop": false,
 "name": &"fall",
-"speed": 10.0
+"speed": 8.0
 },
 {
-"frames": [
-{"duration": 1.0, "texture": SubResource("walk_0")},
-{"duration": 1.0, "texture": SubResource("walk_1")},
-{"duration": 1.0, "texture": SubResource("walk_2")},
-{"duration": 1.0, "texture": SubResource("walk_3")},
-{"duration": 1.0, "texture": SubResource("combo_1_0")},
-{"duration": 1.0, "texture": SubResource("combo_1_1")},
-{"duration": 1.0, "texture": SubResource("combo_1_2")},
-{"duration": 1.0, "texture": SubResource("combo_1_end_0")},
-{"duration": 1.0, "texture": SubResource("combo_1_end_1")},
-{"duration": 1.0, "texture": SubResource("combo_1_end_2")},
-{"duration": 1.0, "texture": SubResource("combo_1_end_3")}
-],
+"frames": [{"duration": 1.0, "texture": SubResource("idle_1")}, {"duration": 1.0, "texture": SubResource("swing_0")}, {"duration": 1.0, "texture": SubResource("swing_1")}, {"duration": 1.0, "texture": SubResource("swing_2")}, {"duration": 1.0, "texture": SubResource("recover_0")}, {"duration": 1.0, "texture": SubResource("recover_1")}, {"duration": 1.0, "texture": SubResource("recover_2")}, {"duration": 1.0, "texture": SubResource("recover_3")}],
 "loop": false,
 "name": &"attack_slash",
-"speed": 22.0
-}
-]
+"speed": 20.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("run_2")}, {"duration": 1.0, "texture": SubResource("run_3")}, {"duration": 1.0, "texture": SubResource("run_4")}, {"duration": 1.0, "texture": SubResource("idle_1")}],
+"loop": false,
+"name": &"attack_light",
+"speed": 16.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("idle_1")}, {"duration": 1.0, "texture": SubResource("run_2")}, {"duration": 1.0, "texture": SubResource("run_3")}, {"duration": 1.0, "texture": SubResource("run_4")}, {"duration": 1.0, "texture": SubResource("idle_1")}],
+"loop": false,
+"name": &"attack_fists",
+"speed": 16.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("idle_1")}, {"duration": 1.0, "texture": SubResource("jump_5")}, {"duration": 1.0, "texture": SubResource("jump_6")}, {"duration": 1.0, "texture": SubResource("run_3")}, {"duration": 1.0, "texture": SubResource("run_4")}, {"duration": 1.0, "texture": SubResource("idle_1")}],
+"loop": false,
+"name": &"attack_heavy",
+"speed": 16.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("idle_1")}, {"duration": 1.0, "texture": SubResource("jump_3")}, {"duration": 1.0, "texture": SubResource("run_4")}, {"duration": 1.0, "texture": SubResource("run_4")}, {"duration": 1.0, "texture": SubResource("idle_1")}],
+"loop": false,
+"name": &"attack_aim",
+"speed": 16.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("idle_1")}, {"duration": 1.0, "texture": SubResource("run_2")}, {"duration": 1.0, "texture": SubResource("run_3")}, {"duration": 1.0, "texture": SubResource("run_3")}, {"duration": 1.0, "texture": SubResource("idle_1")}],
+"loop": false,
+"name": &"attack_thrust",
+"speed": 16.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("idle_1")}, {"duration": 1.0, "texture": SubResource("jump_5")}, {"duration": 1.0, "texture": SubResource("jump_3")}, {"duration": 1.0, "texture": SubResource("run_3")}, {"duration": 1.0, "texture": SubResource("idle_1")}],
+"loop": false,
+"name": &"attack_cast",
+"speed": 16.0
+}]
 
 [sub_resource type="RectangleShape2D" id="body_shape"]
 size = Vector2(14, 18)

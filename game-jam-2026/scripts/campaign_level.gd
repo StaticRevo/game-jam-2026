@@ -6,6 +6,11 @@ const GameMenu = preload("res://ui/game_menu.gd")
 const Settings = preload("res://ui/player_settings.gd")
 const ENTRY_BAG := &"campaign_entry_bag"
 
+@export_range(1, 99) var chapter_number := 1
+## Keys are persistent boolean objective properties on the level script.
+## Enter the milestones in story order. Reaching the exit counts as the final step.
+@export var progression_milestones: Dictionary[StringName, String] = {}
+
 @onready var settings := Settings.for_tree(get_tree()) as Settings
 
 @onready var rewind = $RewindManager
@@ -59,6 +64,17 @@ func setup_campaign() -> void:
 		$Characters/Human.inventory_data = entry.get("item_data", {}).duplicate()
 	elif get_tree().has_meta(ENTRY_BAG):
 		get_tree().remove_meta(ENTRY_BAG)
+
+func campaign_progress() -> Dictionary:
+	var completed := 0
+	var label := "Explore"
+	for flag in progression_milestones:
+		if get(flag) == true:
+			completed += 1
+			label = progression_milestones[flag]
+	if get("complete"):
+		return {"percent": 100.0, "label": "Chapter cleared"}
+	return {"percent": 100.0 * completed / (progression_milestones.size() + 1), "label": label}
 
 func restart_level() -> void:
 	get_tree().reload_current_scene()

@@ -5,20 +5,8 @@
 [ext_resource type="Script" uid="uid://7ngdpqotx4u" path="res://ui/forest_loop.gd" id="3"]
 [ext_resource type="Texture2D" uid="uid://cy3hvtu6lhe7e" path="res://assets/AssetsChris/Free Pixel Art Forest/Preview/Background.png" id="4"]
 [ext_resource type="AudioStream" uid="uid://ctccgypg55q11" path="res://assets/AssetsChris/Music/Menu Music.ogg" id="5"]
-[ext_resource type="Script" path="res://ui/wood_panel.gd" id="6"]
-[ext_resource type="AudioStream" path="res://assets/SFX/UI/sci_fi_select.wav" id="7"]
-
-[sub_resource type="StyleBoxFlat" id="Panel"]
-content_margin_left = 22.0
-content_margin_top = 24.0
-content_margin_right = 22.0
-content_margin_bottom = 24.0
-bg_color = Color(0.09, 0.1, 0.14, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.54, 0.42, 0.33, 1)
+[ext_resource type="Script" uid="uid://cpu5326pjbmxr" path="res://ui/wood_panel.gd" id="6"]
+[ext_resource type="AudioStream" uid="uid://c0yeblt4orrvp" path="res://assets/SFX/UI/sci_fi_select.wav" id="7"]
 
 [sub_resource type="Theme" id="Theme"]
 default_font = ExtResource("2")
@@ -40,7 +28,7 @@ play_scene = "res://scenes/prologue.tscn"
 stream = ExtResource("5")
 autoplay = true
 
-[node name="HoverSound" type="AudioStreamPlayer" parent="."]
+[node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=1595303099]
 stream = ExtResource("7")
 volume_db = -24.0
 pitch_scale = 1.2

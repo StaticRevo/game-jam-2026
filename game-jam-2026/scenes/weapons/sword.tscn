@@ -27,7 +27,8 @@ attack_range = 30.0
 attack_cooldown = 0.55
 attack_duration = 0.42
 knockback = 88.0
-hand_rotation_degrees = 0.0
+grip_offset = Vector2(-7, 7)
+hand_rotation_degrees = -33.0
 attack_sound = ExtResource("audio")
 
 [node name="Sword" instance=ExtResource("pickup")]

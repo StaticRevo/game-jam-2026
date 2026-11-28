@@ -206,6 +206,15 @@ func die() -> void:
 	_cancel_interaction_animation()
 	if sprite.sprite_frames.has_animation(&"death"):
 		sprite.play(&"death")
+	elif is_in_group(&"human"):
+		sprite.animation = &"jump"
+		sprite.set_frame_and_progress(0, 0.0)
+		sprite.pause()
+		var side := -1.0 if sprite.flip_h else 1.0
+		var collapse := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		collapse.tween_property(sprite, "rotation", side * PI / 2.0, 0.20)
+		collapse.tween_property(sprite, "position", sprite_rest_position + Vector2(-side * 5.0, 10.0), 0.20)
+		collapse.tween_property(sprite, "modulate", Color(0.65, 0.69, 0.74, 0.9), 0.20)
 	else:
 		sprite.pause()
 		sprite.rotation = -PI / 2.0 if sprite.flip_h else PI / 2.0
