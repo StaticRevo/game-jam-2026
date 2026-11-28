@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 	camera.position.x = clampf(focus.position.x, minf(half_width, 1100.0), maxf(2200.0 - half_width, 1100.0))
 	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
 
-	if not complete and final_gate_open and $Exit.overlaps_body(active):
+	if can_move and ((final_gate_open and $Exit.overlaps_body(active)) or $SideTrail.at_exit(active)):
 		complete = true
 		finish_after_pause("res://scenes/sky_home.tscn")
 	_update_machines()

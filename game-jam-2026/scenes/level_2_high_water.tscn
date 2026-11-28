@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
+[ext_resource type="PackedScene" path="res://scenes/level_2.tscn" id="base"]
+
+[sub_resource type="RectangleShape2D" id="water0"]
+size = Vector2(52, 7)
+
+[sub_resource type="RectangleShape2D" id="water1"]
+size = Vector2(62, 7)
+
+[sub_resource type="RectangleShape2D" id="log"]
+size = Vector2(27, 6)
+
+[node name="Level2" instance=ExtResource("base")]
+flood_stage = 1
+
+[node name="Runoff0" type="Area2D" parent="Platforming"]
+position = Vector2(390, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 349.0
+metadata/right_safe_x = 349.0
+
+[node name="Water" type="Polygon2D" parent="Platforming/Runoff0"]
+z_index = 1
+color = Color(0.18,0.47,0.52,1)
+polygon = PackedVector2Array(-30,0,-26,-5,-6,-4,3,-6,26,-4,30,0,26,6,-26,6)
+
+[node name="Foam" type="Line2D" parent="Platforming/Runoff0"]
+z_index = 1
+width = 1.5
+default_color = Color(0.63,0.84,0.77,1)
+points = PackedVector2Array(-26,-5,-8,-4,2,-6,26,-4)
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/Runoff0"]
+position = Vector2(0,-3)
+shape = SubResource("water0")
+
+[node name="Driftwood0_0" type="AnimatableBody2D" parent="Platforming"]
+position = Vector2(390,397)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/Driftwood0_0"]
+shape = SubResource("log")
+one_way_collision = true
+
+[node name="Bark" type="Polygon2D" parent="Platforming/Driftwood0_0"]
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 28, 0, 26, 27.4286, 3, 32)
+polygon = PackedVector2Array(-14,-3,14,-3,12,3,-11,4)
+
+[node name="Moss" type="Line2D" parent="Platforming/Driftwood0_0"]
+visible = false
+points = PackedVector2Array(-13,-3,-3,-3,1,-2,12,-3)
+width = 2.0
+default_color = Color(0.64,0.77,0.48,1)
+
+[node name="Runoff1" type="Area2D" parent="Platforming"]
+position = Vector2(1206, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 1160.0
+metadata/right_safe_x = 1160.0
+
+[node name="Water" type="Polygon2D" parent="Platforming/Runoff1"]
+z_index = 1
+color = Color(0.18,0.47,0.52,1)
+polygon = PackedVector2Array(-35,0,-31,-5,-6,-4,3,-6,31,-4,35,0,31,6,-31,6)
+
+[node name="Foam" type="Line2D" parent="Platforming/Runoff1"]
+z_index = 1
+width = 1.5
+default_color = Color(0.63,0.84,0.77,1)
+points = PackedVector2Array(-31,-5,-8,-4,2,-6,31,-4)
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/Runoff1"]
+position = Vector2(0,-3)
+shape = SubResource("water1")
+
+[node name="Driftwood1_0" type="AnimatableBody2D" parent="Platforming"]
+position = Vector2(1190,397)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/Driftwood1_0"]
+shape = SubResource("log")
+one_way_collision = true
+
+[node name="Bark" type="Polygon2D" parent="Platforming/Driftwood1_0"]
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 28, 0, 26, 27.4286, 3, 32)
+polygon = PackedVector2Array(-14,-3,14,-3,12,3,-11,4)
+
+[node name="Moss" type="Line2D" parent="Platforming/Driftwood1_0"]
+visible = false
+points = PackedVector2Array(-13,-3,-3,-3,1,-2,12,-3)
+width = 2.0
+default_color = Color(0.64,0.77,0.48,1)
+
+[node name="Driftwood1_1" type="AnimatableBody2D" parent="Platforming"]
+position = Vector2(1221,390)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Platforming/Driftwood1_1"]
+shape = SubResource("log")
+one_way_collision = true
+
+[node name="Bark" type="Polygon2D" parent="Platforming/Driftwood1_1"]
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 28, 0, 26, 27.4286, 3, 32)
+polygon = PackedVector2Array(-14,-3,14,-3,12,3,-11,4)
+
+[node name="Moss" type="Line2D" parent="Platforming/Driftwood1_1"]
+visible = false
+points = PackedVector2Array(-13,-3,-3,-3,1,-2,12,-3)
+width = 2.0
+default_color = Color(0.64,0.77,0.48,1)

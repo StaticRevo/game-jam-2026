@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
+[ext_resource type="Script" path="res://scripts/chain_route.gd" id="chain_route"]
+
 [ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 
 [ext_resource type="Script" path="res://scripts/level_3.gd" id="logic"]
@@ -815,6 +818,15 @@ region_rect = Rect2(0, 0, 142, 32)
 [node name="CatMerchant" parent="." instance=ExtResource("cat_shop")]
 position = Vector2(1138, 418)
 
+[node name="SideTrail" type="Area2D" parent="." groups=["interactable"]]
+position = Vector2(1258, 418)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("chain_route")
+chapter = 3
+steps = PackedVector2Array(38, -24, 91, -46, 146, -69, 201, -89, 260, -108, 319, -125, 378, -120, 435, -102, 494, -117, 552, -133, 609, -120, 668, -103, 727, -115, 785, -131, 844, -126)
+
 [node name="Characters" type="Node2D" parent="."]
 z_index = 3
 
@@ -1257,10 +1269,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift1" unique_id=815965624]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift1" unique_id=610673744]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -1292,10 +1307,13 @@ shape = SubResource("Lift2")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift2" unique_id=1922717133]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift2" unique_id=1574171580]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -1378,10 +1396,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift3"]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift3"]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -1394,10 +1415,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift4"]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift4"]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -1410,10 +1434,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift5"]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift5"]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -1426,10 +1453,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift6"]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift6"]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 

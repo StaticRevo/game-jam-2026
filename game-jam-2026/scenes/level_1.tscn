@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://ouyvyid7wlf8"]
 
-[ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
-
 [ext_resource type="Script" uid="uid://djlx8ye825vbn" path="res://scripts/level_1.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://fsg11ik81dqv" path="res://assets/sprites/level_1/brace.png" id="art_brace"]
 [ext_resource type="Texture2D" uid="uid://bb62114bgliti" path="res://assets/sprites/level_1/cheese.png" id="art_cheese"]
@@ -15,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bot1qgex6srj3" path="res://assets/sprites/level_1/lever.png" id="art_lever"]
 [ext_resource type="Texture2D" uid="uid://butiumbfswf86" path="res://assets/sprites/level_1/logs.png" id="art_logs"]
 [ext_resource type="Texture2D" uid="uid://v1fsw3rn1ens" path="res://assets/sprites/level_1/mouse.png" id="art_mouse"]
-[ext_resource type="Texture2D" uid="uid://c3a8w8trb7wgw" path="res://assets/sprites/level_1/owl.png" id="art_owl"]
+[ext_resource type="Texture2D" uid="uid://bn38utperis4l" path="res://assets/sprites/level_1/owl_sheet.png" id="art_owl"]
 [ext_resource type="Texture2D" uid="uid://b6a6wtl80xykn" path="res://assets/sprites/level_1/shelf.png" id="art_shelf"]
 [ext_resource type="PackedScene" uid="uid://d1pvqyelaaw66" path="res://scenes/characters/cat.tscn" id="campaign_cat"]
 [ext_resource type="PackedScene" uid="uid://bvqqtlhv2hykw" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
@@ -23,8 +21,10 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/slime_green.tscn" id="campaign_slime_green"]
 [ext_resource type="PackedScene" uid="uid://co16dt04am7qk" path="res://scenes/characters/soldier.tscn" id="campaign_soldier"]
 [ext_resource type="PackedScene" path="res://scenes/weapons/sword.tscn" id="campaign_weapon"]
+[ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 [ext_resource type="Texture2D" uid="uid://di4floyji06eh" path="res://assets/background/level_1/house_and_garden.png" id="home_background"]
 [ext_resource type="PackedScene" uid="uid://0gm4a3un6qjm" path="res://scenes/level_hud.tscn" id="hud"]
+[ext_resource type="Texture2D" uid="uid://6vtdodmv6txg" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
 [ext_resource type="Script" uid="uid://bfrkafovei485" path="res://scripts/level_platforming.gd" id="platforming_fix"]
 [ext_resource type="Script" uid="uid://b4kxib0h0cwca" path="res://scripts/interactables/inventory_pickup.gd" id="supply"]
 [ext_resource type="Texture2D" uid="uid://kvgmwdqhvm53" path="res://assets/sprites/coin.png" id="token"]
@@ -326,7 +326,7 @@ texture = ExtResource("art_shelf")
 region_enabled = true
 region_rect = Rect2(0, 0, 88, 32)
 
-[node name="CatMerchant" parent="." instance=ExtResource("cat_shop")]
+[node name="CatMerchant" parent="." unique_id=1444183775 instance=ExtResource("cat_shop")]
 position = Vector2(824, 418)
 
 [node name="Characters" type="Node2D" parent="." unique_id=469648383]
@@ -388,8 +388,10 @@ texture = ExtResource("art_mouse")
 
 [node name="Owl" type="Sprite2D" parent="CheeseChain" unique_id=1290095419]
 position = Vector2(468, 202)
-scale = Vector2(1.09375, 1.0625)
+scale = Vector2(0.085, 0.085)
 texture = ExtResource("art_owl")
+hframes = 4
+vframes = 2
 
 [node name="ShelfBrace" type="Sprite2D" parent="CheeseChain" unique_id=1445955504]
 position = Vector2(494, 390)
@@ -533,10 +535,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift1" unique_id=815965624]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift1" unique_id=610673744]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -568,10 +573,13 @@ shape = SubResource("Lift2")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift2" unique_id=1922717133]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift2" unique_id=1574171580]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -622,10 +630,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift3" unique_id=1636930514]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift3" unique_id=1581474720]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -638,10 +649,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift4" unique_id=65443497]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift4" unique_id=696177388]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -654,10 +668,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift5" unique_id=915712076]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift5" unique_id=988934964]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -670,10 +687,13 @@ shape = SubResource("Lift1")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift6" unique_id=1953836132]
-color = Color(0.26, 0.48, 0.47, 1)
+texture_repeat = 2
+texture = ExtResource("overworld_wood")
 polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift6" unique_id=242111822]
+visible = false
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
@@ -710,6 +730,6 @@ patrol_distance = 18.0
 detect_inactive = false
 
 [node name="RuinsGuard2" parent="Encounter" unique_id=943278350 instance=ExtResource("campaign_demon_monster")]
-position = Vector2(1319, 418)
+position = Vector2(1329, 419)
 patrol_distance = 18.0
 detect_inactive = false

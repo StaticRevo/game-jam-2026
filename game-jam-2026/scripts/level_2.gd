@@ -1,7 +1,8 @@
 extends "res://scripts/campaign_level.gd"
 
-const MELODY: Array[StringName] = [&"Amber", &"Teal", &"Violet"]
-const CLUE := "First, tap the high mushroom.
+@export_enum("Calm", "High Water", "Flash Flood") var flood_stage := 0
+var melody: Array[StringName] = [&"Amber", &"Teal", &"Violet"]
+var clue := "First, tap the high mushroom.
 Next, tap the one by the water. Tap the last one to finish."
 
 @onready var human: CampaignActor = $Characters/Human
@@ -28,7 +29,15 @@ var message_seconds := 0.0
 
 func _ready() -> void:
 	setup_campaign()
-	$HUD/Card/Rows/Header/Title.text = "Chapter 2: Deepwood Swamp"
+	if flood_stage >= 1:
+		melody.append(&"Amber")
+		clue = "Tap the high cap, the cap by the water, then the one between them. The flood echoes the high note: tap the high cap again."
+	if flood_stage == 2:
+		melody.append(&"Teal")
+		clue += " Finish by the water again."
+	$HUD/Card/Rows/Header/Title.text = ["Chapter 2: Deepwood Swamp", "Chapter 2: High Water", "Chapter 2: Flash Flood"][flood_stage]
+	if flood_stage > 0:
+		_show_message(["", "The half-open gate flooded the low trail. Jump across the driftwood.", "The broken gate flooded three hollows. Watch for a guard on dry ground."][flood_stage], 7.0)
 	get_viewport().size_changed.connect(_resize_hud)
 	_resize_hud()
 	$Sluice/BurrowMouse.hide()
@@ -60,7 +69,7 @@ func _physics_process(delta: float) -> void:
 	camera.position.x = clampf(focus.position.x, minf(half_width, 965.0), maxf(1930.0 - half_width, 965.0))
 	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
 
-	if not complete and boardwalk_open and $Exit.overlaps_body(active):
+	if can_move and ((boardwalk_open and $Exit.overlaps_body(active)) or $SideTrail.at_exit(active)):
 		complete = true
 		finish_after_pause("res://scenes/level_3.tscn")
 	var pedal: Polygon2D = $Crossing/Pedal
@@ -95,13 +104,13 @@ func _interact() -> void:
 		_interact_with_sluice()
 		return
 	if active.position.distance_to(Vector2(345, 380)) <= 49.0 and (active == human or ginger.position.distance_to($Mushrooms/Violet.position) > 28.0):
-		_show_message(CLUE, 8.0)
+		_show_message(clue, 8.0)
 		return
 	if active != ginger or bridge_open:
 		return
 	if ginger.position.distance_to($Crossing/Mouse.position) <= 29.0:
-		if notes != MELODY.size():
-			_show_message("The mouse listens for three mushroom notes.")
+		if notes != melody.size():
+			_show_message("The mouse listens for %d mushroom notes." % melody.size())
 		elif not _pedal_held():
 			_show_message("The mouse waits. A heavy paw must hold the orange pedal.")
 		else:
@@ -113,9 +122,9 @@ func _interact() -> void:
 			return
 
 func _play_note(mushroom: Sprite2D) -> void:
-	if notes == MELODY.size():
+	if notes == melody.size():
 		return
-	if mushroom.name != MELODY[notes]:
+	if mushroom.name != melody[notes]:
 		notes = 0
 		for cap: Sprite2D in $Mushrooms.get_children():
 			cap.modulate = Color.WHITE
@@ -123,10 +132,10 @@ func _play_note(mushroom: Sprite2D) -> void:
 		return
 	notes += 1
 	mushroom.modulate = Color("#ffff8c")
-	if notes == MELODY.size():
+	if notes == melody.size():
 		_show_message("A mouse answers from beneath the roots.", 4.0)
 	else:
-		_show_message("The swamp echoes note %d of 3." % notes)
+		_show_message("The swamp echoes note %d of %d." % [notes, melody.size()])
 
 func _pedal_held() -> bool:
 	return human.is_on_floor() and absf(human.position.x - $Crossing/Pedal.position.x) <= 17.0 and absf(human.position.y - 399.0) < 5.0
@@ -290,12 +299,12 @@ func _update_prompt() -> void:
 	elif bridge_open:
 		var mice_ready := int(burrow_home) + int(canopy_home)
 		objective = "Turn the water wheel. Guide both mice to the hanging rock. (%d/2)" % mice_ready
-	elif notes == MELODY.size():
+	elif notes == melody.size():
 		objective = "Hold the orange pedal with the human. Send Ginger into the mouse passage."
 	if message_seconds > 0.0:
 		objective = message
 	if $Platforming.feedback_time > 0.0:
-		objective = "Watch the spikes. Jump onto the floating platform to cross."
+		objective = "Jump across the water and spikes using the platforms." if flood_stage > 0 else "Watch the spikes. Jump onto the floating platform to cross."
 	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective
 
 func puzzle_interaction_prompt() -> Dictionary:
@@ -311,7 +320,7 @@ func puzzle_interaction_prompt() -> Dictionary:
 	if active == ginger and not bridge_open:
 		if ginger.position.distance_to($Crossing/Mouse.position) <= 29.0:
 			return {"target": $Crossing/Mouse, "label": "Talk"}
-		if notes < MELODY.size():
+		if notes < melody.size():
 			for mushroom: Sprite2D in $Mushrooms.get_children():
 				if ginger.position.distance_to(mushroom.position) <= 28.0:
 					return {"target": mushroom, "label": "Play note"}
