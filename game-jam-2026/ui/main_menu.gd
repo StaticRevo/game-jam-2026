@@ -2,17 +2,25 @@ extends Control
 
 const SettingsMenu = preload("res://ui/settings_menu.gd")
 const MenuSounds = preload("res://ui/menu_sounds.gd")
+const WoodPanel = preload("res://ui/wood_panel.gd")
 
 @export_file("*.tscn") var play_scene := "res://scenes/game.tscn"
 
 
 func _ready() -> void:
+	for button: Button in [%Play, %Settings, %Quit]:
+		WoodPanel.style_button(button, true)
+		button.mouse_entered.connect(_play_hover.bind(button))
 	MenuSounds.bind(%Play, true)
 	MenuSounds.bind(%Settings)
 	%Play.pressed.connect(_play)
 	%Settings.pressed.connect(_show_settings)
 	%Quit.pressed.connect(_quit)
 	%Play.grab_focus()
+
+func _play_hover(button: Button) -> void:
+	if not button.disabled:
+		$HoverSound.play()
 
 func _show_settings() -> void:
 	$Center.hide()
