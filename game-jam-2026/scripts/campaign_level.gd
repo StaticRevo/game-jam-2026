@@ -165,9 +165,9 @@ func refresh_controls() -> void:
 	var caption: String = get("reaction_caption")
 	_update_hud_presentation(caption)
 
-	$HUD/Card/Rows/Controls.text = "A/D Move   Space Jump   %s Switch   %s Interact   %s Pause   R Restart   Click Attack   G Drop   F Use item   T Rewind   %s Boost" % [
+	$HUD/Card/Rows/Controls.text = "A/D Move   Space Jump   %s Switch   %s Interact   %s Pause   R Restart   Click Attack   G Drop   F Use item   %s Rewind   %s Boost" % [
 		settings.key_label(&"switch_character"), settings.key_label(&"interact"),
-		settings.key_label(&"pause_game"), InputMap.action_get_events("speed_boost")[0].as_text()]
+		settings.key_label(&"pause_game"), settings.key_label(&"rewind"), settings.key_label(&"speed_boost")]
 
 func can_open_game_menu() -> bool:
 	return not get("complete") and not restarting_after_death and not $HUD/StoryLayer/ReactionBox.visible
