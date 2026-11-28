@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dirravn31ou33"]
 
 [ext_resource type="PackedScene" path="res://scenes/backgrounds/level_2_forest_transition.tscn" id="swamp_parallax"]
+[ext_resource type="AudioStream" path="res://assets/AssetsChris/Music/Level2 music.ogg" id="level_music"]
+[ext_resource type="Texture2D" path="res://assets/background/level_2_dark_forest_background_final_layered_green_dogwater.png" id="dogwood"]
 [ext_resource type="Theme" path="res://ui/world_sign_theme.tres" id="sign_theme"]
 [ext_resource type="Script" path="res://scripts/story/level_2_choices.gd" id="story_choices"]
 
@@ -32,6 +34,37 @@
 [ext_resource type="Texture2D" uid="uid://ojghl8tj3g6l" path="res://assets/sprites/level_2/teal.png" id="teal"]
 [ext_resource type="Texture2D" uid="uid://b1dkym0e7ud6c" path="res://assets/sprites/level_2/violet.png" id="violet"]
 [ext_resource type="Texture2D" uid="uid://ctl36o4c3ifkn" path="res://assets/sprites/level_2/wheel.png" id="wheel"]
+
+[sub_resource type="WorldBoundaryShape2D" id="LeftEdge"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="RightEdge"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="AtlasTexture" id="BankOak"]
+atlas = ExtResource("dogwood")
+region = Rect2(4, 1773, 103, 101)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="BankWillow"]
+atlas = ExtResource("dogwood")
+region = Rect2(381, 1785, 89, 90)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="BankFlowers"]
+atlas = ExtResource("dogwood")
+region = Rect2(103, 2120, 23, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="BankShrub"]
+atlas = ExtResource("dogwood")
+region = Rect2(27, 2119, 46, 23)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="BankLights"]
+atlas = ExtResource("dogwood")
+region = Rect2(399, 2091, 63, 25)
+filter_clip = true
 
 [sub_resource type="RectangleShape2D" id="Box1"]
 size = Vector2(600, 40)
@@ -96,6 +129,8 @@ data = PackedByteArray("AAAAAQEBAgMDBAUFBgYHBwcHBgYFBAMCAP/9+/r49vXz8vHw7+/u7+/w
 texture_filter = 1
 script = ExtResource("logic")
 chapter_number = 2
+level_music = ExtResource("level_music")
+keep_gameplay_camera_height = true
 progression_milestones = Dictionary[StringName, String]({
 &"bridge_open": "Swamp bridge ready",
 &"boardwalk_open": "Boardwalk opened"
@@ -107,57 +142,57 @@ progression_milestones = Dictionary[StringName, String]({
 z_index = -2
 
 [node name="Ripple0" type="Polygon2D" parent="Scenery" unique_id=1077242789]
-position = Vector2(611, 437)
+position = Vector2(624, 433)
 color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-8, -1, 8, -1, 8, 1, -8, 1)
 
 [node name="Ripple1" type="Polygon2D" parent="Scenery" unique_id=1496009294]
-position = Vector2(654, 454)
+position = Vector2(682, 444)
 color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-11.5, -1, 11.5, -1, 11.5, 1, -11.5, 1)
 
 [node name="Ripple2" type="Polygon2D" parent="Scenery" unique_id=1491431596]
-position = Vector2(697, 471)
+position = Vector2(752, 434)
 color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-15, -1, 15, -1, 15, 1, -15, 1)
 
 [node name="Ripple3" type="Polygon2D" parent="Scenery" unique_id=218495843]
-position = Vector2(740, 488)
+position = Vector2(790, 451)
 color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-18.5, -1, 18.5, -1, 18.5, 1, -18.5, 1)
 
 [node name="Ripple4" type="Polygon2D" parent="Scenery" unique_id=420282650]
-position = Vector2(783, 505)
+position = Vector2(708, 438)
 color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-8, -1, 8, -1, 8, 1, -8, 1)
 
 [node name="Ripple5" type="Polygon2D" parent="Scenery" unique_id=282301550]
-position = Vector2(616, 441)
+position = Vector2(651, 450)
 color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-11.5, -1, 11.5, -1, 11.5, 1, -11.5, 1)
 
 [node name="Ripple6" type="Polygon2D" parent="Scenery" unique_id=1961286933]
-position = Vector2(659, 458)
+position = Vector2(780, 439)
 color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-15, -1, 15, -1, 15, 1, -15, 1)
 
 [node name="Ripple7" type="Polygon2D" parent="Scenery" unique_id=408270385]
-position = Vector2(702, 475)
+position = Vector2(724, 453)
 color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-18.5, -1, 18.5, -1, 18.5, 1, -18.5, 1)
 
 [node name="Ripple8" type="Polygon2D" parent="Scenery" unique_id=669461908]
-position = Vector2(745, 492)
+position = Vector2(805, 435)
 color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-8, -1, 8, -1, 8, 1, -8, 1)
 
 [node name="Ripple9" type="Polygon2D" parent="Scenery" unique_id=83088848]
-position = Vector2(788, 509)
+position = Vector2(615, 449)
 color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-11.5, -1, 11.5, -1, 11.5, 1, -11.5, 1)
 
 [node name="Ripple10" type="Polygon2D" parent="Scenery" unique_id=948939593]
-position = Vector2(621, 445)
+position = Vector2(671, 437)
 color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-15, -1, 15, -1, 15, 1, -15, 1)
 
@@ -383,6 +418,8 @@ texture = ExtResource("exit_sign")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=697367018]
 position = Vector2(300, 300)
 zoom = Vector2(2, 2)
+limit_left = 0
+limit_right = 1930
 
 [node name="Sluice" type="Node2D" parent="." unique_id=604388373]
 
@@ -442,9 +479,9 @@ region_enabled = true
 region_rect = Rect2(0, 0, 48, 32)
 
 [node name="Pool" type="Polygon2D" parent="Sluice" unique_id=1096510907]
-position = Vector2(1071, 409)
-color = Color(0.18, 0.46, 0.52, 1)
-polygon = PackedVector2Array(-61, -9.5, 61, -9.5, 61, 9.5, -61, 9.5)
+position = Vector2(1091, 418)
+color = Color(0.15, 0.36, 0.39, 1)
+polygon = PackedVector2Array(-41, 0, -39, -5, -25, -11, -10, -10, 0, -12, 24, -10, 36, -6, 41, 0)
 
 [node name="Wheel" type="Sprite2D" parent="Sluice" unique_id=418891340]
 position = Vector2(955, 400.75)
@@ -525,58 +562,68 @@ z_index = 3
 [node name="CanopyScenery" type="Node2D" parent="." unique_id=1675847984]
 z_index = -1
 
-[node name="LowerMist" type="Polygon2D" parent="CanopyScenery" unique_id=2027901302]
-position = Vector2(970, 465)
-color = Color(0.15, 0.26, 0.3, 1)
-polygon = PackedVector2Array(-1150, -19, 1150, -19, 1150, 19, -1150, 19)
+[node name="WestWater" type="Polygon2D" parent="CanopyScenery"]
+z_index = -2
+position = Vector2(600, 422)
+color = Color(0.1, 0.26, 0.29, 1)
+polygon = PackedVector2Array(0, 0, 220, 0, 220, 158, 0, 158)
+
+[node name="Surface" type="Polygon2D" parent="CanopyScenery/WestWater"]
+color = Color(0.18, 0.37, 0.38, 1)
+polygon = PackedVector2Array(0, 0, 220, 0, 220, 4, 177, 4, 168, 6, 115, 5, 82, 6, 57, 4, 0, 5)
 
 [node name="EastWater" type="Polygon2D" parent="CanopyScenery" unique_id=164023374]
-position = Vector2(1485, 464)
-color = Color(0.12, 0.34, 0.39, 1)
-polygon = PackedVector2Array(-100, -56, 100, -56, 100, 56, -100, 56)
+z_index = -2
+position = Vector2(1390, 422)
+color = Color(0.1, 0.26, 0.29, 1)
+polygon = PackedVector2Array(0, 0, 230, 0, 230, 158, 0, 158)
+
+[node name="Surface" type="Polygon2D" parent="CanopyScenery/EastWater"]
+color = Color(0.18, 0.37, 0.38, 1)
+polygon = PackedVector2Array(0, 0, 230, 0, 230, 4, 181, 5, 160, 4, 131, 6, 75, 5, 39, 6, 0, 4)
 
 [node name="EastRipple0" type="Polygon2D" parent="CanopyScenery" unique_id=1656300194]
-position = Vector2(1406, 437)
+position = Vector2(1407, 433)
 color = Color(0.35, 0.62, 0.61, 1)
 polygon = PackedVector2Array(-6.5, -1, 6.5, -1, 6.5, 1, -6.5, 1)
 
 [node name="EastRipple1" type="Polygon2D" parent="CanopyScenery" unique_id=1775348023]
-position = Vector2(1443, 444)
+position = Vector2(1447, 447)
 color = Color(0.35, 0.62, 0.61, 1)
 polygon = PackedVector2Array(-9.5, -1, 9.5, -1, 9.5, 1, -9.5, 1)
 
 [node name="EastRipple2" type="Polygon2D" parent="CanopyScenery" unique_id=674229751]
-position = Vector2(1480, 451)
+position = Vector2(1480, 436)
 color = Color(0.35, 0.62, 0.61, 1)
 polygon = PackedVector2Array(-12.5, -1, 12.5, -1, 12.5, 1, -12.5, 1)
 
 [node name="EastRipple3" type="Polygon2D" parent="CanopyScenery" unique_id=558391414]
-position = Vector2(1517, 458)
+position = Vector2(1520, 450)
 color = Color(0.35, 0.62, 0.61, 1)
 polygon = PackedVector2Array(-15.5, -1, 15.5, -1, 15.5, 1, -15.5, 1)
 
 [node name="EastRipple4" type="Polygon2D" parent="CanopyScenery" unique_id=617726040]
-position = Vector2(1554, 465)
+position = Vector2(1580, 434)
 color = Color(0.35, 0.62, 0.61, 1)
 polygon = PackedVector2Array(-6.5, -1, 6.5, -1, 6.5, 1, -6.5, 1)
 
 [node name="EastRipple5" type="Polygon2D" parent="CanopyScenery" unique_id=1346295853]
-position = Vector2(1432, 472)
+position = Vector2(1500, 454)
 color = Color(0.35, 0.62, 0.61, 1)
 polygon = PackedVector2Array(-9.5, -1, 9.5, -1, 9.5, 1, -9.5, 1)
 
 [node name="EastRipple6" type="Polygon2D" parent="CanopyScenery" unique_id=1825910256]
-position = Vector2(1469, 479)
+position = Vector2(1551, 438)
 color = Color(0.35, 0.62, 0.61, 1)
 polygon = PackedVector2Array(-12.5, -1, 12.5, -1, 12.5, 1, -12.5, 1)
 
 [node name="EastRipple7" type="Polygon2D" parent="CanopyScenery" unique_id=1063397418]
-position = Vector2(1506, 486)
+position = Vector2(1599, 447)
 color = Color(0.35, 0.62, 0.61, 1)
 polygon = PackedVector2Array(-15.5, -1, 15.5, -1, 15.5, 1, -15.5, 1)
 
 [node name="EastRipple8" type="Polygon2D" parent="CanopyScenery" unique_id=2100032964]
-position = Vector2(1543, 493)
+position = Vector2(1604, 432)
 color = Color(0.35, 0.62, 0.61, 1)
 polygon = PackedVector2Array(-6.5, -1, 6.5, -1, 6.5, 1, -6.5, 1)
 
@@ -656,7 +703,7 @@ texture = ExtResource("fern")
 
 [node name="Fern12" type="Sprite2D" parent="Understory" unique_id=1505544844]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(1607, 403.0339)
+position = Vector2(1637, 403.0339)
 scale = Vector2(0.9353801, 0.9353801)
 texture = ExtResource("fern")
 
@@ -1210,13 +1257,13 @@ metadata/runoff = true
 metadata/calm_only = true
 
 [node name="Water" type="Polygon2D" parent="Platforming/ShallowPool0"]
-color = Color(0.13, 0.39, 0.48, 1)
-polygon = PackedVector2Array(-32, 0, -32, -4, -24, -6, -4, -4, 8, -6, 24, -5, 32, -4, 32, 0, 32, 6, -32, 6)
+color = Color(0.15, 0.36, 0.39, 1)
+polygon = PackedVector2Array(-32, 0, -29, -3, -22, -6, -7, -5, 7, -6, 21, -5, 29, -3, 32, 0, 27, 2, -28, 2)
 
 [node name="Foam" type="Line2D" parent="Platforming/ShallowPool0"]
-width = 1.5
-default_color = Color(0.63, 0.84, 0.77, 1)
-points = PackedVector2Array(-32, -4, -24, -6, -4, -4, 8, -6, 24, -5, 32, -4, 32, 0)
+width = 1.0
+default_color = Color(0.43, 0.66, 0.64, 1)
+points = PackedVector2Array(-22, -5, -7, -4, 7, -5, 21, -4, 26, -3)
 
 [node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowPool0"]
 position = Vector2(0, -3.0)
@@ -1250,13 +1297,13 @@ metadata/runoff = true
 metadata/calm_only = true
 
 [node name="Water" type="Polygon2D" parent="Platforming/ShallowPool1"]
-color = Color(0.13, 0.39, 0.48, 1)
-polygon = PackedVector2Array(-30, 0, -30, -4, -22, -6, -4, -4, 8, -6, 22, -5, 30, -4, 30, 0, 30, 6, -30, 6)
+color = Color(0.15, 0.36, 0.39, 1)
+polygon = PackedVector2Array(-30, 0, -27, -3, -20, -6, -7, -5, 7, -6, 19, -5, 27, -3, 30, 0, 25, 2, -26, 2)
 
 [node name="Foam" type="Line2D" parent="Platforming/ShallowPool1"]
-width = 1.5
-default_color = Color(0.63, 0.84, 0.77, 1)
-points = PackedVector2Array(-30, -4, -22, -6, -4, -4, 8, -6, 22, -5, 30, -4, 30, 0)
+width = 1.0
+default_color = Color(0.43, 0.66, 0.64, 1)
+points = PackedVector2Array(-20, -5, -7, -4, 7, -5, 19, -4, 24, -3)
 
 [node name="Collision" type="CollisionShape2D" parent="Platforming/ShallowPool1"]
 position = Vector2(0, -3.0)
@@ -1300,3 +1347,106 @@ polygon = PackedVector2Array(-9, 7, -10, -4, -6, -10, 5, -11, 9, -6, 9, 7)
 [node name="Note" type="Polygon2D" parent="MelodyStone"]
 color = Color(0.12, 0.2, 0.21, 1)
 polygon = PackedVector2Array(-4, 2, -1, 1, -1, -7, 5, -6, 5, -3, 1, -4, 1, 3, -1, 5, -4, 5)
+
+[node name="EdgeBarriers" type="StaticBody2D" parent="Terrain"]
+collision_mask = 0
+
+[node name="LeftEdge" type="CollisionShape2D" parent="Terrain/EdgeBarriers"]
+shape = SubResource("LeftEdge")
+
+[node name="RightEdge" type="CollisionShape2D" parent="Terrain/EdgeBarriers"]
+position = Vector2(1930, 0)
+shape = SubResource("RightEdge")
+
+[node name="BankScenery" type="Node2D" parent="."]
+z_index = -3
+
+[node name="WestOak" type="Sprite2D" parent="BankScenery"]
+position = Vector2(164, 421)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("BankOak")
+centered = false
+offset = Vector2(-51.5, -101)
+
+[node name="WestFern" type="Sprite2D" parent="BankScenery"]
+position = Vector2(246, 419)
+scale = Vector2(0.8, 0.8)
+texture = SubResource("BankFlowers")
+centered = false
+offset = Vector2(-11.5, -22)
+
+[node name="WestLights" type="Sprite2D" parent="BankScenery"]
+position = Vector2(470, 337)
+scale = Vector2(1.2, 1.2)
+texture = SubResource("BankLights")
+centered = false
+offset = Vector2(-31.5, -25)
+
+[node name="WestWillow" type="Sprite2D" parent="BankScenery"]
+position = Vector2(530, 421)
+scale = Vector2(1.1, 1.1)
+texture = SubResource("BankWillow")
+centered = false
+offset = Vector2(-44.5, -90)
+
+[node name="WestShrub" type="Sprite2D" parent="BankScenery"]
+position = Vector2(575, 420)
+scale = Vector2(0.8, 0.8)
+texture = SubResource("BankShrub")
+centered = false
+offset = Vector2(-23, -23)
+flip_h = true
+
+[node name="EastOak" type="Sprite2D" parent="BankScenery"]
+position = Vector2(905, 421)
+scale = Vector2(0.95, 0.95)
+texture = SubResource("BankOak")
+centered = false
+offset = Vector2(-51.5, -101)
+flip_h = true
+
+[node name="EastFlowers" type="Sprite2D" parent="BankScenery"]
+position = Vector2(1158, 419)
+scale = Vector2(0.95, 0.95)
+texture = SubResource("BankFlowers")
+centered = false
+offset = Vector2(-11.5, -22)
+flip_h = true
+
+[node name="EastLights" type="Sprite2D" parent="BankScenery"]
+position = Vector2(1286, 334)
+scale = Vector2(1.2, 1.2)
+texture = SubResource("BankLights")
+centered = false
+offset = Vector2(-31.5, -25)
+flip_h = true
+
+[node name="EastWillow" type="Sprite2D" parent="BankScenery"]
+position = Vector2(1280, 421)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("BankWillow")
+centered = false
+offset = Vector2(-44.5, -90)
+flip_h = true
+
+[node name="FarOak" type="Sprite2D" parent="BankScenery"]
+position = Vector2(1740, 421)
+scale = Vector2(1.05, 1.05)
+texture = SubResource("BankOak")
+centered = false
+offset = Vector2(-51.5, -101)
+
+[node name="FarShrub" type="Sprite2D" parent="BankScenery"]
+position = Vector2(1809, 420)
+scale = Vector2(0.95, 0.95)
+texture = SubResource("BankShrub")
+centered = false
+offset = Vector2(-23, -23)
+
+[node name="FarWillow" type="Sprite2D" parent="BankScenery"]
+position = Vector2(1873, 421)
+scale = Vector2(0.98, 0.98)
+texture = SubResource("BankWillow")
+centered = false
+offset = Vector2(-44.5, -90)
+flip_h = true
