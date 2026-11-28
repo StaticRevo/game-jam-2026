@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://0gm4a3un6qjm"]
+
+
+[ext_resource type="FontFile" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="heading"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.075, 0.078, 0.14, 0.96)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.73, 0.56, 0.33, 1)
+shadow_size = 3
+shadow_color = Color(0.02, 0.02, 0.04, 0.5)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="Track"]
+bg_color = Color(0.20,0.19,0.26,1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="HealthFill"]
+bg_color = Color(0.93,0.48,0.42,1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="StaminaFill"]
+bg_color = Color(0.40,0.79,0.69,1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[node name="HUD" type="CanvasLayer" unique_id=2055851094]
+
+[node name="Card" type="PanelContainer" parent="." unique_id=1399064557]
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 465.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Rows" type="VBoxContainer" parent="Card" unique_id=257361541]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Card/Rows" unique_id=126938512]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Card/Rows/Header" unique_id=2105903574]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.91, 0.75, 1)
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 16
+
+[node name="Character" type="Label" parent="Card/Rows/Header" unique_id=542307586]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.92, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="Vitals" type="HBoxContainer" parent="Card/Rows"]
+theme_override_constants/separation = 8
+
+[node name="HealthLabel" type="Label" parent="Card/Rows/Vitals"]
+text = "HP"
+theme_override_font_sizes/font_size = 12
+
+[node name="Health" type="ProgressBar" parent="Card/Rows/Vitals"]
+custom_minimum_size = Vector2(36, 7)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+show_percentage = false
+value = 100
+theme_override_styles/background = SubResource("Track")
+theme_override_styles/fill = SubResource("HealthFill")
+
+[node name="StaminaLabel" type="Label" parent="Card/Rows/Vitals"]
+text = "STA"
+theme_override_font_sizes/font_size = 12
+
+[node name="Stamina" type="ProgressBar" parent="Card/Rows/Vitals"]
+custom_minimum_size = Vector2(36, 7)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+show_percentage = false
+value = 100
+theme_override_styles/background = SubResource("Track")
+theme_override_styles/fill = SubResource("StaminaFill")
+
+[node name="Mode" type="Label" parent="Card/Rows"]
+text = "OBJECTIVE"
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.92,0.73,0.48,1)
+
+[node name="Objective" type="Label" parent="Card/Rows" unique_id=1596050671]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.95, 0.97, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="Rule" type="HSeparator" parent="Card/Rows" unique_id=314581895]
+layout_mode = 2
+
+[node name="Help" type="Button" parent="Card/Rows"]
+toggle_mode = true
+flat = true
+focus_mode = 0
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "Show controls"
+
+[node name="Controls" type="Label" parent="Card/Rows" unique_id=439529652]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.73, 0.82, 0.86, 1)
+theme_override_font_sizes/font_size = 12
+visible = false
+text = "A/D Move    Space Jump    Q Switch    E Interact    R Restart"
+autowrap_mode = 3
+
+[node name="ReactionBox" type="PanelContainer" parent="."]
+visible = false
+anchor_left = 0.12
+anchor_top = 1.0
+anchor_right = 0.88
+anchor_bottom = 1.0
+offset_top = -44.0
+offset_bottom = -8.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Line" type="Label" parent="ReactionBox"]
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_colors/font_color = Color(1, 0.93, 0.79, 1)
+theme_override_font_sizes/font_size = 18

@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://doh1p7eu5mrku"]
+
+[ext_resource type="Script" uid="uid://6ttiedu3gtvh" path="res://ui/ui_preview.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/gameplay_hud.tscn" id="2"]
+[ext_resource type="FontFile" uid="uid://cr0hf34jdneod" path="res://assets/fonts/PixelOperator8.ttf" id="3"]
+[ext_resource type="Script" uid="uid://j0dv4dqtl33v" path="res://ui/storm_backdrop.gd" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="PausePanel"]
+bg_color = Color(0.14, 0.09, 0.07, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.52, 0.37, 0.26, 1)
+
+[sub_resource type="Theme" id="Theme"]
+default_font = ExtResource("3")
+default_font_size = 16
+PanelContainer/styles/panel = SubResource("PausePanel")
+
+[node name="UIPreview" type="Control" unique_id=1780131459]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme")
+script = ExtResource("1")
+
+[node name="HUD" parent="." unique_id=707013191 instance=ExtResource("2")]
+
+[node name="InventoryButton" type="Button" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -172.0
+offset_right = -16.0
+offset_top = 12.0
+offset_bottom = 44.0
+text = "[I] Inventory"
+
+[node name="StormFloor" type="Control" parent="." unique_id=954168761]
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4")
+storm_floor = true
+
+[node name="Menu" type="CenterContainer" parent="." unique_id=2089720754]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Menu" unique_id=1164779474]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Menu/Panel" unique_id=954023751]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 20
+
+[node name="Items" type="VBoxContainer" parent="Menu/Panel/Margin" unique_id=1730201400]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Menu/Panel/Margin/Items" unique_id=917840167]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Primary" type="Button" parent="Menu/Panel/Margin/Items" unique_id=886869625]
+custom_minimum_size = Vector2(270, 48)
+layout_mode = 2
+text = "Resume"
+
+[node name="Restart" type="Button" parent="Menu/Panel/Margin/Items" unique_id=562200375]
+custom_minimum_size = Vector2(270, 48)
+layout_mode = 2
+text = "Restart Room"
+
+[node name="Settings" type="Button" parent="Menu/Panel/Margin/Items" unique_id=1791695509]
+custom_minimum_size = Vector2(270, 48)
+layout_mode = 2
+text = "Settings"
+
+[node name="SaveAndExit" type="Button" parent="Menu/Panel/Margin/Items" unique_id=677794641]
+custom_minimum_size = Vector2(270, 48)
+layout_mode = 2
+text = "Save and Exit"

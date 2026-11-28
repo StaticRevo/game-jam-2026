@@ -1,11 +1,14 @@
 extends CharacterBody2D
 
+signal died(character: CharacterBody2D)
+
 const BOOST_DURATION: float = 0.65
 const BOOST_MULTIPLIER: float = 1.5
 const BOOST_STAMINA_COST: float = 25.0
 
 const HeavyCrate = preload("res://scripts/interactables/heavy_crate.gd")
 
+@export var allow_arrow_keys := false
 @export var move_speed: float = 130.0
 @export var jump_speed: float = 270.0
 @export var move_animation: StringName = &"walk"
@@ -16,6 +19,8 @@ const HeavyCrate = preload("res://scripts/interactables/heavy_crate.gd")
 @export var stamina_recovery: float = 24.0
 
 var is_active: bool = false
+var death_floor_y := INF
+var _dead := false
 var boost_time_remaining: float = 0.0
 
 @onready var health: float = max_health
@@ -24,9 +29,14 @@ var boost_time_remaining: float = 0.0
 @onready var sprite_rest_position: Vector2 = $AnimatedSprite2D.position
 
 var inventory: Array[String] = []
-var interaction_tween: Tween
+const Sequence = preload("res://scripts/rewind/rewind_sequence.gd")
+const Rewind = preload("res://scripts/rewind/rewind_manager.gd")
+
+var interaction_motion := Sequence.new()
+var grounded := false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var combat = $Combat
 
 func _ready() -> void:
 	for peer in get_tree().get_nodes_in_group(&"playable_character"):
@@ -34,32 +44,55 @@ func _ready() -> void:
 			add_collision_exception_with(peer)
 			peer.add_collision_exception_with(self)
 
+func rewind_properties() -> Array:
+	return [&"is_active", &"boost_time_remaining", &"health", &"stamina", &"inventory", &"grounded"]
+
+func capture_rewind_state() -> Array:
+	return interaction_motion.capture()
+
+func restore_rewind_state(state: Array) -> void:
+	interaction_motion.restore(state)
+
 func _physics_process(delta: float) -> void:
-	if not is_active:
-		boost_time_remaining = 0.0
-		velocity.x = 0.0
-		_cancel_interaction_animation()
-		if sprite.animation != &"idle":
-			sprite.play(&"idle")
+	advance_movement(delta)
+
+func movement_axis() -> float:
+	var axis := Input.get_axis("move_left", "move_right")
+	if allow_arrow_keys and is_zero_approx(axis):
+		return Input.get_axis("ui_left", "ui_right")
+	return axis
+
+func advance_movement(delta: float) -> void:
+	if _dead:
 		return
 
+	interaction_motion.advance(delta)
 	boost_time_remaining = maxf(0.0, boost_time_remaining - delta)
-	if Input.is_action_just_pressed("speed_boost") and boost_time_remaining == 0.0 and stamina >= BOOST_STAMINA_COST:
-		stamina -= BOOST_STAMINA_COST
-		boost_time_remaining = BOOST_DURATION
-
-	var direction := Input.get_axis("move_left", "move_right")
-	if is_on_floor():
-		if Input.is_action_just_pressed("jump") and stamina >= jump_stamina_cost:
+	var direction := 0.0
+	if is_active:
+		direction = movement_axis()
+		if Input.is_action_just_pressed("speed_boost") and boost_time_remaining == 0.0 and stamina >= BOOST_STAMINA_COST:
+			stamina -= BOOST_STAMINA_COST
+			boost_time_remaining = BOOST_DURATION
+		if grounded and Input.is_action_just_pressed("jump") and stamina >= jump_stamina_cost:
 			stamina -= jump_stamina_cost
 			velocity.y = -jump_speed
-		elif boost_time_remaining == 0.0:
+		elif grounded and boost_time_remaining == 0.0:
 			stamina = minf(max_stamina, stamina + stamina_recovery * delta)
 
 	var speed := move_speed * BOOST_MULTIPLIER if boost_time_remaining > 0.0 else move_speed
-	velocity.x = direction * speed
+	if direction != 0.0:
+		velocity.x = direction * speed
+	elif grounded:
+		velocity.x = move_toward(velocity.x, 0.0, 1400.0 * delta)
+	elif is_active:
+		velocity.x = move_toward(velocity.x, 0.0, 650.0 * delta)
 	velocity += get_gravity() * delta
 	move_and_slide()
+	grounded = is_on_floor()
+	if global_position.y > death_floor_y:
+		die()
+		return
 
 	if direction != 0.0 and is_on_floor() and is_in_group(&"human"):
 		for index in get_slide_collision_count():
@@ -69,6 +102,8 @@ func _physics_process(delta: float) -> void:
 				crate.push(self, Vector2(direction * move_speed * 0.5 * delta, 0.0))
 				break
 
+	if combat.is_attacking():
+		return
 	if direction != 0.0:
 		sprite.flip_h = direction < 0.0
 	var animation := &"idle"
@@ -76,13 +111,16 @@ func _physics_process(delta: float) -> void:
 		var airborne_animation := &"jump" if velocity.y < 0.0 else &"fall"
 		if sprite.sprite_frames.has_animation(airborne_animation):
 			animation = airborne_animation
-	elif direction != 0.0:
+	elif absf(velocity.x) > 1.0:
 		animation = move_animation
 	if sprite.animation != animation:
 		sprite.play(animation)
 
+func equip_weapon(pickup: Area2D) -> bool:
+	return combat.equip(pickup)
+
 func get_interaction_target() -> Area2D:
-	if not is_active:
+	if _dead or not is_active or combat.is_attacking() or Rewind.blocks_contacts(self):
 		return null
 
 	var nearest: Area2D
@@ -111,19 +149,54 @@ func interact() -> void:
 	var reach := Vector2(facing * 4.0, -2.0)
 	if is_in_group(&"ginger"):
 		reach = Vector2(facing * 5.0, 2.0)
-	interaction_tween = create_tween().set_trans(Tween.TRANS_SINE)
-	interaction_tween.tween_property(sprite, "position", sprite_rest_position + reach, 0.09)
-	interaction_tween.tween_property(sprite, "position", sprite_rest_position, 0.13)
+	var recovery := Sequence.track(sprite, ^"position", sprite_rest_position, 0.13, Tween.TRANS_SINE)
+	recovery["from"] = sprite_rest_position + reach
+	interaction_motion.start([
+		Sequence.step(0.09, [Sequence.track(sprite, ^"position", sprite_rest_position + reach, 0.09, Tween.TRANS_SINE)]),
+		Sequence.step(0.13, [recovery]),
+	])
 	target.interact(self)
 
 func _cancel_interaction_animation() -> void:
-	if interaction_tween != null and interaction_tween.is_running():
-		interaction_tween.kill()
+	if interaction_motion.is_running():
+		interaction_motion.start([])
 		sprite.position = sprite_rest_position
 
+func is_alive() -> bool:
+	return not _dead
+
 func change_health(amount: float) -> void:
+	if _dead:
+		return
 	health = clampf(health + amount, 0.0, max_health)
+	if health == 0.0:
+		die()
+
+func die() -> void:
+	if _dead:
+		return
+	_dead = true
+	health = 0.0
+	is_active = false
+	velocity = Vector2.ZERO
+	boost_time_remaining = 0.0
+	collision_layer = 0
+	collision_mask = 0
+	interaction_area.set_deferred("monitoring", false)
+	combat.cancel_attack()
+	_cancel_interaction_animation()
+	if sprite.sprite_frames.has_animation(&"death"):
+		sprite.play(&"death")
+	else:
+		sprite.pause()
+		sprite.rotation = -PI / 2.0 if sprite.flip_h else PI / 2.0
+		sprite.position = Vector2(0, -4)
+		sprite.modulate = Color(0.58, 0.62, 0.68, 0.82)
+	var manager := Rewind.find_in(self)
+	if manager != null:
+		manager.lock_for_attempt()
+	died.emit(self)
 
 func add_inventory_item(item_name: String) -> void:
-	if is_in_group(&"human") and not item_name.is_empty():
+	if not _dead and is_in_group(&"human") and not item_name.is_empty():
 		inventory.append(item_name)

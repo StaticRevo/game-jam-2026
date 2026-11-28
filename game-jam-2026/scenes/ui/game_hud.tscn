@@ -57,6 +57,14 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="RewindTint" type="ColorRect" parent="Screen"]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.19, 0.37, 0.68, 0.20)
+
 [node name="Status" type="PanelContainer" parent="Screen"]
 offset_left = 16.0
 offset_top = 16.0
@@ -192,6 +200,30 @@ theme_override_styles/panel = SubResource("panel")
 [node name="Rows" type="VBoxContainer" parent="Screen/Guide"]
 mouse_filter = 2
 
+[node name="RewindControls" type="HBoxContainer" parent="Screen/Guide/Rows"]
+alignment = 1
+theme_override_constants/separation = 12
+mouse_filter = 2
+
+[node name="RewindButton" type="Button" parent="Screen/Guide/Rows/RewindControls"]
+unique_name_in_owner = true
+process_mode = 3
+texture_filter = 1
+focus_mode = 0
+text = "Hold T to rewind"
+tooltip_text = "Hold to reverse the last 10 seconds of gameplay"
+
+[node name="RewindBar" type="ProgressBar" parent="Screen/Guide/Rows/RewindControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 8)
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("energy")
+max_value = 10.0
+step = 0.0
+show_percentage = false
+
 [node name="Hint" type="Label" parent="Screen/Guide/Rows"]
 theme_type_variation = &"HeadingLabel"
 unique_name_in_owner = true
@@ -200,6 +232,45 @@ autowrap_mode = 3
 
 [node name="Controls" type="Label" parent="Screen/Guide/Rows"]
 theme_override_colors/font_color = Color(0.68, 0.75, 0.82, 1)
-text = "A / D  Move     Space  Jump     Shift  Boost     Q  Switch     E  Interact     Tab  Stats     R  Restart"
+text = "A / D  Move     Space  Jump     Shift  Boost     Q  Switch     E  Interact     LMB  Attack     G  Drop     Tab  Stats     R  Restart"
 horizontal_alignment = 1
 autowrap_mode = 3
+
+
+[node name="DeathNotice" type="PanelContainer" parent="Screen"]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -220.0
+offset_right = -16.0
+offset_bottom = -156.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="DeathNoticeText" type="Label" parent="Screen/DeathNotice"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="GameOver" type="CenterContainer" parent="Screen"]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Screen/GameOver"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Title" type="Label" parent="Screen/GameOver/Panel"]
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER"
+horizontal_alignment = 1
+mouse_filter = 2

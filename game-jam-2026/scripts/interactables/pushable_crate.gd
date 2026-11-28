@@ -10,6 +10,8 @@ extends CharacterBody2D
 @export var move_left_action: StringName = &"move_left"
 @export var move_right_action: StringName = &"move_right"
 
+const Rewind = preload("res://scripts/rewind/rewind_manager.gd")
+
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var _push_zone: Area2D = get_node_or_null("PushZone")
 
@@ -19,8 +21,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not is_on_floor():
-		velocity.y += _gravity * delta
+	velocity.y += _gravity * delta
 	velocity.x = 0.0
 	var pusher := _get_pusher()
 	if pusher != null:
@@ -33,7 +34,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _get_pusher() -> Node2D:
-	if _push_zone == null:
+	if _push_zone == null or Rewind.blocks_contacts(self):
 		return null
 	for body in _push_zone.get_overlapping_bodies():
 		if body == self:
@@ -55,3 +56,6 @@ func _half_width() -> float:
 		if child is CollisionShape2D and child.shape is RectangleShape2D:
 			return child.shape.size.x / 2.0
 	return 16.0
+
+func rewind_properties() -> Array:
+	return []

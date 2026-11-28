@@ -9,25 +9,39 @@ extends ChainLink
 @export var sink_distance: float = 4.0
 
 
+const Life = preload("res://scripts/characters/character_life.gd")
+const Contacts = preload("res://scripts/rewind/rewind_contacts.gd")
+var _contacts := Contacts.new()
+
 func _ready() -> void:
 	var detector := get_node_or_null("Detector") as Area2D
 	if detector == null:
 		push_warning("%s: PressurePlate needs an Area2D child called Detector" % name)
 		return
-	detector.body_entered.connect(_on_body_entered)
+	detector.set_collision_mask_value(1, true)
 
 
-func _on_body_entered(body: Node2D) -> void:
+func rewind_properties() -> Array:
+	return super.rewind_properties() + [&"_contacts:contacts"]
+
+func _physics_process(delta: float) -> void:
+	var detector := get_node_or_null("Detector") as Area2D
+	if detector != null and not Rewind.blocks_contacts(self):
+		for body in _contacts.entered(detector):
+			_body_entered(body)
+	super._physics_process(delta)
+
+func _body_entered(body: Node2D) -> void:
+	if not Life.is_alive(body):
+		return
 	for group in pressed_by_groups:
 		if body.is_in_group(group):
 			trigger()
 			return
 
 
-func _react() -> void:
+func _reaction_steps() -> Array:
 	var plate := get_node_or_null("Plate") as Node2D
 	if plate == null:
-		return
-	var tween := create_tween()
-	tween.tween_property(plate, "position:y", plate.position.y + sink_distance, 0.1)
-	await tween.finished
+		return []
+	return [Sequence.step(0.1, [Sequence.track(plate, ^"position:y", plate.position.y + sink_distance, 0.1)])]

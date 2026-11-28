@@ -7,9 +7,7 @@ extends ChainLink
 @export var open_time: float = 0.6
 
 
-func _react() -> void:
-	var tween := create_tween()
-	tween.tween_property(self, "position", position + open_offset, open_time) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	await tween.finished
-	set_solid(false)
+func _reaction_steps() -> Array:
+	return [Sequence.step(open_time, [
+		Sequence.track(self, ^"position", position + open_offset, open_time, Tween.TRANS_BACK, Tween.EASE_OUT),
+	], Callable(), set_solid.bind(false))]
