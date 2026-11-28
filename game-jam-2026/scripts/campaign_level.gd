@@ -54,6 +54,8 @@ func setup_campaign() -> void:
 	_music.autoplay = true
 	add_child(_music)
 	$HUD/Card/Rows/Help.toggled.connect(_toggle_controls)
+	$HUD/Card.minimum_size_changed.connect(_fit_hud_card)
+	collapse_controls()
 	for actor in [$Characters/Human, $Characters/Ginger]:
 		CharacterScale.configure(actor)
 		actor.set_physics_process(false)
@@ -113,6 +115,17 @@ func _toggle_controls(expanded: bool) -> void:
 	$HUD/Card/Rows/Controls.visible = expanded
 	$HUD/Card/Rows/Help.text = "Hide controls" if expanded else "Show controls"
 
+func _fit_hud_card() -> void:
+	var card := $HUD/Card as PanelContainer
+	card.size.y = card.get_combined_minimum_size().y
+
+func collapse_controls() -> bool:
+	var help := $HUD/Card/Rows/Help as Button
+	var was_expanded := help.button_pressed
+	help.set_pressed_no_signal(false)
+	_toggle_controls(false)
+	return was_expanded
+
 func finish_after_pause(next_scene: String) -> void:
 	await create_tween().tween_interval(2.25).finished
 	continue_campaign(next_scene)
@@ -160,6 +173,8 @@ func can_open_game_menu() -> bool:
 	return not get("complete") and not restarting_after_death and not $HUD/StoryLayer/ReactionBox.visible
 
 func _set_gameplay_hud(shown: bool) -> void:
+	if not shown and $HUD/Card.visible:
+		collapse_controls()
 	$HUD/Card.visible = shown
 	$HUD/Hotbar.gameplay_visible = shown
 
