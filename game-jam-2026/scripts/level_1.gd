@@ -238,3 +238,11 @@ func _update_prompt() -> void:
 	if $Platforming.feedback_time > 0.0:
 		objective = "Watch the spikes. Jump onto the floating platform to cross."
 	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective
+
+func puzzle_interaction_prompt() -> Dictionary:
+	if active == ginger:
+		if house_pedal_held and not cheese_started and _near($CheeseChain/Cheese):
+			return {"target": $CheeseChain/Cheese, "label": "Drop cheese"}
+		if garden_latch_open and not pot_started and _near($PotChain/Flowerpot):
+			return {"target": $PotChain/Flowerpot, "label": "Knock over"}
+	return {}

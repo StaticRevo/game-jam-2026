@@ -1,10 +1,9 @@
-extends Resource
+extends "res://scripts/items/item_data.gd"
 
 enum WeaponType { MELEE, RANGED }
 enum AttackStyle { SWING, HEAVY, THRUST, SHOOT, CAST }
 
 @export var weapon_name := "Weapon"
-@export var texture: Texture2D
 @export var weapon_type: WeaponType
 @export var attack_animation: AttackStyle
 @export var use_soldier_slash := false
@@ -16,3 +15,14 @@ enum AttackStyle { SWING, HEAVY, THRUST, SHOOT, CAST }
 @export var hand_offset := Vector2(10, -5)
 @export_range(-180.0, 180.0) var hand_rotation_degrees := 0.0
 @export var attack_sound: AudioStream
+
+
+func item_label() -> String:
+	return display_name if not display_name.is_empty() else weapon_name
+
+func combat_stats() -> Dictionary:
+	return attack_stats(damage, attack_cooldown, attack_duration, attack_range, knockback)
+
+static func attack_stats(power: float, cooldown: float, duration: float, reach: float, impulse: float) -> Dictionary:
+	var rate := 1.0 / maxf(maxf(cooldown, duration), 0.001)
+	return {"damage": power, "speed": rate, "cooldown": cooldown, "range": reach, "dps": power * rate, "knockback": impulse}

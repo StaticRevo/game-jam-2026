@@ -3,6 +3,8 @@
 
 [ext_resource type="FontFile" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="heading"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_hotbar.tscn" id="hotbar"]
+
 [sub_resource type="StyleBoxFlat" id="Card"]
 content_margin_left = 14.0
 content_margin_top = 8.0
@@ -132,22 +134,27 @@ visible = false
 text = "A/D Move    Space Jump    Q Switch    E Interact    R Restart"
 autowrap_mode = 3
 
-[node name="ReactionBox" type="PanelContainer" parent="."]
+[node name="StoryLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="ReactionBox" type="PanelContainer" parent="StoryLayer"]
 visible = false
 anchor_left = 0.12
 anchor_top = 1.0
 anchor_right = 0.88
 anchor_bottom = 1.0
-offset_top = -44.0
-offset_bottom = -8.0
+offset_top = -76.0
+offset_bottom = -20.0
 grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Card")
 
-[node name="Line" type="Label" parent="ReactionBox"]
+[node name="Line" type="Label" parent="StoryLayer/ReactionBox"]
 mouse_filter = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 theme_override_colors/font_color = Color(1, 0.93, 0.79, 1)
 theme_override_font_sizes/font_size = 18
+
+[node name="Hotbar" parent="." instance=ExtResource("hotbar")]

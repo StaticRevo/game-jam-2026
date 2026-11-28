@@ -24,18 +24,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	if _overlay is SettingsMenu:
 		return
+	if _overlay == null and game.has_method(&"can_open_game_menu") and not game.can_open_game_menu():
+		return
 	if event.is_action_pressed(&"pause_game"):
 		get_viewport().set_input_as_handled()
 		if _overlay != null:
 			_close()
 		else:
 			_show_pause()
-	elif event.is_action_pressed(&"open_inventory") and (_overlay == null or _overlay is InventoryMenu):
-		get_viewport().set_input_as_handled()
-		if _overlay != null:
-			_close()
-		else:
-			_show_inventory()
 
 func _open(panel: Control) -> void:
 	if _overlay != null:
@@ -58,6 +54,15 @@ func _close() -> void:
 	_overlay = null
 	get_viewport().gui_release_focus()
 	get_tree().paused = false
+
+func show_potion_shop() -> void:
+	if _overlay != null or not game.can_shop() or game.active.get_interaction_target() != game.get_node("CatMerchant"):
+		return
+	var shop := preload("res://ui/potion_shop.gd").new()
+	shop.wallet = game.human
+	shop.drinker = game.active
+	_open(shop)
+	shop.closed.connect(_close)
 
 func _show_inventory() -> void:
 	var inventory := InventoryMenu.new()

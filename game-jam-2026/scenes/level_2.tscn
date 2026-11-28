@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dirravn31ou33"]
 
+[ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
+
 [ext_resource type="PackedScene" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
 
 [ext_resource type="Texture2D" uid="uid://j1ifuxwr3jxb" path="res://assets/sprites/level_2/amber.png" id="amber"]
@@ -418,6 +420,9 @@ scale = Vector2(1, 1.125)
 texture = ExtResource("ground")
 region_enabled = true
 region_rect = Rect2(0, 0, 74, 32)
+
+[node name="CatMerchant" parent="." instance=ExtResource("cat_shop")]
+position = Vector2(1150, 418)
 
 [node name="Characters" type="Node2D" parent="." unique_id=408732512]
 z_index = 3

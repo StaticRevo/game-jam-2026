@@ -297,3 +297,22 @@ func _update_prompt() -> void:
 	if $Platforming.feedback_time > 0.0:
 		objective = "Watch the spikes. Jump onto the floating platform to cross."
 	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective
+
+func puzzle_interaction_prompt() -> Dictionary:
+	if bridge_open and active.position.x >= 820.0 and not boardwalk_open:
+		if active == human and active.position.distance_to($Sluice/Wheel.position) < 36.0:
+			return {"target": $Sluice/Wheel, "label": "Turn wheel"}
+		if active == ginger:
+			if not burrow_home and flow == Flow.DRAIN and ginger.position.distance_to($Sluice/BurrowMouse.position) < 30.0:
+				return {"target": $Sluice/BurrowMouse, "label": "Guide"}
+			if not canopy_home and flow == Flow.VENT and ginger.position.distance_to($Sluice/CanopyMouse.position) < 30.0:
+				return {"target": $Sluice/CanopyMouse, "label": "Guide"}
+		return {}
+	if active == ginger and not bridge_open:
+		if ginger.position.distance_to($Crossing/Mouse.position) <= 29.0:
+			return {"target": $Crossing/Mouse, "label": "Talk"}
+		if notes < MELODY.size():
+			for mushroom: Sprite2D in $Mushrooms.get_children():
+				if ginger.position.distance_to(mushroom.position) <= 28.0:
+					return {"target": mushroom, "label": "Play note"}
+	return {}

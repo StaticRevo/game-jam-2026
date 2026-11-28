@@ -1,35 +1,33 @@
 [gd_scene format=3 uid="uid://ouyvyid7wlf8"]
 
-[ext_resource type="PackedScene" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
+[ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 
-[ext_resource type="Script" uid="uid://ixfeq3r7exsq" path="res://scripts/level_1.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://b2uahsj3mn14r" path="res://assets/sprites/level_1/brace.png" id="art_brace"]
-[ext_resource type="Texture2D" uid="uid://dd2nbfcakq1um" path="res://assets/sprites/level_1/cheese.png" id="art_cheese"]
-[ext_resource type="Texture2D" uid="uid://hkbc3l1bfm1s" path="res://assets/sprites/level_1/crate.png" id="art_crate"]
-[ext_resource type="Texture2D" uid="uid://cxabrk05l10a4" path="res://assets/sprites/level_1/dog.png" id="art_dog"]
-[ext_resource type="Texture2D" uid="uid://dcwllpcdhvw82" path="res://assets/sprites/level_1/exit_sign.png" id="art_exit_sign"]
-[ext_resource type="Texture2D" uid="uid://ciqhsmrbdrgdl" path="res://assets/sprites/level_1/fence.png" id="art_fence"]
-[ext_resource type="Texture2D" uid="uid://dsh13pidnkueg" path="res://assets/sprites/level_1/flowerpot.png" id="art_flowerpot"]
-[ext_resource type="Texture2D" uid="uid://cfix41k272vua" path="res://assets/sprites/level_1/gate.png" id="art_gate"]
-[ext_resource type="Texture2D" uid="uid://bn7k4aw0r2wh3" path="res://assets/sprites/level_1/ground.png" id="art_ground"]
-[ext_resource type="Texture2D" uid="uid://bg4bhtl1ipeup" path="res://assets/sprites/level_1/lever.png" id="art_lever"]
-[ext_resource type="Texture2D" uid="uid://cupusmec34wuw" path="res://assets/sprites/level_1/logs.png" id="art_logs"]
-[ext_resource type="Texture2D" uid="uid://dymb658olxoje" path="res://assets/sprites/level_1/mouse.png" id="art_mouse"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/level_1/barn_owl_frames.tres" id="art_owl"]
-[ext_resource type="Texture2D" uid="uid://rlcmtk2iciom" path="res://assets/sprites/level_1/shelf.png" id="art_shelf"]
-[ext_resource type="PackedScene" uid="uid://0gm4a3un6qjm" path="res://scenes/level_hud.tscn" id="hud"]
-
-[ext_resource type="Script" path="res://scripts/level_platforming.gd" id="platforming_fix"]
-
-[ext_resource type="Texture2D" path="res://assets/background/level_1/house_and_garden.png" id="home_background"]
-[ext_resource type="Script" path="res://scripts/interactables/inventory_pickup.gd" id="supply"]
-[ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="token"]
-
-[ext_resource type="PackedScene" path="res://scenes/characters/soldier.tscn" id="campaign_soldier"]
-[ext_resource type="PackedScene" path="res://scenes/characters/cat.tscn" id="campaign_cat"]
-[ext_resource type="PackedScene" path="res://scenes/weapons/sword.tscn" id="campaign_weapon"]
-[ext_resource type="PackedScene" path="res://scenes/rewind/rewind_manager.tscn" id="campaign_rewind"]
+[ext_resource type="Script" uid="uid://djlx8ye825vbn" path="res://scripts/level_1.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://fsg11ik81dqv" path="res://assets/sprites/level_1/brace.png" id="art_brace"]
+[ext_resource type="Texture2D" uid="uid://bb62114bgliti" path="res://assets/sprites/level_1/cheese.png" id="art_cheese"]
+[ext_resource type="Texture2D" uid="uid://l3rd0tc5dy8v" path="res://assets/sprites/level_1/crate.png" id="art_crate"]
+[ext_resource type="Texture2D" uid="uid://cs5xm7srf1uj1" path="res://assets/sprites/level_1/dog.png" id="art_dog"]
+[ext_resource type="Texture2D" uid="uid://diyp0l58oftuw" path="res://assets/sprites/level_1/exit_sign.png" id="art_exit_sign"]
+[ext_resource type="Texture2D" uid="uid://ojye0k7g3cv4" path="res://assets/sprites/level_1/fence.png" id="art_fence"]
+[ext_resource type="Texture2D" uid="uid://cptwuviygxd7p" path="res://assets/sprites/level_1/flowerpot.png" id="art_flowerpot"]
+[ext_resource type="Texture2D" uid="uid://dsigjmclkas2f" path="res://assets/sprites/level_1/gate.png" id="art_gate"]
+[ext_resource type="Texture2D" uid="uid://cp7t2qfueg0on" path="res://assets/sprites/level_1/ground.png" id="art_ground"]
+[ext_resource type="Texture2D" uid="uid://bot1qgex6srj3" path="res://assets/sprites/level_1/lever.png" id="art_lever"]
+[ext_resource type="Texture2D" uid="uid://butiumbfswf86" path="res://assets/sprites/level_1/logs.png" id="art_logs"]
+[ext_resource type="Texture2D" uid="uid://v1fsw3rn1ens" path="res://assets/sprites/level_1/mouse.png" id="art_mouse"]
+[ext_resource type="Texture2D" uid="uid://c3a8w8trb7wgw" path="res://assets/sprites/level_1/owl.png" id="art_owl"]
+[ext_resource type="Texture2D" uid="uid://b6a6wtl80xykn" path="res://assets/sprites/level_1/shelf.png" id="art_shelf"]
+[ext_resource type="PackedScene" uid="uid://d1pvqyelaaw66" path="res://scenes/characters/cat.tscn" id="campaign_cat"]
+[ext_resource type="PackedScene" uid="uid://bvqqtlhv2hykw" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
+[ext_resource type="PackedScene" uid="uid://mw3sutpmakye" path="res://scenes/rewind/rewind_manager.tscn" id="campaign_rewind"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slime_green.tscn" id="campaign_slime_green"]
+[ext_resource type="PackedScene" uid="uid://co16dt04am7qk" path="res://scenes/characters/soldier.tscn" id="campaign_soldier"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/sword.tscn" id="campaign_weapon"]
+[ext_resource type="Texture2D" uid="uid://di4floyji06eh" path="res://assets/background/level_1/house_and_garden.png" id="home_background"]
+[ext_resource type="PackedScene" uid="uid://0gm4a3un6qjm" path="res://scenes/level_hud.tscn" id="hud"]
+[ext_resource type="Script" uid="uid://bfrkafovei485" path="res://scripts/level_platforming.gd" id="platforming_fix"]
+[ext_resource type="Script" uid="uid://b4kxib0h0cwca" path="res://scripts/interactables/inventory_pickup.gd" id="supply"]
+[ext_resource type="Texture2D" uid="uid://kvgmwdqhvm53" path="res://assets/sprites/coin.png" id="token"]
 
 [sub_resource type="RectangleShape2D" id="Box1"]
 size = Vector2(500, 40)
@@ -56,7 +54,7 @@ size = Vector2(34, 32)
 size = Vector2(34, 32)
 
 [sub_resource type="RectangleShape2D" id="Box11"]
-size = Vector2(145, 13)
+size = Vector2(144.5, 12.5)
 
 [sub_resource type="RectangleShape2D" id="Box12"]
 size = Vector2(14, 70)
@@ -86,161 +84,161 @@ size = Vector2(40, 8)
 texture_filter = 1
 script = ExtResource("1")
 
-[node name="Backdrop" type="Sprite2D" parent="."]
+[node name="Backdrop" type="Sprite2D" parent="." unique_id=695045103]
 z_index = -4
 position = Vector2(820, 300)
 scale = Vector2(2, 2)
 texture = ExtResource("home_background")
 
-[node name="Ambient" type="Node2D" parent="."]
+[node name="Ambient" type="Node2D" parent="." unique_id=1018489394]
 z_index = -1
 
-[node name="Mote0" type="Polygon2D" parent="Ambient"]
+[node name="Mote0" type="Polygon2D" parent="Ambient" unique_id=509665770]
 position = Vector2(1214, 357)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote1" type="Polygon2D" parent="Ambient"]
+[node name="Mote1" type="Polygon2D" parent="Ambient" unique_id=1862243264]
 position = Vector2(272, 230)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote2" type="Polygon2D" parent="Ambient"]
+[node name="Mote2" type="Polygon2D" parent="Ambient" unique_id=811532258]
 position = Vector2(1278, 165)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote3" type="Polygon2D" parent="Ambient"]
+[node name="Mote3" type="Polygon2D" parent="Ambient" unique_id=1828850195]
 position = Vector2(1030, 197)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote4" type="Polygon2D" parent="Ambient"]
+[node name="Mote4" type="Polygon2D" parent="Ambient" unique_id=1924620955]
 position = Vector2(811, 399)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote5" type="Polygon2D" parent="Ambient"]
+[node name="Mote5" type="Polygon2D" parent="Ambient" unique_id=1442934028]
 position = Vector2(595, 383)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote6" type="Polygon2D" parent="Ambient"]
+[node name="Mote6" type="Polygon2D" parent="Ambient" unique_id=1542686985]
 position = Vector2(737, 364)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote7" type="Polygon2D" parent="Ambient"]
+[node name="Mote7" type="Polygon2D" parent="Ambient" unique_id=1613189639]
 position = Vector2(121, 402)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote8" type="Polygon2D" parent="Ambient"]
+[node name="Mote8" type="Polygon2D" parent="Ambient" unique_id=983023726]
 position = Vector2(891, 146)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote9" type="Polygon2D" parent="Ambient"]
+[node name="Mote9" type="Polygon2D" parent="Ambient" unique_id=1141029295]
 position = Vector2(1200, 248)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote10" type="Polygon2D" parent="Ambient"]
+[node name="Mote10" type="Polygon2D" parent="Ambient" unique_id=796639831]
 position = Vector2(1374, 291)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote11" type="Polygon2D" parent="Ambient"]
+[node name="Mote11" type="Polygon2D" parent="Ambient" unique_id=1570803629]
 position = Vector2(1160, 257)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote12" type="Polygon2D" parent="Ambient"]
+[node name="Mote12" type="Polygon2D" parent="Ambient" unique_id=2017640424]
 position = Vector2(230, 337)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote13" type="Polygon2D" parent="Ambient"]
+[node name="Mote13" type="Polygon2D" parent="Ambient" unique_id=1071362475]
 position = Vector2(874, 202)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote14" type="Polygon2D" parent="Ambient"]
+[node name="Mote14" type="Polygon2D" parent="Ambient" unique_id=625449410]
 position = Vector2(1113, 250)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote15" type="Polygon2D" parent="Ambient"]
+[node name="Mote15" type="Polygon2D" parent="Ambient" unique_id=230208624]
 position = Vector2(339, 367)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote16" type="Polygon2D" parent="Ambient"]
+[node name="Mote16" type="Polygon2D" parent="Ambient" unique_id=1267408104]
 position = Vector2(401, 377)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote17" type="Polygon2D" parent="Ambient"]
+[node name="Mote17" type="Polygon2D" parent="Ambient" unique_id=1664146809]
 position = Vector2(196, 275)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote18" type="Polygon2D" parent="Ambient"]
+[node name="Mote18" type="Polygon2D" parent="Ambient" unique_id=1302718167]
 position = Vector2(842, 357)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote19" type="Polygon2D" parent="Ambient"]
+[node name="Mote19" type="Polygon2D" parent="Ambient" unique_id=683736812]
 position = Vector2(1230, 165)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote20" type="Polygon2D" parent="Ambient"]
+[node name="Mote20" type="Polygon2D" parent="Ambient" unique_id=2134967391]
 position = Vector2(1203, 134)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote21" type="Polygon2D" parent="Ambient"]
+[node name="Mote21" type="Polygon2D" parent="Ambient" unique_id=1589624564]
 position = Vector2(515, 175)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote22" type="Polygon2D" parent="Ambient"]
+[node name="Mote22" type="Polygon2D" parent="Ambient" unique_id=1932527386]
 position = Vector2(575, 260)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote23" type="Polygon2D" parent="Ambient"]
+[node name="Mote23" type="Polygon2D" parent="Ambient" unique_id=2094505221]
 position = Vector2(1015, 216)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote24" type="Polygon2D" parent="Ambient"]
+[node name="Mote24" type="Polygon2D" parent="Ambient" unique_id=1476617323]
 position = Vector2(1086, 336)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote25" type="Polygon2D" parent="Ambient"]
+[node name="Mote25" type="Polygon2D" parent="Ambient" unique_id=936050496]
 position = Vector2(558, 370)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote26" type="Polygon2D" parent="Ambient"]
+[node name="Mote26" type="Polygon2D" parent="Ambient" unique_id=1567143840]
 position = Vector2(886, 144)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote27" type="Polygon2D" parent="Ambient"]
+[node name="Mote27" type="Polygon2D" parent="Ambient" unique_id=1625495730]
 position = Vector2(305, 181)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote28" type="Polygon2D" parent="Ambient"]
+[node name="Mote28" type="Polygon2D" parent="Ambient" unique_id=953256279]
 position = Vector2(373, 351)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
 
-[node name="Mote29" type="Polygon2D" parent="Ambient"]
+[node name="Mote29" type="Polygon2D" parent="Ambient" unique_id=979804647]
 position = Vector2(58, 270)
 color = Color(1, 0.79, 0.49, 1)
 polygon = PackedVector2Array(-1, 0, 0, -1, 1, 0, 0, 1)
@@ -328,18 +326,21 @@ texture = ExtResource("art_shelf")
 region_enabled = true
 region_rect = Rect2(0, 0, 88, 32)
 
+[node name="CatMerchant" parent="." instance=ExtResource("cat_shop")]
+position = Vector2(824, 418)
+
 [node name="Characters" type="Node2D" parent="." unique_id=469648383]
 z_index = 3
 
-[node name="Human" parent="Characters" instance=ExtResource("campaign_soldier")]
-position = Vector2(68, 399)
+[node name="Human" parent="Characters" unique_id=541478151 instance=ExtResource("campaign_soldier")]
+position = Vector2(47, 416)
 collision_layer = 2
 collision_mask = 5
 allow_arrow_keys = true
 move_speed = 150.0
 jump_speed = 290.0
 
-[node name="Ginger" parent="Characters" instance=ExtResource("campaign_cat")]
+[node name="Ginger" parent="Characters" unique_id=1614453401 instance=ExtResource("campaign_cat")]
 position = Vector2(110, 408)
 collision_layer = 2
 collision_mask = 5
@@ -401,6 +402,7 @@ texture = ExtResource("art_brace")
 position = Vector2(514, 367)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CheeseChain/CollapsingShelf" unique_id=2008539348]
+position = Vector2(-0.25, 0.25)
 shape = SubResource("Box11")
 
 [node name="Visual" type="Sprite2D" parent="CheeseChain/CollapsingShelf" unique_id=1811016104]
@@ -575,9 +577,111 @@ polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
 color = Color(0.68, 0.85, 0.67, 1)
 polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
+[node name="Spikes3" type="Area2D" parent="Platforming" unique_id=1662831574]
+position = Vector2(434, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 402.0
+metadata/right_safe_x = 466.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes3" unique_id=277939694]
+position = Vector2(0, -3)
+shape = SubResource("Spikes1")
+
+[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes3" unique_id=1204186876]
+color = Color(0.92, 0.48, 0.43, 1)
+polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
+
+[node name="Base" type="Polygon2D" parent="Platforming/Spikes3" unique_id=115184714]
+color = Color(0.32, 0.21, 0.29, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
+
+[node name="Spikes4" type="Area2D" parent="Platforming" unique_id=1432036561]
+position = Vector2(1234, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 1202.0
+metadata/right_safe_x = 1266.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes4" unique_id=1145662802]
+position = Vector2(0, -3)
+shape = SubResource("Spikes1")
+
+[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes4" unique_id=762032721]
+color = Color(0.92, 0.48, 0.43, 1)
+polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
+
+[node name="Base" type="Polygon2D" parent="Platforming/Spikes4" unique_id=1305192028]
+color = Color(0.32, 0.21, 0.29, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
+
+[node name="Lift3" type="AnimatableBody2D" parent="Platforming" unique_id=329301555 groups=["level_floaters"]]
+position = Vector2(432, 392)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift3" unique_id=1863206912]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift3" unique_id=1636930514]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift3" unique_id=1581474720]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift4" type="AnimatableBody2D" parent="Platforming" unique_id=563405255 groups=["level_floaters"]]
+position = Vector2(472, 369)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4" unique_id=1380860043]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift4" unique_id=65443497]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift4" unique_id=696177388]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift5" type="AnimatableBody2D" parent="Platforming" unique_id=781043072 groups=["level_floaters"]]
+position = Vector2(1234, 393)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5" unique_id=432184435]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift5" unique_id=915712076]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift5" unique_id=988934964]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift6" type="AnimatableBody2D" parent="Platforming" unique_id=929703934 groups=["level_floaters"]]
+position = Vector2(1261, 365)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift6" unique_id=464087697]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift6" unique_id=1953836132]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift6" unique_id=242111822]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
 [node name="HUD" parent="." unique_id=1946776200 instance=ExtResource("hud")]
 
-[node name="Supply" type="Area2D" parent="."]
+[node name="Supply" type="Area2D" parent="." unique_id=499319119]
 position = Vector2(335, 413)
 collision_layer = 0
 collision_mask = 0
@@ -585,131 +689,29 @@ monitoring = false
 script = ExtResource("supply")
 item_name = "Garden token"
 
-[node name="Token" type="Sprite2D" parent="Supply"]
+[node name="Token" type="Sprite2D" parent="Supply" unique_id=42472394]
 texture = ExtResource("token")
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
 
-[node name="RewindManager" parent="." instance=ExtResource("campaign_rewind")]
+[node name="RewindManager" parent="." unique_id=1046265110 instance=ExtResource("campaign_rewind")]
 
-[node name="Encounter" type="Node2D" parent="."]
+[node name="Encounter" type="Node2D" parent="." unique_id=2016001851]
 
-[node name="Weapon" parent="Encounter" instance=ExtResource("campaign_weapon")]
+[node name="Weapon" parent="Encounter" unique_id=1033152376 instance=ExtResource("campaign_weapon")]
 position = Vector2(94, 420)
 
-[node name="Patrol1" parent="Encounter" instance=ExtResource("campaign_slime_green")]
+[node name="Patrol1" parent="Encounter" unique_id=121733056 instance=ExtResource("campaign_slime_green")]
 position = Vector2(691, 418)
-detect_inactive = false
 patrol_distance = 24.0
+detect_inactive = false
 
-[node name="Spikes3" type="Area2D" parent="Platforming"]
-position = Vector2(434, 418)
-collision_layer = 0
-collision_mask = 2
-metadata/left_safe_x = 402.0
-metadata/right_safe_x = 466.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes3"]
-position = Vector2(0, -3)
-shape = SubResource("Spikes1")
-
-[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes3"]
-color = Color(0.92, 0.48, 0.43, 1)
-polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
-
-[node name="Base" type="Polygon2D" parent="Platforming/Spikes3"]
-color = Color(0.32, 0.21, 0.29, 1)
-polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
-
-[node name="Spikes4" type="Area2D" parent="Platforming"]
-position = Vector2(1234, 418)
-collision_layer = 0
-collision_mask = 2
-metadata/left_safe_x = 1202.0
-metadata/right_safe_x = 1266.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes4"]
-position = Vector2(0, -3)
-shape = SubResource("Spikes1")
-
-[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes4"]
-color = Color(0.92, 0.48, 0.43, 1)
-polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
-
-[node name="Base" type="Polygon2D" parent="Platforming/Spikes4"]
-color = Color(0.32, 0.21, 0.29, 1)
-polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
-
-[node name="Lift3" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-position = Vector2(432, 392)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift3"]
-shape = SubResource("Lift1")
-one_way_collision = true
-
-[node name="Plank" type="Polygon2D" parent="Platforming/Lift3"]
-color = Color(0.26, 0.48, 0.47, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-
-[node name="Rim" type="Polygon2D" parent="Platforming/Lift3"]
-color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
-
-[node name="Lift4" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-position = Vector2(472, 369)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4"]
-shape = SubResource("Lift1")
-one_way_collision = true
-
-[node name="Plank" type="Polygon2D" parent="Platforming/Lift4"]
-color = Color(0.26, 0.48, 0.47, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-
-[node name="Rim" type="Polygon2D" parent="Platforming/Lift4"]
-color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
-
-[node name="Lift5" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-position = Vector2(1234, 393)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5"]
-shape = SubResource("Lift1")
-one_way_collision = true
-
-[node name="Plank" type="Polygon2D" parent="Platforming/Lift5"]
-color = Color(0.26, 0.48, 0.47, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-
-[node name="Rim" type="Polygon2D" parent="Platforming/Lift5"]
-color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
-
-[node name="Lift6" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
-position = Vector2(1261, 365)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift6"]
-shape = SubResource("Lift1")
-one_way_collision = true
-
-[node name="Plank" type="Polygon2D" parent="Platforming/Lift6"]
-color = Color(0.26, 0.48, 0.47, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
-
-[node name="Rim" type="Polygon2D" parent="Platforming/Lift6"]
-color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
-
-[node name="RuinsGuard1" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
+[node name="RuinsGuard1" parent="Encounter" unique_id=227765745 instance=ExtResource("campaign_demon_monster")]
 position = Vector2(458, 418)
-detect_inactive = false
 patrol_distance = 18.0
+detect_inactive = false
 
-[node name="RuinsGuard2" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
+[node name="RuinsGuard2" parent="Encounter" unique_id=943278350 instance=ExtResource("campaign_demon_monster")]
 position = Vector2(1319, 418)
-detect_inactive = false
 patrol_distance = 18.0
+detect_inactive = false

@@ -1,8 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="hud"]
-[ext_resource type="Texture2D" path="res://assets/sprites/FreeCat/1_Cat_Idle-Sheet.png" id="cat"]
-[ext_resource type="Texture2D" path="res://assets/sprites/soldier/Soldier_Idle.png" id="human"]
+[ext_resource type="Texture2D" path="res://assets/sprites/FinalCat/cat_idle_animation_final.png" id="cat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Character/male_hero-idle.png" id="human"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_hotbar.tscn" id="hotbar"]
 
 [sub_resource type="AtlasTexture" id="cat_icon"]
 atlas = ExtResource("cat")
@@ -11,7 +13,7 @@ filter_clip = true
 
 [sub_resource type="AtlasTexture" id="human_icon"]
 atlas = ExtResource("human")
-region = Rect2(37, 35, 25, 25)
+region = Rect2(49, 42, 26, 26)
 filter_clip = true
 
 [sub_resource type="StyleBoxFlat" id="panel"]
@@ -169,28 +171,12 @@ unique_name_in_owner = true
 [node name="StatsValues" type="Label" parent="Screen/StatsPanel/Rows"]
 unique_name_in_owner = true
 
-[node name="Inventory" type="VBoxContainer" parent="Screen/StatsPanel/Rows"]
-unique_name_in_owner = true
-visible = false
-mouse_filter = 2
-
-[node name="Divider" type="HSeparator" parent="Screen/StatsPanel/Rows/Inventory"]
-
-[node name="Title" type="Label" parent="Screen/StatsPanel/Rows/Inventory"]
-theme_type_variation = &"HeadingLabel"
-text = "Inventory"
-
-[node name="InventoryItems" type="Label" parent="Screen/StatsPanel/Rows/Inventory"]
-unique_name_in_owner = true
-text = "Empty"
-autowrap_mode = 3
-
 [node name="Guide" type="PanelContainer" parent="Screen"]
 anchor_right = 1.0
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
-offset_top = -88.0
+offset_top = -124.0
 offset_right = -16.0
 offset_bottom = -16.0
 grow_vertical = 0
@@ -237,6 +223,9 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 
+[node name="Hotbar" parent="Screen/Guide/Rows" instance=ExtResource("hotbar")]
+layout_mode = 2
+
 [node name="DeathNotice" type="PanelContainer" parent="Screen"]
 unique_name_in_owner = true
 visible = false
@@ -244,9 +233,9 @@ anchor_right = 1.0
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
-offset_top = -220.0
+offset_top = -270.0
 offset_right = -16.0
-offset_bottom = -156.0
+offset_bottom = -206.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("panel")
 
