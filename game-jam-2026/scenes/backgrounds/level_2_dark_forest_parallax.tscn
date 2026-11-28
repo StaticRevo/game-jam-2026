@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/background/level_2_dark_forest_background_final_layered_green.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/background/level_2_dark_forest_background_final_layered_green_dogwater.png" id="sheet"]
 [ext_resource type="Script" path="res://scripts/backgrounds/atlas_parallax.gd" id="layout"]
 [ext_resource type="Script" path="res://scripts/backgrounds/atlas_parallax_layer.gd" id="layer"]
 

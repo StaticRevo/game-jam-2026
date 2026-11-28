@@ -149,7 +149,7 @@ func advance_movement(delta: float, pushing_crate: bool = false) -> void:
 
 	var pushing: bool = pushing_crate and grounded and direction != 0.0 and not combat.is_attacking() and sprite.sprite_frames.has_animation(&"push")
 	sprite.skew = direction * 0.16 if pushing else 0.0
-	if combat.is_attacking():
+
 	if combat.is_attacking() or is_using_consumable():
 		return
 	if not interaction_motion.is_running():

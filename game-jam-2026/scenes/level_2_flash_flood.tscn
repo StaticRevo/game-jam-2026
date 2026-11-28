@@ -1,8 +1,10 @@
-[gd_scene format=3 uid="uid://vv2fduk7mekp"]
+[gd_scene format=3 uid="uid://b2ihvxomdqm20"]
 
 [ext_resource type="PackedScene" uid="uid://dirravn31ou33" path="res://scenes/level_2.tscn" id="base"]
 [ext_resource type="Texture2D" uid="uid://ojghl8tj3g6l" path="res://assets/sprites/level_2/teal.png" id="cap_teal"]
 [ext_resource type="Texture2D" uid="uid://b1dkym0e7ud6c" path="res://assets/sprites/level_2/violet.png" id="cap_violet"]
+[ext_resource type="Texture2D" uid="uid://b8sk72cwq7o66" path="res://assets/background/level_2_dark_forest_last_scene_sky_tree_background-_orange_Sheet_flash_flood.png" id="ending_route"]
+[ext_resource type="Texture2D" uid="uid://cd3r4urhmls3w" path="res://assets/background/level_2_dark_forest_background_final_layered_orange_flash_flood.png" id="forest_route"]
 [ext_resource type="PackedScene" uid="uid://bvqqtlhv2hykw" path="res://scenes/enemies/demon_monster.tscn" id="guard"]
 [ext_resource type="Texture2D" uid="uid://6vtdodmv6txg" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
 
@@ -18,27 +20,33 @@ size = Vector2(63, 9)
 [sub_resource type="RectangleShape2D" id="Runoff2"]
 size = Vector2(81, 9)
 
-[node name="Level2" unique_id=177486532 instance=ExtResource("base")]
+[node name="Level4" unique_id=177486532 instance=ExtResource("base")]
 flood_stage = 2
 melody = Array[StringName]([&"Amber", &"Teal", &"Violet", &"Fern", &"Rose"])
 
-[node name="StartingSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="47" unique_id=1705984259]
+[node name="ForestParallax" parent="." index="0"]
+process_mode = 3
+process_priority = 1110
+forest_sheet = ExtResource("forest_route")
+ending_sheet = ExtResource("ending_route")
+
+[node name="StartingSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="11" unique_id=1705984259]
 offset_top = 305.0
 offset_bottom = 325.0
 
-[node name="Relief" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="48" unique_id=124189389]
+[node name="Relief" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="12" unique_id=124189389]
 offset_left = 106.0
 offset_top = 336.0
 offset_right = 198.0
 offset_bottom = 358.0
 
-[node name="PedalSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="49" unique_id=494228214]
+[node name="PedalSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="13" unique_id=494228214]
 offset_left = 399.0
 offset_top = 319.0
 offset_right = 511.0
 offset_bottom = 339.0
 
-[node name="RootSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="50" unique_id=677808580]
+[node name="RootSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="14" unique_id=677808580]
 offset_left = 521.0
 offset_top = 319.0
 offset_right = 641.0

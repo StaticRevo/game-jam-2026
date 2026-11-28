@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5pqxwdos665f"
-path="res://.godot/imported/level_2_dark_forest_background_final_layered_green.png-19fdd2664b53e08a631a0b76113ad5af.ctex"
+uid="uid://cd3r4urhmls3w"
+path="res://.godot/imported/level_2_dark_forest_background_final_layered_orange_flash_flood.png-843c9ba87dc4e99b5ab35b85435c3c5c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/background/level_2_dark_forest_background_final_layered_green.png"
-dest_files=["res://.godot/imported/level_2_dark_forest_background_final_layered_green.png-19fdd2664b53e08a631a0b76113ad5af.ctex"]
+source_file="res://assets/background/level_2_dark_forest_background_final_layered_orange_flash_flood.png"
+dest_files=["res://.godot/imported/level_2_dark_forest_background_final_layered_orange_flash_flood.png-843c9ba87dc4e99b5ab35b85435c3c5c.ctex"]
 
 [params]
 

@@ -320,4 +320,3 @@ func _card_line(box: VBoxContainer, text: String, size: int, col: Color) -> Labe
 func _pop(label: Label) -> void:
 	var t := label.create_tween()
 	t.tween_property(label, "modulate:a", 1.0, 0.3)
-
