@@ -143,6 +143,18 @@ func _build_volume(page: VBoxContainer) -> void:
 	)
 
 func _build_keybinds(page: VBoxContainer) -> void:
+	var label := Label.new()
+	label.text = "Character facing"
+	page.add_child(label)
+	var facing := OptionButton.new()
+	facing.name = "CharacterFacing"
+	facing.add_item("Keyboard movement")
+	facing.add_item("Mouse cursor")
+	facing.select(int(player_settings.face_mouse))
+	page.add_child(facing)
+	facing.item_selected.connect(func(index: int) -> void:
+		player_settings.face_mouse = index == 1
+	)
 	for action in LABELS:
 		var button := Button.new()
 		button.custom_minimum_size.y = 34
@@ -159,6 +171,7 @@ func _build_keybinds(page: VBoxContainer) -> void:
 	reset.pressed.connect(func() -> void:
 		waiting_for = &""
 		player_settings.reset_keys()
+		facing.select(int(player_settings.face_mouse))
 		status.text = "Default controls restored."
 		_refresh_bindings()
 	)

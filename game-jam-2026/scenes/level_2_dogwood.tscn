@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://d1k3ulnuc0kpd"]
+
+[ext_resource type="PackedScene" uid="uid://dirravn31ou33" path="res://scenes/level_2.tscn" id="base"]
+
+[node name="Level2" unique_id=257066243 instance=ExtResource("base")]
+route_title = "Chapter 2: Dogwood Trail"
+
+[node name="ForestParallax" parent="." index="0"]
+process_mode = 3
+process_priority = 1110
+
+[node name="StartingSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="11" unique_id=1705984259]
+offset_top = 305.0
+offset_bottom = 325.0
+
+[node name="Relief" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="12" unique_id=124189389]
+offset_left = 106.0
+offset_top = 336.0
+offset_right = 198.0
+offset_bottom = 358.0
+
+[node name="PedalSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="13" unique_id=494228214]
+offset_left = 399.0
+offset_top = 319.0
+offset_right = 511.0
+offset_bottom = 339.0
+
+[node name="RootSign" parent="Scenery" parent_id_path=PackedInt32Array(1100228706) index="14" unique_id=677808580]
+offset_left = 521.0
+offset_top = 319.0
+offset_right = 641.0
+offset_bottom = 339.0
+
+[node name="WheelSign" parent="Sluice" parent_id_path=PackedInt32Array(604388373) index="10" unique_id=1893578179]
+offset_left = 899.0
+offset_top = 346.0
+offset_right = 1011.0
+offset_bottom = 366.0
+
+[node name="RootMark" parent="Sluice" parent_id_path=PackedInt32Array(604388373) index="11" unique_id=2035395472]
+offset_left = 1029.0
+offset_top = 346.0
+offset_right = 1129.0
+offset_bottom = 366.0
+
+[node name="CanopyMark" parent="Sluice" parent_id_path=PackedInt32Array(604388373) index="12" unique_id=1603431283]
+offset_top = 225.0
+offset_bottom = 245.0
+
+[node name="TrailMark" parent="Sluice" parent_id_path=PackedInt32Array(604388373) index="13" unique_id=808393517]
+offset_left = 1769.0
+offset_top = 335.0
+offset_right = 1881.0
+offset_bottom = 355.0

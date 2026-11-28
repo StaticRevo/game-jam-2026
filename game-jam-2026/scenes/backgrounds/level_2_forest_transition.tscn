@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/backgrounds/level_2_parallax_transition.gd" id="transition"]
+[ext_resource type="PackedScene" path="res://scenes/backgrounds/level_2_dark_forest_parallax.tscn" id="forest"]
+[ext_resource type="PackedScene" path="res://scenes/backgrounds/level_2_dark_forest_ending_parallax.tscn" id="ending"]
+
+[node name="ForestParallax" type="Node2D"]
+script = ExtResource("transition")
+
+[node name="Opening" parent="." instance=ExtResource("forest")]
+
+[node name="Destination" parent="." instance=ExtResource("ending")]
+
+[node name="TransitionStart" type="Marker2D" parent="."]
+position = Vector2(1360, 418)
+
+[node name="TransitionEnd" type="Marker2D" parent="."]
+position = Vector2(1530, 418)

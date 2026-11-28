@@ -19,6 +19,10 @@ func _ready() -> void:
 	destination.transition_driven = true
 	opening.set_process(false)
 	destination.set_process(false)
+	# Level 1 places the cottage and near pines directly on its terrain.
+	opening.composite.get_node("BrokenHouse").hide()
+	opening.composite.get_node("Pines").hide()
+	destination.composite.get_node("Pines").hide()
 	if not Engine.is_editor_hint():
 		update_backgrounds()
 

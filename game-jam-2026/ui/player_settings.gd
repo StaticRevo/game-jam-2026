@@ -15,6 +15,7 @@ const DEFAULT_KEYS := {
 	&"restart": KEY_R,
 }
 var keys: Dictionary = DEFAULT_KEYS.duplicate()
+var face_mouse := false
 var volume := 100.0
 var fullscreen := false
 var resolution := Vector2i(1152, 648)
@@ -45,6 +46,7 @@ func _initialize_settings() -> void:
 	initialized = true
 	var config := ConfigFile.new()
 	if config.load(CONFIG_PATH) == OK:
+		face_mouse = bool(config.get_value("controls", "face_mouse", false))
 		volume = clampf(float(config.get_value("audio", "volume", 100.0)), 0, 100)
 		fullscreen = bool(config.get_value("display", "fullscreen", false))
 		var stored_size: Variant = config.get_value("display", "resolution", resolution)
@@ -98,6 +100,7 @@ func rebind(action: StringName, key: int) -> bool:
 
 func reset_keys() -> void:
 	keys = DEFAULT_KEYS.duplicate()
+	face_mouse = false
 	for action in keys:
 		_apply_key(action)
 
@@ -157,6 +160,7 @@ func _apply_window_size() -> void:
 
 func save() -> Error:
 	var config := ConfigFile.new()
+	config.set_value("controls", "face_mouse", face_mouse)
 	config.set_value("audio", "volume", volume)
 	config.set_value("display", "fullscreen", fullscreen)
 	config.set_value("display", "resolution", resolution)

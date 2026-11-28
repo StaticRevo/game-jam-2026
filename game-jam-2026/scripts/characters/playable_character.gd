@@ -7,7 +7,13 @@ const BOOST_DURATION: float = 0.65
 const BOOST_MULTIPLIER: float = 1.5
 const BOOST_STAMINA_COST: float = 25.0
 
+const Consumable = preload("res://scripts/items/consumable_data.gd")
+const PotionPresentation = preload("res://scripts/characters/potion_presentation.gd")
+const SIP_AT := 0.25
+const DRINK_LENGTH := 0.46
+
 const HeavyCrate = preload("res://scripts/interactables/heavy_crate.gd")
+const Settings = preload("res://ui/player_settings.gd")
 
 @export var allow_arrow_keys := false
 @export var move_speed: float = 130.0
@@ -22,6 +28,7 @@ const HeavyCrate = preload("res://scripts/interactables/heavy_crate.gd")
 var is_active: bool = false
 var death_floor_y := INF
 var _dead := false
+var _death_pose_tween: Tween
 var boost_time_remaining: float = 0.0
 
 @onready var health: float = max_health
@@ -36,6 +43,13 @@ var coins := 0:
 			coins_changed.emit(coins)
 var speed_potion_time := 0.0
 var shield_potion_time := 0.0
+var consuming_item: Consumable
+var consume_elapsed := 0.0
+var _sip_committed := false
+var potion_feedback_text := ""
+var potion_feedback_color := Color.WHITE
+var potion_feedback_left := 0.0
+var _potion_visual: Node2D
 
 var inventory: Array[String] = []
 var inventory_data: Dictionary = {}
@@ -48,15 +62,19 @@ var grounded := false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var combat = $Combat
+@onready var _settings := Settings.for_tree(get_tree()) as Settings
 
 func _ready() -> void:
+	if is_in_group(&"human"):
+		_potion_visual = PotionPresentation.new()
+		add_child(_potion_visual)
 	for peer in get_tree().get_nodes_in_group(&"playable_character"):
 		if peer is PhysicsBody2D and peer != self:
 			add_collision_exception_with(peer)
 			peer.add_collision_exception_with(self)
 
 func rewind_properties() -> Array:
-	return [&"is_active", &"boost_time_remaining", &"health", &"stamina", &"inventory", &"inventory_data", &"coins", &"speed_potion_time", &"shield_potion_time", &"selected_inventory_slot", &"grounded"]
+	return [&"is_active", &"boost_time_remaining", &"health", &"stamina", &"inventory", &"inventory_data", &"coins", &"speed_potion_time", &"shield_potion_time", &"consuming_item", &"consume_elapsed", &"_sip_committed", &"potion_feedback_text", &"potion_feedback_color", &"potion_feedback_left", &"selected_inventory_slot", &"grounded"]
 
 func capture_rewind_state() -> Array:
 	return interaction_motion.capture()
@@ -68,21 +86,34 @@ func _physics_process(delta: float) -> void:
 	advance_movement(delta)
 
 func movement_axis() -> float:
+	if is_using_consumable():
+		return 0.0
 	var axis := Input.get_axis("move_left", "move_right")
 	if allow_arrow_keys and is_zero_approx(axis):
 		return Input.get_axis("ui_left", "ui_right")
 	return axis
 
-func advance_movement(delta: float) -> void:
+func update_facing(movement_direction: float, pushing := false) -> void:
+	if not is_active:
+		return
+	var facing := movement_direction
+	if _settings.face_mouse and not pushing:
+		var mouse_offset := get_global_mouse_position().x - global_position.x
+		facing = signf(mouse_offset) if absf(mouse_offset) > 2.0 else 0.0
+	if not is_zero_approx(facing):
+		sprite.flip_h = facing < 0.0
+
+func advance_movement(delta: float, pushing_crate: bool = false) -> void:
 	if _dead:
 		return
 
 	speed_potion_time = maxf(0, speed_potion_time - delta)
 	shield_potion_time = maxf(0, shield_potion_time - delta)
 	interaction_motion.advance(delta)
+	_advance_consumable(delta)
 	boost_time_remaining = maxf(0.0, boost_time_remaining - delta)
 	var direction := 0.0
-	if is_active:
+	if is_active and not is_using_consumable():
 		direction = movement_axis()
 		if Input.is_action_just_pressed("speed_boost") and boost_time_remaining == 0.0 and stamina >= BOOST_STAMINA_COST:
 			stamina -= BOOST_STAMINA_COST
@@ -93,7 +124,7 @@ func advance_movement(delta: float) -> void:
 		elif grounded and boost_time_remaining == 0.0:
 			stamina = minf(max_stamina, stamina + stamina_recovery * delta)
 
-	var speed := move_speed * BOOST_MULTIPLIER if boost_time_remaining > 0.0 or speed_potion_time > 0.0 else move_speed
+	var speed := effective_move_speed()
 	if direction != 0.0:
 		velocity.x = direction * speed
 	elif grounded:
@@ -113,12 +144,16 @@ func advance_movement(delta: float) -> void:
 			var crate := collision.get_collider() as HeavyCrate
 			if crate != null and collision.get_normal().x * direction < -0.7:
 				crate.push(self, Vector2(direction * move_speed * 0.5 * delta, 0.0))
+				pushing_crate = true
 				break
 
-	if combat.is_attacking():
+	var pushing: bool = pushing_crate and grounded and direction != 0.0 and not combat.is_attacking() and sprite.sprite_frames.has_animation(&"push")
+	sprite.skew = direction * 0.16 if pushing else 0.0
+
+	if combat.is_attacking() or is_using_consumable():
 		return
-	if direction != 0.0:
-		sprite.flip_h = direction < 0.0
+	if not interaction_motion.is_running():
+		update_facing(direction, pushing)
 	var animation := &"idle"
 	if not is_on_floor():
 		var airborne_animation := &"jump" if velocity.y < 0.0 else &"fall"
@@ -127,11 +162,13 @@ func advance_movement(delta: float) -> void:
 				airborne_animation = &"fall_start"
 		if sprite.sprite_frames.has_animation(airborne_animation):
 			animation = airborne_animation
+	elif pushing:
+		animation = &"push"
 	elif absf(get_real_velocity().x) > 2.0:
 		animation = &"run" if speed > move_speed and sprite.sprite_frames.has_animation(&"run") else move_animation
 	var moving := is_on_floor() and animation != &"idle"
 	var reference_speed := speed if animation == &"run" and move_animation != &"run" else move_speed
-	var cadence := clampf(absf(get_real_velocity().x) / maxf(reference_speed, 1.0), 0.45, 2.0) if moving else 1.0
+	var cadence := clampf(absf(get_real_velocity().x) / maxf(reference_speed, 1.0), 0.45, 2.0) if moving and not pushing else 1.0
 	if sprite.animation != animation or (moving and not is_equal_approx(sprite.get_playing_speed(), cadence)):
 		sprite.play(animation, cadence)
 
@@ -139,7 +176,7 @@ func equip_weapon(pickup: Area2D) -> bool:
 	return combat.equip(pickup)
 
 func get_interaction_target() -> Area2D:
-	if _dead or not is_active or combat.is_attacking() or Rewind.blocks_contacts(self):
+	if _dead or not is_active or combat.is_attacking() or is_using_consumable() or Rewind.blocks_contacts(self):
 		return null
 
 	var nearest: Area2D
@@ -203,7 +240,9 @@ func die() -> void:
 	collision_mask = 0
 	interaction_area.set_deferred("monitoring", false)
 	combat.cancel_attack()
+	_finish_consumable()
 	_cancel_interaction_animation()
+	sprite.skew = 0.0
 	if sprite.sprite_frames.has_animation(&"death"):
 		sprite.play(&"death")
 	elif is_in_group(&"human"):
@@ -211,10 +250,10 @@ func die() -> void:
 		sprite.set_frame_and_progress(0, 0.0)
 		sprite.pause()
 		var side := -1.0 if sprite.flip_h else 1.0
-		var collapse := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		collapse.tween_property(sprite, "rotation", side * PI / 2.0, 0.20)
-		collapse.tween_property(sprite, "position", sprite_rest_position + Vector2(-side * 5.0, 10.0), 0.20)
-		collapse.tween_property(sprite, "modulate", Color(0.65, 0.69, 0.74, 0.9), 0.20)
+		_death_pose_tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		_death_pose_tween.tween_property(sprite, "rotation", side * PI / 2.0, 0.20)
+		_death_pose_tween.tween_property(sprite, "position", sprite_rest_position + Vector2(-side * 5.0, 10.0), 0.20)
+		_death_pose_tween.tween_property(sprite, "modulate", Color(0.65, 0.69, 0.74, 0.9), 0.20)
 	else:
 		sprite.pause()
 		sprite.rotation = -PI / 2.0 if sprite.flip_h else PI / 2.0
@@ -224,6 +263,28 @@ func die() -> void:
 	if manager != null:
 		manager.lock_for_attempt()
 	died.emit(self)
+
+func respawn_at(checkpoint_position: Vector2, layers: Vector2i) -> void:
+	if _death_pose_tween != null:
+		_death_pose_tween.kill()
+		_death_pose_tween = null
+	_dead = false
+	global_position = checkpoint_position
+	velocity = Vector2.ZERO
+	grounded = false
+	health = max_health
+	stamina = max_stamina
+	boost_time_remaining = 0.0
+	collision_layer = layers.x
+	collision_mask = layers.y
+	interaction_area.monitoring = true
+	combat.cancel_attack()
+	_cancel_interaction_animation()
+	sprite.position = sprite_rest_position
+	sprite.rotation = 0.0
+	sprite.skew = 0.0
+	sprite.modulate = Color.WHITE
+	sprite.play(&"idle")
 
 func _item_quantities() -> Dictionary:
 	var quantities := {}
@@ -270,15 +331,63 @@ func buy_consumable(data: Resource) -> String:
 	coins -= data.price
 	return ""
 
-func use_consumable(data: Resource, recipient: Node) -> Dictionary:
+func effective_move_speed() -> float:
+	var boost := BOOST_MULTIPLIER if boost_time_remaining > 0.0 else 1.0
+	var potion := Consumable.SPEED_MULTIPLIER if speed_potion_time > 0.0 else 1.0
+	return move_speed * maxf(boost, potion)
+
+func is_using_consumable() -> bool:
+	return consuming_item != null
+
+func drink_lift() -> float:
+	return smoothstep(0.0, SIP_AT, consume_elapsed) * (1.0 - smoothstep(SIP_AT + 0.04, DRINK_LENGTH, consume_elapsed))
+
+func use_consumable(data: Consumable) -> Dictionary:
 	if _dead or not is_in_group(&"human") or Rewind.blocks_events(self):
 		return {"error": "Item unavailable"}
-	var key := String(data.item_id)
-	if not inventory.has(key):
+	if is_using_consumable() or combat.is_attacking():
+		return {"error": "Finish the current action first"}
+	if data == null or not inventory.has(String(data.item_id)):
 		return {"error": "None in inventory"}
-	var error: String = data.restriction(recipient)
+	var error := data.restriction(self)
 	if not error.is_empty():
 		return {"error": error}
-	if not remove_inventory_item(key):
-		return {"error": "None in inventory"}
-	return {"effect": data.apply_to(recipient)}
+	_cancel_interaction_animation()
+	sprite.play(&"idle")
+	consuming_item = data
+	consume_elapsed = 0.0
+	_sip_committed = false
+	return {}
+
+func _advance_consumable(delta: float) -> void:
+	potion_feedback_left = maxf(0.0, potion_feedback_left - delta)
+	if not is_using_consumable():
+		return
+	consume_elapsed += delta
+	var side := -1.0 if sprite.flip_h else 1.0
+	sprite.rotation = -side * 0.055 * drink_lift()
+	if not _sip_committed and consume_elapsed >= SIP_AT:
+		_sip_committed = true
+		_commit_consumable(consuming_item)
+	if consume_elapsed >= DRINK_LENGTH:
+		_finish_consumable()
+
+func _commit_consumable(data: Consumable) -> void:
+	var error := data.restriction(self)
+	if error.is_empty() and not remove_inventory_item(String(data.item_id)):
+		error = "None in inventory"
+	potion_feedback_left = 1.0
+	if not error.is_empty():
+		potion_feedback_text = error
+		potion_feedback_color = Color("#f2a39b")
+		return
+	potion_feedback_text = data.apply_to(self)
+	potion_feedback_color = data.effect_color()
+	_potion_visual.show_effect()
+
+func _finish_consumable() -> void:
+	if is_using_consumable():
+		sprite.rotation = 0.0
+	consuming_item = null
+	consume_elapsed = 0.0
+	_sip_committed = false

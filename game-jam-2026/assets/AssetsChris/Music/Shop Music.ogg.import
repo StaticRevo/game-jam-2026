@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bu8sfnyaon8lp"
+path="res://.godot/imported/Shop Music.ogg-6bd9af696cdb4022fa7372dda7c0669e.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/AssetsChris/Music/Shop Music.ogg"
+dest_files=["res://.godot/imported/Shop Music.ogg-6bd9af696cdb4022fa7372dda7c0669e.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

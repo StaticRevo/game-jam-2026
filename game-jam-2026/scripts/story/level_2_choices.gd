@@ -55,7 +55,8 @@ func _apply() -> void:
 		var t := dog.create_tween()
 		t.tween_property(dog, "position:x", pedal.position.x, 2.2)
 		t.tween_callback(ButterflySignal.spawn.bind(dog))
-	if mice_help or dog_follows or StoryState.happens("flood"):
+	if mice_help or dog_follows or StoryState.happens("startled_dog") or StoryState.happens("frightened_mouse") or StoryState.happens("flood"):
+		level.set("reaction_caption", "memory")
 		_opening.call_deferred()
 
 
@@ -79,17 +80,63 @@ func objective(text: String) -> String:
 ## A short opening shot for each thing Level 1 changed: a sepia "memory"
 ## bubble of the cause pops above the effect, and a butterfly links them.
 func _opening() -> void:
-	await level.get_tree().create_timer(0.6).timeout
-	if not is_instance_valid(level):
+	if not is_inside_tree():
 		return
-	if int(level.get("flood_stage")) > 0 and level.has_node("Platforming/Runoff0"):
-		await _memory(level.get_node("Platforming/Runoff0"), _barrel_icon())
+	if level.has_node("Platforming/Runoff0"):
+		if StoryState.happens("startled_dog"):
+			await _show_spillway(DOG_TEXTURE, false)
+		elif StoryState.happens("frightened_mouse"):
+			await _show_spillway(preload("res://assets/sprites/level_1/mouse.png"), true)
+		elif StoryState.happens("flood"):
+			await _memory(level.get_node("Platforming/Runoff0"), _barrel_icon())
 	if mice_help:
-		await _memory(level.get_node("Sluice/CanopyMouse"), _crumbs_icon())
+		var mouse: Sprite2D = level.get_node("Sluice/CanopyMouse")
+		var landing := mouse.position
+		mouse.position -= Vector2(54, 0)
+		await _memory(mouse, _crumbs_icon())
+		var scurry := mouse.create_tween()
+		scurry.tween_property(mouse, "position", landing, 0.9)
+		await scurry.finished
+		await level._take_up_slack(mouse)
+		await create_tween().tween_interval(0.7).finished
 	if dog_follows and is_instance_valid(dog):
 		await _memory(dog, _heart_icon(), 2.3)
 	level.set("reaction_caption", "")
 	level.set("reaction_focus", null)
+
+
+func _show_spillway(animal_texture: Texture2D, high_water: bool) -> void:
+	var pool: Area2D = level.get_node("Platforming/Runoff0")
+	level.set("reaction_focus", pool)
+	var gate := Sprite2D.new()
+	gate.texture = preload("res://assets/sprites/level_1/gate.png")
+	gate.position = Vector2(-38, -20)
+	gate.z_index = 4
+	pool.add_child(gate)
+	var animal := Sprite2D.new()
+	animal.texture = animal_texture
+	animal.position = gate.position + Vector2(-72, 5)
+	animal.z_index = 5
+	pool.add_child(animal)
+	var water := pool.get_node("Water") as Polygon2D
+	var foam := pool.get_node("Foam") as Line2D
+	water.scale.x = 0.12
+	foam.scale.x = 0.12
+	var action := pool.create_tween()
+	action.tween_interval(0.7)
+	action.tween_property(animal, "position:x", gate.position.x, 0.9)
+	action.tween_callback(ButterflySignal.travel.bind(animal, gate, 0.6))
+	action.tween_interval(0.65)
+	action.tween_property(gate, "rotation", 1.55 if high_water else 0.85, 0.45)
+	action.tween_property(animal, "position", Vector2(105, -12), 0.72)
+	action.parallel().tween_property(water, "scale:x", 1.0, 1.05)
+	action.parallel().tween_property(foam, "scale:x", 1.0, 1.05)
+	action.tween_interval(1.2)
+	action.tween_property(gate, "modulate:a", 0.0, 0.25)
+	action.parallel().tween_property(animal, "modulate:a", 0.0, 0.25)
+	await action.finished
+	gate.queue_free()
+	animal.queue_free()
 
 
 func _memory(effect: Node2D, icon: Node2D, wait: float = 0.0) -> void:
@@ -136,9 +183,9 @@ func _memory(effect: Node2D, icon: Node2D, wait: float = 0.0) -> void:
 		var tip := bubble.create_tween()
 		tip.tween_property(icon, "rotation", -1.4, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		await tip.finished
-	await level.get_tree().create_timer(0.35).timeout
-	ButterflySignal.travel(bubble, effect, 0.55)
-	await level.get_tree().create_timer(0.55).timeout
+	await level.get_tree().create_timer(0.8).timeout
+	ButterflySignal.travel(bubble, effect, 0.85)
+	await level.get_tree().create_timer(0.85).timeout
 	ReactionJuice.flash(level, effect, 0.35)
 	StoryFX.exclaim(effect)
 	StoryFX.sparkles(effect, 6)
@@ -197,10 +244,10 @@ func missed_lines() -> Array[String]:
 	var out: Array[String] = []
 	if not mice_help:
 		out.append("What if you had shared your food with the mouse?")
-	if not dog_follows:
-		out.append("What if you had been kind to the dog?")
-	if StoryState.happens("flood"):
-		out.append("What if something had shielded the rain barrel?")
+	if not StoryState.has_choice("l1_dog"):
+		out.append("What if Ginger had startled the dog?")
+	if not StoryState.happens("frightened_mouse"):
+		out.append("What if Ginger had pounced on the mouse?")
 	return out
 
 
@@ -273,4 +320,3 @@ func _card_line(box: VBoxContainer, text: String, size: int, col: Color) -> Labe
 func _pop(label: Label) -> void:
 	var t := label.create_tween()
 	t.tween_property(label, "modulate:a", 1.0, 0.3)
-

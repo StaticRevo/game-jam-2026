@@ -169,6 +169,15 @@ radius = 72.0
 texture_filter = 1
 collision_layer = 2
 script = ExtResource("enemy")
+movement_speed = 31.0
+patrol_distance = 64.0
+detection_radius = 92.0
+chase_speed = 53.0
+pursuit_range = 145.0
+jump_speed = 250.0
+safe_drop = 24.0
+search_duration = 1.3
+aggression = 0.32
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=600919004]
 position = Vector2(0, -12)

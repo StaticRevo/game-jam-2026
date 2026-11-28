@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b2bj1uvuvrdc0"
+path="res://.godot/imported/Pause Menu music.ogg-94cf0e44e88e31f471a683ce960b79fa.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/AssetsChris/Music/Pause Menu music.ogg"
+dest_files=["res://.godot/imported/Pause Menu music.ogg-94cf0e44e88e31f471a683ce960b79fa.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
