@@ -36,7 +36,7 @@ func _run():
 	l._start_crossing()
 	await _wait_chain(l, "bridge_open", "l2bridge")
 	var br = l.get_node("Crossing/Bridge")
-	check(br.position.distance_to(Vector2(710, 425.5)) < 0.5 and absf(br.rotation) < 0.01 and br.collision_layer == 1, "swamp bridge down")
+	check(br.position.distance_to(Vector2(608, 425.5)) < 0.5 and absf(br.rotation) < 0.01 and br.collision_layer == 1, "swamp bridge down")
 	check(absf(l.get_node("Terrain/TunnelRoof").position.y - 314.0) < 0.5, "roots lifted")
 	l.flow = 1
 	l._guide_mouse(l.get_node("Sluice/BurrowMouse"), Vector2(1360, 410.5), true)
@@ -44,7 +44,7 @@ func _run():
 	l._guide_mouse(l.get_node("Sluice/CanopyMouse"), Vector2(1374, 410.5), false)
 	await _wait_chain(l, "boardwalk_open", "l2walk")
 	var w = l.get_node("Sluice/Boardwalk")
-	check(w.position.distance_to(Vector2(1485, 425.5)) < 0.5 and w.collision_layer == 1, "boardwalk up")
+	check(w.position.distance_to(Vector2(1620, 425.5)) < 0.5 and w.collision_layer == 1, "boardwalk up")
 	check(l.get_node("Sluice/CanopyMouse").position.distance_to(Vector2(1374, 410.5)) < 13.5, "canopy mouse home")
 	await frames(120)
 	check(get_nodes_in_group(&"story_fx").size() < 200, "effects cleaned up over time")

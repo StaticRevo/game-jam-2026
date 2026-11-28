@@ -17,28 +17,12 @@ var garden_latch_open := false
 var reaction_caption := ""
 var reaction_focus: Node2D
 
-var garden_post := Polygon2D.new()
 var ambient_time := 0.0
 
-const RoofTrail = preload("res://scripts/chain_route.gd")
 const StoryOwl = preload("res://scripts/story_owl.gd")
 
 func _restore_roof_scene_nodes() -> void:
-	if not has_node("SideTrail"):
-		var trail := RoofTrail.new()
-		trail.name = "SideTrail"
-		trail.position = Vector2(859, 418)
-		trail.steps = PackedVector2Array([
-			Vector2(38, -24), Vector2(92, -45), Vector2(146, -66),
-			Vector2(202, -88), Vector2(259, -105), Vector2(318, -105),
-			Vector2(374, -93), Vector2(431, -104), Vector2(491, -99)
-		])
-		trail.collision_layer = 4
-		trail.collision_mask = 0
-		trail.monitoring = false
-		trail.add_to_group("interactable")
-		add_child(trail)
-
+	# The roof-walk side trail was removed: it let the human skip the flowerpot chain.
 	var perch_sprite := $CheeseChain/Owl as Sprite2D
 	if not perch_sprite is StoryOwl:
 		var owl := StoryOwl.new()
@@ -56,16 +40,6 @@ func _ready() -> void:
 	_resize_hud()
 	$CheeseChain/Mouse.hide()
 	$CheeseChain/Owl.hide()
-	# Place the owl's landing post on the garden bank.
-	garden_post.name = "GardenLandingPost"
-	garden_post.position = Vector2(674, 345)
-	garden_post.color = Color("#88654f")
-	garden_post.z_index = -1
-	garden_post.polygon = PackedVector2Array([
-		Vector2(-14,0), Vector2(13,0), Vector2(13,4), Vector2(4,6),
-		Vector2(4,73), Vector2(-3,73), Vector2(-3,17), Vector2(-14,6)
-	])
-	$CheeseChain.add_child(garden_post)
 	shelf.rotation = PI / 2.0
 	shelf.position = Vector2(495, 335)
 	# The shelf and logs must finish moving before supporting a player.
@@ -99,12 +73,7 @@ func _physics_process(delta: float) -> void:
 	camera.position.x = clampf(focus.global_position.x, minf(half_width, 720.0), maxf(1440.0 - half_width, 720.0))
 	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
 
-	if can_move and cheese_finished and active.is_on_floor() and not $SideTrail.started:
-		for i in active.get_slide_collision_count():
-			if active.get_slide_collision(i).get_collider() == shelf:
-				$SideTrail.open_roof_trail(shelf)
-				break
-	if can_move and ((pot_finished and $Exit.overlaps_body(active)) or $SideTrail.at_exit(active)):
+	if can_move and pot_finished and $Exit.overlaps_body(active):
 		complete = true
 		_choose_swamp()
 	_update_stations()
@@ -206,38 +175,33 @@ func _drop_cheese() -> void:
 	, 0.0, 1.0, 1.2)
 	await dive.finished
 
+	# Contact! Feathers burst, the brace snaps off and the mouse scampers back.
+	ReactionJuice.hitstop(self, 0.09)
+	StoryFX.shards(owl, Color(0.55, 0.38, 0.22), 9)
+	StoryFX.shake(self, 2.5, 0.2)
+	ReactionJuice.scurry(self, mouse, Vector2(455, 411.75), 0.55, 6.0)
+	ReactionJuice.fall(self, brace, Vector2(518, 412), 1.4, 0.45, 0.7)
+	# The owl tumbles, recovers and flies away for good, up and off the screen.
 	owl.flip_h = false
-	# Start the fall on contact, then let the owl glide ahead of the falling shelf.
-	var impact := reaction_tween().set_parallel()
-	impact.tween_property(owl, "position", Vector2(554, 321), 0.8)
-	impact.tween_property(mouse, "position", Vector2(455, 411.75), 0.55)
-	impact.tween_property(brace, "position", Vector2(518, 412), 0.45)
-	impact.tween_property(brace, "rotation", 1.4, 0.45)
+	var bounce_from := owl.position
+	var gone := owl.global_position + Vector2(get_viewport_rect().size.x / $Camera2D.zoom.x, -220)
+	var away := reaction_tween()
+	away.tween_method(func(t: float) -> void:
+		owl.global_position = bounce_from.bezier_interpolate(bounce_from + Vector2(30, 24), gone + Vector2(-140, 60), gone, t)
+		owl.rotation = sin(t * PI) * 0.35
+	, 0.0, 1.0, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	await present_reaction("Its wing clipped the brace! The shelf is tipping!", brace)
 
-	var landing := garden_post.position + Vector2(0,-15)
-	var approach := owl.position
-	var settle := reaction_tween().set_parallel()
-	settle.tween_method(func(t: float) -> void:
-		owl.position = approach.bezier_interpolate(approach + Vector2(40,-53), landing + Vector2(-18,-38), landing, t)
-	, 0.0, 1.0, 1.25)
-	settle.tween_property(shelf, "position", Vector2(570, 424), 1.05)
-	settle.tween_property(shelf, "rotation", 0.0, 1.05)
-	reaction_focus = owl
-	await settle.finished
-	owl.set_flying(false)
-	owl.flip_h = true
+	# Without its brace, the shelf creaks and crashes down: a bridge.
+	await ReactionJuice.wobble(self, shelf, 0.06, 2)
+	await ReactionJuice.fall(self, shelf, Vector2(570, 424), 0.0, 0.7, 1.8)
 	shelf.collision_layer = 1
-	await present_reaction("The owl landed on the garden post. The fallen shelf is steady. We can cross into the garden.", owl)
-	reaction_focus = garden_post
-	var departure := reaction_tween()
-	owl.flip_h = false
-	owl.set_flying(true)
-	var escape := owl.global_position + Vector2(get_viewport_rect().size.x / $Camera2D.zoom.x, -156)
-	departure.tween_property(owl, "global_position", escape, 0.65)
-	await departure.finished
+	if away.is_running():
+		await away.finished
 	owl.hide()
+	owl.rotation = 0.0
 	owl.set_flying(false)
+	await ReactionJuice.reveal(self, shelf)
 	cheese_finished = true
 	_end_reaction()
 

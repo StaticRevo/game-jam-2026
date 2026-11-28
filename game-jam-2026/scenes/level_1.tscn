@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://ouyvyid7wlf8"]
 
+[ext_resource type="Script" path="res://scripts/story/level_1_choices.gd" id="story_choices"]
+
 [ext_resource type="Script" uid="uid://djlx8ye825vbn" path="res://scripts/level_1.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://fsg11ik81dqv" path="res://assets/sprites/level_1/brace.png" id="art_brace"]
 [ext_resource type="Texture2D" uid="uid://bb62114bgliti" path="res://assets/sprites/level_1/cheese.png" id="art_cheese"]
@@ -764,3 +766,6 @@ theme_override_styles/normal = SubResource("Wayfinding")
 text = "Flowerpot"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="StoryChoices" type="Node" parent="."]
+script = ExtResource("story_choices")

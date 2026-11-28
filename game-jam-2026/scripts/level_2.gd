@@ -29,6 +29,7 @@ var message_seconds := 0.0
 
 func _ready() -> void:
 	setup_campaign()
+	silent_reactions = true  # show, don't tell
 	if flood_stage != 0:
 		$SideTrail.position.x = 1280.0
 		for child in $Platforming.get_children():
@@ -78,7 +79,10 @@ func _physics_process(delta: float) -> void:
 
 	if can_move and ((boardwalk_open and $Exit.overlaps_body(active)) or $SideTrail.at_exit(active)):
 		complete = true
-		finish_after_pause("res://scenes/level_3.tscn")
+		if has_node("StoryChoices"):
+			$StoryChoices.finish("res://scenes/level_3.tscn")  # "Because of you..." card
+		else:
+			finish_after_pause("res://scenes/level_3.tscn")
 	var pedal: Polygon2D = $Crossing/Pedal
 	pedal.color = Color("#76aa91") if _pedal_held() else Color("#c9784a")
 	sync_campaign_state([notes, flow, burrow_home, canopy_home, bridge_open, boardwalk_open])
@@ -188,18 +192,19 @@ func _start_crossing() -> void:
 
 	# The bridge slams down.
 	await present_reaction("Down comes the bridge. Oh, thank you, fairy! I can fit under those roots now.", bridge)
-	await _tip(bridge, Vector2(608, 425.5), 0.0, 0.75)
+	await ReactionJuice.fall(self, bridge, Vector2(608, 425.5), 0.0, 0.6, 2.2)
 	bridge.collision_layer = 1
 
 	# A second fairy lifts the roots out of the way.
 	var roots: StaticBody2D = $Terrain/TunnelRoof
 	var second_fairy: Node2D = $Crossing/SecondFairy
 	second_fairy.show()
-	var lift := reaction_tween().set_parallel()
-	lift.tween_property(roots, "position:y", 314.0, 0.65)
-	lift.tween_property(second_fairy, "position", Vector2(580, 294), 0.65)
-	await lift.finished
+	StoryFX.sparkles(second_fairy, 8)
+	ReactionJuice.swoop(self, second_fairy, Vector2(580, 294), 0.7, -30.0, false)
+	await ReactionJuice.heave(self, roots, Vector2(roots.position.x, 314.0), 0.7)
+	StoryFX.sparkles(second_fairy, 6)
 	$Platforming.open_crossing(1)
+	await ReactionJuice.reveal(self, bridge)
 	bridge_open = true
 	reaction_caption = ""
 	reaction_focus = null
@@ -261,8 +266,6 @@ func _guide_mouse(mouse: Sprite2D, destination: Vector2, from_burrow: bool) -> v
 		_show_message("One mouse is ready. Find the other one.")
 	reaction_caption = ""
 	reaction_focus = null
-	reaction_caption = ""
-	reaction_focus = null
 
 func _raise_boardwalk() -> void:
 	var weight: Node2D = $Sluice/Counterweight
@@ -284,9 +287,12 @@ func _raise_boardwalk() -> void:
 
 	# The boardwalk surges up out of the water.
 	await present_reaction("Look what's coming out of the water. It's a wooden bridge!", walkway)
-	await _move(walkway, Vector2(1620, 425.5), 1.1)
+	StoryFX.dust(self, ReactionJuice.feet(walkway), 10, Color(0.55, 0.75, 0.9, 0.9))
+	await ReactionJuice.heave(self, walkway, Vector2(1620, 425.5), 1.0)
+	StoryFX.dust(self, ReactionJuice.feet(walkway), 8, Color(0.55, 0.75, 0.9, 0.9))
 	walkway.collision_layer = 1
 	$Platforming.open_crossing(2)
+	await ReactionJuice.reveal(self, walkway)
 	boardwalk_open = true
 
 func _process(delta: float) -> void:

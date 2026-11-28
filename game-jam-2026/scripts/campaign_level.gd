@@ -186,7 +186,7 @@ func puzzle_interaction_prompt() -> Dictionary:
 	return {}
 
 func campaign_objective(actor: CharacterBody2D, objective: String) -> String:
-	if $SideTrail.on_trail(actor):
+	if has_node("SideTrail") and $SideTrail.on_trail(actor):
 		return $SideTrail.destination_hint()
 	return objective
 

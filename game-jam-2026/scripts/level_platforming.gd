@@ -2,6 +2,8 @@ extends Node2D
 
 var feedback_time := 0.0
 var invulnerable_until := {}
+## Health lost per spike hit (characters have 100).
+const SPIKE_DAMAGE := 25.0
 
 func _ready() -> void:
 	for child in get_children():
@@ -60,6 +62,13 @@ func _touch_spikes(body: Node2D, spikes: Area2D) -> void:
 	if now < invulnerable_until.get(actor_id, 0):
 		return
 	invulnerable_until[actor_id] = now + 450
+	# Spikes hurt (water runoff only pushes you back).
+	if not spikes.get_meta(&"runoff", false) and actor.has_method(&"change_health"):
+		actor.call(&"change_health", -SPIKE_DAMAGE)
+		_hurt_flash(actor)
+		StoryFX.shake(self, 2.0, 0.15)
+		if actor.has_method(&"is_alive") and not actor.call(&"is_alive"):
+			return
 	var return_left := actor.global_position.x < spikes.global_position.x
 	if spikes.get_meta(&"runoff", false) and absf(actor.velocity.x) > 5.0:
 		return_left = actor.velocity.x > 0.0
@@ -68,3 +77,9 @@ func _touch_spikes(body: Node2D, spikes: Area2D) -> void:
 	var collider := actor.get_node("CollisionShape2D") as CollisionShape2D
 	actor.set_deferred("global_position", Vector2(safe_x, 416.0 - collider.position.y - collider.shape.size.y / 2.0))
 	feedback_time = 3.0
+
+
+func _hurt_flash(actor: CanvasItem) -> void:
+	var t := actor.create_tween()
+	t.tween_property(actor, "modulate", Color(1.0, 0.35, 0.35), 0.06)
+	t.tween_property(actor, "modulate", Color.WHITE, 0.25)
