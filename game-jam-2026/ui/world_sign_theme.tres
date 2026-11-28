@@ -1,0 +1,26 @@
+[gd_resource type="Theme" format=3 uid="uid://b7cprhc7jne8p"]
+
+[sub_resource type="SystemFont" id="SignFont"]
+font_names = PackedStringArray("Segoe UI", "Noto Sans", "Arial")
+font_weight = 600
+
+[sub_resource type="StyleBoxFlat" id="Plaque"]
+content_margin_left = 5.0
+content_margin_top = 2.0
+content_margin_right = 5.0
+content_margin_bottom = 2.0
+bg_color = Color(0.075, 0.12, 0.13, 1)
+border_width_left = 2
+border_width_bottom = 1
+border_color = Color(0.85, 0.72, 0.47, 1)
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 1
+shadow_offset = Vector2(0, 1)
+
+[resource]
+Label/colors/font_color = Color(1, 0.97, 0.86, 1)
+Label/font_sizes/font_size = 13
+Label/fonts/font = SubResource("SignFont")
+Label/styles/normal = SubResource("Plaque")

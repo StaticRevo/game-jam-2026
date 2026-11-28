@@ -81,25 +81,14 @@ func _physics_process(delta: float) -> void:
 	camera.position.x = clampf(focus.global_position.x, minf(half_width, 720.0), maxf(1440.0 - half_width, 720.0))
 	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
 
-	if can_move and pot_finished and $Exit.overlaps_body(active):
+	if can_move and pot_finished and not $StoryChoices.next_scene.is_empty() and $Exit.overlaps_body(active):
 		complete = true
-		_choose_swamp()
+		continue_campaign($StoryChoices.next_scene)
+		return
 	_update_stations()
 	sync_campaign_state([cheese_started, cheese_finished, garden_latch_open, pot_started, pot_finished])
 	if not restarting_after_death:
 		_update_prompt()
-
-func _choose_swamp() -> void:
-	var choice := preload("res://scripts/spillway_choice.gd").new()
-	var layer := CanvasLayer.new()
-	layer.layer = 20
-	layer.process_mode = Node.PROCESS_MODE_ALWAYS
-	add_child(layer)
-	layer.add_child(choice)
-	get_tree().paused = true
-	var next_scene: String = await choice.decided
-	get_tree().paused = false
-	continue_campaign(next_scene)
 
 func _process(delta: float) -> void:
 	ambient_time += delta
@@ -297,7 +286,10 @@ func _update_prompt() -> void:
 		return
 	var objective := "Push the first crate under the shelf. Then park the human on the orange pedal."
 	if pot_finished:
-		objective = "Cross the log bridge and head through the garden gate."
+		if $StoryChoices.next_scene.is_empty():
+			objective = "Feed the mouse as the human, or use Ginger to hiss at the dog or pounce on the mouse."
+		else:
+			objective = "Your route is set. Cross the log bridge and leave through the gate."
 	elif cheese_finished:
 		if not garden_latch_open:
 			objective = "Cross the fallen shelf. Push the second crate onto the orange garden plate."

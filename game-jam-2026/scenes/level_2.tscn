@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dirravn31ou33"]
 
+[ext_resource type="Theme" path="res://ui/world_sign_theme.tres" id="sign_theme"]
 [ext_resource type="Script" path="res://scripts/story/level_2_choices.gd" id="story_choices"]
 
 [ext_resource type="Texture2D" path="res://assets/tiles/overworld/wood_platform.png" id="overworld_wood"]
-[ext_resource type="Script" path="res://scripts/chain_route.gd" id="chain_route"]
 
 [ext_resource type="PackedScene" path="res://scenes/cat_merchant.tscn" id="cat_shop"]
 
@@ -77,13 +77,6 @@ size = Vector2(24, 6)
 [sub_resource type="RectangleShape2D" id="Lift2"]
 size = Vector2(40, 8)
 
-[sub_resource type="StyleBoxFlat" id="Wayfinding"]
-bg_color = Color(0.08, 0.13, 0.16, 0.96)
-content_margin_left = 4.0
-content_margin_right = 4.0
-border_width_bottom = 1
-border_color = Color(0.48, 0.69, 0.61, 1)
-
 [sub_resource type="RectangleShape2D" id="SwampLog"]
 size = Vector2(25, 6)
 
@@ -92,6 +85,11 @@ size = Vector2(64, 6)
 
 [sub_resource type="RectangleShape2D" id="Runoff1"]
 size = Vector2(60, 6)
+
+[sub_resource type="AudioStreamWAV" id="MushroomTone"]
+format = 0
+mix_rate = 16000
+data = PackedByteArray("AAAAAQEBAgMDBAUFBgYHBwcHBgYFBAMCAP/9+/r49vXz8vHw7+/u7+/w8fP19/n8/wIFCAsOEBMVFxkaGxwcGxoZFxQSDgsHA//79vLu6ufj4d/e3d3d3uDi5ejr7/P3/AAFCQ0RFRgbHR8hIiIiIR8eGxgVEQ4JBQH9+PTw7enn5OLh4N/f4OHj5ejr7vL2+v4CBgoOEhUYGhweHyAgHx4cGhgVEg4LBwP/+/fz8Ozq5+Xj4uLi4uPk5ujr7vH1+fwABAgLDxIVFxobHB0dHRwbGRcVEg8MCAQB/fn28u/s6ujm5eTk5OTm5+nr7vH09/v+AgYJDA8SFRcZGhsbGxsaGBcVEg8MCQYC//v49fLv7erp5+bm5ubn6Ors7vHz9vr9AAQHCg0QEhQWGBkZGRkYFxYUEhANCgcEAP369/Tx7+3r6ujo6Ojo6ers7vDz9vn8/wIFCAsNEBIUFRYXGBgXFhUUEhANCwgFAv/8+fb08e/t7Ovq6enq6uvt7vDz9fj7/QADBgkLDhASExQVFhYWFRQTERANCwkGAwD++/j28/Hv7u3s6+vr6+zt7/Hz9ff6/P8CBAcJDA4QERITFBQUFBMSEQ8NCwkHBAL//Pr49fPx8O7t7ezs7e3u7/Hz9ff5+/4AAwUICgwODxESEhMTExIREA8NDAkHBQMA/vv59/Xz8vDv7u7u7u7v8PHz9Pb4+/3/AgQGCAoMDg8QERESEhEREA8NDAoIBgQB//37+ff18/Lx8O/v7+/w8fLz9Pb4+vz+AAMFBwkKDA0ODxAQEBAQDw4NCwoIBgQCAP78+vj29fTy8fHw8PDx8fLz9fb4+vv9/wEDBQcJCgwNDg8PDw8PDg4NCwoIBwUDAf/9+/r49vX08/Ly8fHy8vP09fb4+fv9/wACBAYHCQoLDA0ODg4ODg0MCwoJBwUEAgD+/Pv5+Pb19PPz8vLy8/P09fb3+fr8/gABAwUGCAkKCwwNDQ0NDQwMCwoJBwYEAwH//vz6+fj29fX09PPz9PT19fb3+fr8/f8AAgQFBggJCgsLDAwMDAwLCgoJBwYFAwIA/v37+vn49/b19fT09PX19vf4+fr7/f4AAQMEBQcICQoKCwsLCwsLCgkIBwYFBAIB//78+/r5+Pf29vX19fX29vf4+fr7/P7/AAIDBAYHCAkJCgoLCwoKCgkIBwYFBAMBAP/9/Pv6+fj39/b29vb29/f4+fr7/P3+AAECBAUGBwgICQkKCgoKCQkIBwYFBAMCAf/+/fz7+vn49/f39/f39/f4+fr7/P3+/wACAwQFBgcHCAkJCQkJCQgIBwYFBAMCAQD//v38+/r5+Pj39/f39/j4+fr7+/3+/wABAgMEBQYHBwgICAkICAgIBwYFBQQDAgD//v38+/v6+fn4+Pj4+Pj5+fr7+/z9/v8AAQIDBAUGBgcHCAgICAgHBwYFBQQDAgEA//79/Pv7+vn5+fj4+Pn5+fr7+/z9/v8AAQIDBAQFBgYHBwcHBwcHBgYFBQQDAgEA///+/fz7+/r6+fn5+fn5+vr7+/z9/v//AAECAwQEBQYGBgcHBwcHBgYFBQQDAgIBAP/+/f38+/v6+vr5+fn6+vr7+/z9/f7/AAECAgMEBAUFBgYGBgYGBgYFBQQDAwIBAP///v38/Pv7+vr6+vr6+vv7+/z9/f7/AAABAgMDBAQFBQYGBgYGBgUFBQQDAwIBAQD//v79/Pz7+/v6+vr6+vv7+/z9/f7+/wABAQIDAwQEBQUFBQYFBQUFBAQDAwICAQAA//7+/fz8/Pv7+/v7+/v7/Pz9/f7+/wAAAQICAwMEBAUFBQUFBQUFBAQDAwICAQEA///+/f38/Pz7+/v7+/v7/Pz9/f7+//8AAQECAgMDBAQEBQUFBQUEBAQDAwICAQEAAP/+/v39/Pz8/Pv7+/z8/Pz9/f3+//8AAAEBAgIDAwQEBAQEBAQEBAQDAwMCAgEAAP///v79/f38/Pz8/Pz8/Pz9/f3+/v//AAEBAgIDAwMEBAQEBAQEBAQDAwMCAgEBAAD///7+/f39/Pz8/Pz8/Pz9/f3+/v//AAABAQICAwMDAwQEBAQEBAMDAwMCAgEBAAD///7+/v39/f38/Pz8/P39/f3+/v//AAAAAQECAgMDAwMDBAQEAwMDAwMCAgEBAQAA///+/v79/f39/f39/f39/f3+/v///wAAAQEBAgICAwMDAwMDAwMDAwMCAgIBAQAA/////v7+/f39/f39/f39/f7+/v7//wAAAAEBAgICAgMDAwMDAwMDAwICAgIBAQAAAP////7+/v39/f39/f39/f7+/v7///8AAAEBAQICAgIDAwMDAwMDAwICAgIBAQEAAAD////+/v7+/f39/f39/f7+/v7///8AAAABAQECAgICAgMDAwMDAgICAgIBAQEAAAD////+/v7+/v79/f39/v7+/v7///8AAAABAQEBAgICAgICAgICAgICAgIBAQEBAAAA/////v7+/v7+/v7+/v7+/v7/////AAAAAQEBAQICAgICAgICAgICAgIBAQEBAAAA//////7+/v7+/v7+/v7+/v7/////AAAAAAEBAQECAgICAgICAgICAgIBAQEBAAAAAP/////+/v7+/v7+/v7+/v7/////AAAAAAEBAQEBAgICAgICAgICAgIBAQEBAQAAAAD//////v7+/v7+/v7+/v7//////wAAAAABAQEBAQICAgICAgICAgIBAQEBAQAAAAD////////+/v7+/v7+/v7//////wAAAAAAAQEBAQECAgICAgICAgEBAQEBAQAAAAAA/////////v7+/v7+/v///////wAAAAAAAQEBAQEBAQICAgICAgEBAQEBAQEAAAAAAP/////////+/v7+//////////8AAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAP////////////////////////8AAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAD///////////////////////8AAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAA////////////////////////AAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAA////////////////////////AAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAP//////////////////////AAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAD/////////////////////AAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAA////////////////////AAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAP//////////////////AAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAD/////////////////AAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAA////////////////AAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAP//////////////AAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAD/////////////AAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAA////////////AAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAP////////8AAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAA/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==")
 
 [node name="Level2" type="Node2D" unique_id=386521954]
 texture_filter = 1
@@ -349,20 +347,22 @@ offset_right = 170.5
 offset_bottom = 325
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 11
-theme_override_styles/normal = SubResource("Wayfinding")
+theme = ExtResource("sign_theme")
+z_as_relative = false
+z_index = 3
 
 [node name="Relief" type="Label" parent="Scenery" unique_id=124189389]
 mouse_filter = 2
-offset_left = 296
-offset_top = 319
-text = "Stone sign"
-offset_right = 394
-offset_bottom = 339
+offset_left = 106
+offset_top = 336
+text = "Melody stone"
+offset_right = 198
+offset_bottom = 358
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 11
-theme_override_styles/normal = SubResource("Wayfinding")
+theme = ExtResource("sign_theme")
+z_as_relative = false
+z_index = 3
 
 [node name="PedalSign" type="Label" parent="Scenery" unique_id=494228214]
 mouse_filter = 2
@@ -373,8 +373,9 @@ offset_right = 511
 offset_bottom = 339
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 11
-theme_override_styles/normal = SubResource("Wayfinding")
+theme = ExtResource("sign_theme")
+z_as_relative = false
+z_index = 3
 
 [node name="RootSign" type="Label" parent="Scenery" unique_id=677808580]
 mouse_filter = 2
@@ -385,8 +386,9 @@ offset_right = 641
 offset_bottom = 339
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 11
-theme_override_styles/normal = SubResource("Wayfinding")
+theme = ExtResource("sign_theme")
+z_as_relative = false
+z_index = 3
 
 [node name="Terrain" type="Node2D" parent="." unique_id=1166110306]
 
@@ -445,15 +447,6 @@ region_rect = Rect2(0, 0, 74, 32)
 
 [node name="CatMerchant" parent="." instance=ExtResource("cat_shop")]
 position = Vector2(1150, 418)
-
-[node name="SideTrail" type="Area2D" parent="." groups=["interactable"]]
-position = Vector2(1222, 418)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-script = ExtResource("chain_route")
-chapter = 2
-steps = PackedVector2Array(39, -24, 94, -46, 147, -67, 202, -87, 259, -106, 315, -121, 373, -113, 432, -95, 491, -108, 549, -124, 605, -118)
 
 [node name="Characters" type="Node2D" parent="." unique_id=408732512]
 z_index = 3
@@ -663,8 +656,9 @@ offset_right = 1011
 offset_bottom = 366
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 11
-theme_override_styles/normal = SubResource("Wayfinding")
+theme = ExtResource("sign_theme")
+z_as_relative = false
+z_index = 3
 
 [node name="RootMark" type="Label" parent="Sluice" unique_id=2035395472]
 mouse_filter = 2
@@ -675,8 +669,9 @@ offset_right = 1129
 offset_bottom = 366
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 11
-theme_override_styles/normal = SubResource("Wayfinding")
+theme = ExtResource("sign_theme")
+z_as_relative = false
+z_index = 3
 
 [node name="CanopyMark" type="Label" parent="Sluice" unique_id=1603431283]
 mouse_filter = 2
@@ -687,8 +682,9 @@ offset_right = 1354.5
 offset_bottom = 245
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 11
-theme_override_styles/normal = SubResource("Wayfinding")
+theme = ExtResource("sign_theme")
+z_as_relative = false
+z_index = 3
 
 [node name="TrailMark" type="Label" parent="Sluice" unique_id=808393517]
 mouse_filter = 2
@@ -699,8 +695,9 @@ offset_right = 1881
 offset_bottom = 355
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 11
-theme_override_styles/normal = SubResource("Wayfinding")
+theme = ExtResource("sign_theme")
+z_as_relative = false
+z_index = 3
 
 [node name="CanopyScenery" type="Node2D" parent="." unique_id=1675847984]
 z_index = -1
@@ -1632,3 +1629,21 @@ polygon = PackedVector2Array(-12.5, -3, 12.5, -3, 10.5, 3, -10.5, 3)
 
 [node name="StoryChoices" type="Node" parent="."]
 script = ExtResource("story_choices")
+
+[node name="MushroomTone" type="AudioStreamPlayer" parent="."]
+stream = SubResource("MushroomTone")
+volume_db = -6.0
+
+[node name="MelodyStone" type="Polygon2D" parent="."]
+position = Vector2(152, 405)
+z_index = -1
+color = Color(0.24, 0.31, 0.31, 1)
+polygon = PackedVector2Array(-11, 11, -12, -5, -8, -12, 6, -13, 12, -7, 12, 11)
+
+[node name="Face" type="Polygon2D" parent="MelodyStone"]
+color = Color(0.54, 0.65, 0.59, 1)
+polygon = PackedVector2Array(-9, 7, -10, -4, -6, -10, 5, -11, 9, -6, 9, 7)
+
+[node name="Note" type="Polygon2D" parent="MelodyStone"]
+color = Color(0.12, 0.2, 0.21, 1)
+polygon = PackedVector2Array(-4, 2, -1, 1, -1, -7, 5, -6, 5, -3, 1, -4, 1, 3, -1, 5, -4, 5)

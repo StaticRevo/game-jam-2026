@@ -133,9 +133,9 @@ func _sign(parent: Node, caption: String, at: Vector2) -> void:
 	var label := Label.new()
 	label.text = caption
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", 11)
-	label.add_theme_constant_override("outline_size", 4)
-	label.add_theme_color_override("font_outline_color", Color("#202334"))
+	label.theme = preload("res://ui/world_sign_theme.tres")
+	label.z_as_relative = false
+	label.z_index = 3
 	parent.add_child(label)
 	label.position = at - Vector2(label.get_minimum_size().x / 2,0)
 

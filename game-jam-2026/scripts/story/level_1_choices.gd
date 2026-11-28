@@ -1,17 +1,10 @@
 extends Node
-## Butterfly effect choices in Level 1. They change how Level 2 plays.
-##   Mouse (after the cheese falls): the human shares lunch -> in Level 2 the
-##     swamp mice help (one mouse is already at the hanging rock).
-##     Ginger pounces instead -> the mouse runs away, no help.
-##   Dog (after the flowerpot falls): the human pets it -> in Level 2 the dog
-##     follows you and holds the orange pedal. Ginger hisses -> it runs off.
-## Choices stick: rewind can't go back past one (restart the level to undo).
+## The first animal interaction selects the next chapter for this attempt.
 
 const REACH := 34.0
 
 @onready var level: Node2D = get_parent()
-var mouse_choice := ""   # "", "shared" or "pounced"
-var dog_choice := ""     # "", "petted" or "hissed"
+var next_scene := ""
 
 
 func _ready() -> void:
@@ -28,15 +21,15 @@ func prompt_for(actor: Node2D) -> Dictionary:
 
 
 func _target(actor: Node2D) -> Dictionary:
-	if actor == null or level.get("complete") or not str(level.get("reaction_caption")).is_empty():
+	if not next_scene.is_empty() or actor == null or level.get("complete") or not str(level.get("reaction_caption")).is_empty():
 		return {}
 	var is_human: bool = actor == level.get("human")
 	var mouse: Node2D = level.get_node("CheeseChain/Mouse")
-	if level.get("cheese_finished") and mouse_choice == "" and mouse.visible and actor.position.distance_to(mouse.position) < REACH:
-		return {"node": mouse, "label": "Share lunch" if is_human else "Pounce", "kind": "mouse"}
+	if level.get("cheese_finished") and mouse.visible and actor.position.distance_to(mouse.position) < REACH:
+		return {"node": mouse, "label": "Feed mouse" if is_human else "Pounce", "kind": "mouse"}
 	var dog: Node2D = level.get_node("PotChain/Dog")
-	if level.get("pot_finished") and dog_choice == "" and dog.visible and actor.position.distance_to(dog.position) < REACH + 6.0:
-		return {"node": dog, "label": "Pet" if is_human else "Hiss", "kind": "dog"}
+	if not is_human and level.get("pot_finished") and dog.visible and actor.position.distance_to(dog.position) < REACH + 6.0:
+		return {"node": dog, "label": "Hiss at dog", "kind": "dog"}
 	return {}
 
 
@@ -57,7 +50,7 @@ func choose(actor: Node2D) -> bool:
 	if t.kind == "mouse":
 		_mouse(t.node, is_human)
 	else:
-		_dog(t.node, is_human)
+		_dog(t.node)
 	# Lock the choice in: rewinding can't undo it.
 	level.get("rewind").checkpoint()
 	return true
@@ -66,31 +59,25 @@ func choose(actor: Node2D) -> bool:
 func _mouse(mouse: Node2D, is_human: bool) -> void:
 	ButterflySignal.spawn(mouse)
 	if is_human:
-		mouse_choice = "shared"
+		next_scene = "res://scenes/level_2.tscn"
 		StoryState.set_choice("l1_mouse", "mice_help", 1.0, "You shared your lunch with a hungry mouse, so the swamp mice came to help you.")
 		StoryFX.hearts(mouse)
 		StoryFX.hop(mouse, 6.0, 2)
 	else:
-		mouse_choice = "pounced"
-		StoryState.set_choice("l1_mouse", "happy_ending", -0.1, "Ginger pounced on the mouse, so the swamp mice hid from you.")
+		next_scene = "res://scenes/level_2_high_water.tscn"
+		StoryState.set_choice("l1_mouse", "frightened_mouse", 1.0, "The fleeing mouse knocked the spillway wide open and woke a guard in the ruins.")
 		var t := mouse.create_tween()
 		t.tween_property(mouse, "position:x", mouse.position.x - 120.0, 0.6)
 		t.parallel().tween_property(mouse, "modulate:a", 0.0, 0.6)
 		t.tween_callback(mouse.hide)
 
 
-func _dog(dog: Node2D, is_human: bool) -> void:
+func _dog(dog: Node2D) -> void:
 	ButterflySignal.spawn(dog)
-	if is_human:
-		dog_choice = "petted"
-		StoryState.set_choice("l1_dog", "dog_follows", 1.0, "You made friends with the dog, so it followed you and held the pedal.")
-		StoryFX.hearts(dog)
-		StoryFX.hop(dog, 6.0, 2)
-	else:
-		dog_choice = "hissed"
-		StoryState.set_choice("l1_dog", "happy_ending", -0.1, "Ginger hissed at the dog, so it ran off and never came back.")
-		StoryFX.shake(dog, 2.0, 0.2)
-		var t := dog.create_tween()
-		t.tween_property(dog, "position:x", dog.position.x + 220.0, 0.8)
-		t.parallel().tween_property(dog, "modulate:a", 0.0, 0.8)
-		t.tween_callback(dog.hide)
+	next_scene = "res://scenes/level_2_flash_flood.tscn"
+	StoryState.set_choice("l1_dog", "startled_dog", 1.0, "The dog bolted through the spillway gate. A flash flood swept the low trail.")
+	StoryFX.shake(dog, 2.0, 0.2)
+	var t := dog.create_tween()
+	t.tween_property(dog, "position:x", dog.position.x + 220.0, 0.8)
+	t.parallel().tween_property(dog, "modulate:a", 0.0, 0.8)
+	t.tween_callback(dog.hide)
