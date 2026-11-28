@@ -31,6 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme")
 script = ExtResource("1")
+play_scene = "res://scenes/prologue.tscn"
 
 [node name="Forest" type="Control" parent="." unique_id=1227898696]
 anchors_preset = 0

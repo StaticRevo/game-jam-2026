@@ -107,7 +107,8 @@ func reset_inventory() -> void:
 		contents[1] = {"name": "Coin", "icon": _crop(COINS, Rect2(0, 0, 16, 16))}
 		contents[2] = {"name": "Star", "icon": _crop(ATLAS, Rect2(352, 0, 32, 32))}
 	else:
-		var weapon = live_character.combat.equipped_weapon
+		var combat = live_character.get("combat")
+		var weapon = combat.equipped_weapon if combat != null else null
 		if weapon != null:
 			contents[MAIN_HAND] = {"name": weapon.data.weapon_name, "icon": weapon.data.texture}
 		for index in mini(live_character.inventory.size(), GRID_SIDE * GRID_SIDE):

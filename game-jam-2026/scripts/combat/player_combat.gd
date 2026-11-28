@@ -189,7 +189,9 @@ func _resolve_hit() -> void:
 	var reach := _profile.attack_range if _profile != null else unarmed_range
 	var damage := _profile.damage if _profile != null else unarmed_damage
 	var knockback := _profile.knockback if _profile != null else unarmed_knockback
-	var origin: Vector2 = actor.global_position + Vector2(0, -15 if actor.is_in_group(&"human") else -7)
+	var body: CollisionShape2D = actor.get_node("CollisionShape2D")
+	var feet := body.global_position + Vector2.DOWN * body.shape.get_rect().size.y * 0.5
+	var origin := feet + Vector2.UP * (15.0 if actor.is_in_group(&"human") else 7.0)
 	var space := get_world_2d().direct_space_state
 	if _profile != null and _profile.weapon_type == WeaponData.WeaponType.RANGED:
 		var endpoint := origin + Vector2(_direction * reach, 0)

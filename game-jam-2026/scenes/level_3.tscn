@@ -3,8 +3,6 @@
 [ext_resource type="Script" path="res://scripts/level_3.gd" id="logic"]
 [ext_resource type="Script" path="res://scripts/level_platforming.gd" id="platforming"]
 [ext_resource type="PackedScene" path="res://scenes/level_hud.tscn" id="hud"]
-[ext_resource type="Texture2D" path="res://assets/sprites/level_1/human_animation.png" id="human_atlas"]
-[ext_resource type="Texture2D" path="res://assets/sprites/level_1/ginger_animation.png" id="ginger_atlas"]
 [ext_resource type="Texture2D" path="res://assets/sprites/level_1/ground.png" id="ground"]
 [ext_resource type="Texture2D" path="res://assets/sprites/level_1/crate.png" id="crate"]
 [ext_resource type="Texture2D" path="res://assets/sprites/level_1/lever.png" id="lever"]
@@ -15,63 +13,15 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/level_2/fern.png" id="fern"]
 [ext_resource type="Texture2D" path="res://assets/sprites/level_2/lantern.png" id="lantern"]
 
-[sub_resource type="AtlasTexture" id="human_pose0"]
-atlas = ExtResource("human_atlas")
-region = Rect2(0, 0, 32, 32)
+[ext_resource type="Script" path="res://scripts/interactables/inventory_pickup.gd" id="supply"]
+[ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="token"]
 
-[sub_resource type="AtlasTexture" id="human_pose1"]
-atlas = ExtResource("human_atlas")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="human_pose2"]
-atlas = ExtResource("human_atlas")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="human_pose3"]
-atlas = ExtResource("human_atlas")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="human_pose4"]
-atlas = ExtResource("human_atlas")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="human_pose5"]
-atlas = ExtResource("human_atlas")
-region = Rect2(160, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="human_frames"]
-animations = [{"frames": [{"duration": 16.0, "texture": SubResource("human_pose0")}, {"duration": 1.0, "texture": SubResource("human_pose1")}], "loop": true, "name": &"idle", "speed": 6.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("human_pose2")}, {"duration": 1.0, "texture": SubResource("human_pose3")}, {"duration": 1.0, "texture": SubResource("human_pose4")}, {"duration": 1.0, "texture": SubResource("human_pose3")}], "loop": true, "name": &"walk", "speed": 10.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("human_pose5")}], "loop": false, "name": &"jump", "speed": 1.0}]
-
-[sub_resource type="AtlasTexture" id="ginger_pose0"]
-atlas = ExtResource("ginger_atlas")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="ginger_pose1"]
-atlas = ExtResource("ginger_atlas")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="ginger_pose2"]
-atlas = ExtResource("ginger_atlas")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="ginger_pose3"]
-atlas = ExtResource("ginger_atlas")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="ginger_pose4"]
-atlas = ExtResource("ginger_atlas")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="ginger_pose5"]
-atlas = ExtResource("ginger_atlas")
-region = Rect2(160, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="ginger_frames"]
-animations = [{"frames": [{"duration": 16.0, "texture": SubResource("ginger_pose0")}, {"duration": 1.0, "texture": SubResource("ginger_pose1")}], "loop": true, "name": &"idle", "speed": 6.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("ginger_pose2")}, {"duration": 1.0, "texture": SubResource("ginger_pose3")}, {"duration": 1.0, "texture": SubResource("ginger_pose4")}, {"duration": 1.0, "texture": SubResource("ginger_pose3")}], "loop": true, "name": &"walk", "speed": 10.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("ginger_pose5")}], "loop": false, "name": &"jump", "speed": 1.0}]
+[ext_resource type="PackedScene" path="res://scenes/characters/soldier.tscn" id="campaign_soldier"]
+[ext_resource type="PackedScene" path="res://scenes/characters/cat.tscn" id="campaign_cat"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/hammer.tscn" id="campaign_weapon"]
+[ext_resource type="PackedScene" path="res://scenes/rewind/rewind_manager.tscn" id="campaign_rewind"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/slime_purple.tscn" id="campaign_slime_purple"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
 
 [sub_resource type="RectangleShape2D" id="Box15"]
 size = Vector2(600, 40)
@@ -90,12 +40,6 @@ size = Vector2(68, 14)
 
 [sub_resource type="RectangleShape2D" id="Box20"]
 size = Vector2(142, 14)
-
-[sub_resource type="RectangleShape2D" id="Box21"]
-size = Vector2(22, 38)
-
-[sub_resource type="RectangleShape2D" id="Box22"]
-size = Vector2(20, 20)
 
 [sub_resource type="RectangleShape2D" id="Box23"]
 size = Vector2(34, 32)
@@ -127,6 +71,13 @@ size = Vector2(24, 6)
 [sub_resource type="RectangleShape2D" id="Lift2"]
 size = Vector2(40, 8)
 
+
+[sub_resource type="StyleBoxFlat" id="Wayfinding"]
+bg_color = Color(0.08, 0.13, 0.16, 0.96)
+content_margin_left = 4.0
+content_margin_right = 4.0
+border_width_bottom = 1
+border_color = Color(0.48, 0.69, 0.61, 1)
 
 [node name="Level3" type="Node2D"]
 texture_filter = 1
@@ -860,34 +811,23 @@ region_enabled = true
 region_rect = Rect2(0, 0, 142, 32)
 
 [node name="Characters" type="Node2D" parent="."]
+z_index = 3
 
-[node name="Human" type="CharacterBody2D" parent="Characters"]
-position = Vector2(60, 399.0)
+[node name="Human" parent="Characters" instance=ExtResource("campaign_soldier")]
+position = Vector2(60, 399)
 collision_layer = 2
 collision_mask = 5
+allow_arrow_keys = true
+move_speed = 150.0
+jump_speed = 290.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Characters/Human"]
-shape = SubResource("Box21")
-
-[node name="Visual" type="AnimatedSprite2D" parent="Characters/Human"]
-scale = Vector2(0.91, 1.31)
-sprite_frames = SubResource("human_frames")
-animation = &"idle"
-autoplay = "idle"
-
-[node name="Ginger" type="CharacterBody2D" parent="Characters"]
-position = Vector2(88, 408.0)
+[node name="Ginger" parent="Characters" instance=ExtResource("campaign_cat")]
+position = Vector2(88, 408)
 collision_layer = 2
 collision_mask = 5
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Characters/Ginger"]
-shape = SubResource("Box22")
-
-[node name="Visual" type="AnimatedSprite2D" parent="Characters/Ginger"]
-scale = Vector2(0.91, 0.89)
-sprite_frames = SubResource("ginger_frames")
-animation = &"idle"
-autoplay = "idle"
+allow_arrow_keys = true
+move_speed = 135.0
+jump_speed = 400.0
 
 [node name="Crate" type="CharacterBody2D" parent="."]
 position = Vector2(129, 402)
@@ -976,27 +916,27 @@ color = Color(0.79,0.43,0.29, 1)
 polygon = PackedVector2Array(-18.5, -2.0, 18.5, -2.0, 18.5, 2.0, -18.5, 2.0)
 
 [node name="Wedge" type="Sprite2D" parent="Machines"]
-position = Vector2(383, 410)
+position = Vector2(383, 410.6875)
 texture = ExtResource("lever")
 scale = Vector2(0.5625, 0.5625)
 
 [node name="Mouse" type="Sprite2D" parent="Machines"]
-position = Vector2(462, 407)
+position = Vector2(462, 411.75)
 texture = ExtResource("mouse")
 scale = Vector2(0.75, 0.625)
 
 [node name="Selector" type="Sprite2D" parent="Machines"]
-position = Vector2(951, 391)
+position = Vector2(951, 405.4062)
 texture = ExtResource("lever")
 scale = Vector2(0.96875, 0.96875)
 
 [node name="DrainPin" type="Sprite2D" parent="Machines"]
-position = Vector2(1048, 403)
+position = Vector2(1048, 407.0312)
 texture = ExtResource("lever")
 scale = Vector2(0.75, 0.84375)
 
 [node name="LoftPin" type="Sprite2D" parent="Machines"]
-position = Vector2(1220, 271)
+position = Vector2(1220, 276.8438)
 texture = ExtResource("lever")
 scale = Vector2(0.78125, 0.78125)
 
@@ -1006,7 +946,7 @@ texture = ExtResource("lantern")
 scale = Vector2(0.9375, 1.03125)
 
 [node name="Crank" type="Sprite2D" parent="Machines"]
-position = Vector2(1962, 396)
+position = Vector2(1962, 404.5938)
 texture = ExtResource("lever")
 scale = Vector2(0.96875, 1.03125)
 
@@ -1065,66 +1005,87 @@ texture = ExtResource("gate")
 scale = Vector2(0.59375, 2.8125)
 
 [node name="PlateMark" type="Label" parent="Machines"]
-offset_left = 179.0
-offset_top = 357.0
-text = "STONE WEIGHT PLATE"
-theme_override_colors/font_color = Color(0.98, 0.9, 0.74, 1)
-theme_override_colors/font_shadow_color = Color(0.08, 0.1, 0.15, 1)
-theme_override_constants/shadow_offset_y = 2
+offset_left = 146
+offset_top = 334
+offset_right = 274
+offset_bottom = 354
+text = "Crate plate"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="WedgeMark" type="Label" parent="Machines"]
-offset_left = 341.0
-offset_top = 329.0
-text = "Ginger passage"
-theme_override_colors/font_color = Color(0.98, 0.9, 0.74, 1)
-theme_override_colors/font_shadow_color = Color(0.08, 0.1, 0.15, 1)
-theme_override_constants/shadow_offset_y = 2
+offset_left = 314
+offset_top = 305
+offset_right = 454
+offset_bottom = 325
+text = "Low tunnel"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="Sign" type="Label" parent="Machines"]
-offset_left = 899.0
-offset_top = 335.0
-text = "Wind tablet [E]"
-theme_override_colors/font_color = Color(0.98, 0.9, 0.74, 1)
-theme_override_colors/font_shadow_color = Color(0.08, 0.1, 0.15, 1)
-theme_override_constants/shadow_offset_y = 2
+offset_left = 869
+offset_top = 312
+offset_right = 973
+offset_bottom = 332
+text = "Wind dial"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="Low" type="Label" parent="Machines"]
-offset_left = 1006.0
-offset_top = 366.0
-text = "LOW PIN"
-theme_override_colors/font_color = Color(0.98, 0.9, 0.74, 1)
-theme_override_colors/font_shadow_color = Color(0.08, 0.1, 0.15, 1)
-theme_override_constants/shadow_offset_y = 2
+offset_left = 992
+offset_top = 349
+offset_right = 1107
+offset_bottom = 369
+text = "Low switch"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="High" type="Label" parent="Machines"]
-offset_left = 1169.0
-offset_top = 220.0
-text = "LOFT PIN"
-theme_override_colors/font_color = Color(0.98, 0.9, 0.74, 1)
-theme_override_colors/font_shadow_color = Color(0.08, 0.1, 0.15, 1)
-theme_override_constants/shadow_offset_y = 2
+offset_left = 1141
+offset_top = 212
+offset_right = 1265
+offset_bottom = 232
+text = "High switch"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="Pump" type="Label" parent="Machines"]
-offset_left = 1272.0
-offset_top = 316.0
-text = "WIND PEDAL     BELL"
-theme_override_colors/font_color = Color(0.98, 0.9, 0.74, 1)
-theme_override_colors/font_shadow_color = Color(0.08, 0.1, 0.15, 1)
-theme_override_constants/shadow_offset_y = 2
+offset_left = 1264
+offset_top = 326
+offset_right = 1411
+offset_bottom = 346
+text = "Pedal and bell"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="Home" type="Label" parent="Machines"]
-offset_left = 1911.0
-offset_top = 325.0
-text = "PAW SEAL / CRANK"
-theme_override_colors/font_color = Color(0.98, 0.9, 0.74, 1)
-theme_override_colors/font_shadow_color = Color(0.08, 0.1, 0.15, 1)
-theme_override_constants/shadow_offset_y = 2
+offset_left = 1888
+offset_top = 321
+offset_right = 2052
+offset_bottom = 341
+text = "Paw plate and crank"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="Garden" type="Node2D" parent="."]
 z_index = -1
 
 [node name="Frond0" type="Sprite2D" parent="Garden"]
-position = Vector2(37, 406)
+position = Vector2(37, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
@@ -1134,12 +1095,12 @@ texture = ExtResource("lantern")
 scale = Vector2(0.59375, 0.625)
 
 [node name="Frond1" type="Sprite2D" parent="Garden"]
-position = Vector2(172, 406)
+position = Vector2(172, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
 [node name="Frond2" type="Sprite2D" parent="Garden"]
-position = Vector2(249, 406)
+position = Vector2(249, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
@@ -1149,12 +1110,12 @@ texture = ExtResource("lantern")
 scale = Vector2(0.59375, 0.625)
 
 [node name="Frond3" type="Sprite2D" parent="Garden"]
-position = Vector2(441, 406)
+position = Vector2(441, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
 [node name="Frond4" type="Sprite2D" parent="Garden"]
-position = Vector2(514, 406)
+position = Vector2(514, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
@@ -1164,12 +1125,12 @@ texture = ExtResource("lantern")
 scale = Vector2(0.59375, 0.625)
 
 [node name="Frond5" type="Sprite2D" parent="Garden"]
-position = Vector2(824, 406)
+position = Vector2(824, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
 [node name="Frond6" type="Sprite2D" parent="Garden"]
-position = Vector2(915, 406)
+position = Vector2(915, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
@@ -1179,12 +1140,12 @@ texture = ExtResource("lantern")
 scale = Vector2(0.59375, 0.625)
 
 [node name="Frond7" type="Sprite2D" parent="Garden"]
-position = Vector2(1001, 406)
+position = Vector2(1001, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
 [node name="Frond8" type="Sprite2D" parent="Garden"]
-position = Vector2(1132, 406)
+position = Vector2(1132, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
@@ -1194,12 +1155,12 @@ texture = ExtResource("lantern")
 scale = Vector2(0.59375, 0.625)
 
 [node name="Frond9" type="Sprite2D" parent="Garden"]
-position = Vector2(1371, 406)
+position = Vector2(1371, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
 [node name="Frond10" type="Sprite2D" parent="Garden"]
-position = Vector2(1675, 406)
+position = Vector2(1675, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
@@ -1209,12 +1170,12 @@ texture = ExtResource("lantern")
 scale = Vector2(0.59375, 0.625)
 
 [node name="Frond11" type="Sprite2D" parent="Garden"]
-position = Vector2(1726, 406)
+position = Vector2(1726, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
 [node name="Frond12" type="Sprite2D" parent="Garden"]
-position = Vector2(1812, 406)
+position = Vector2(1812, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
@@ -1224,12 +1185,12 @@ texture = ExtResource("lantern")
 scale = Vector2(0.59375, 0.625)
 
 [node name="Frond13" type="Sprite2D" parent="Garden"]
-position = Vector2(1922, 406)
+position = Vector2(1922, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
 [node name="Frond14" type="Sprite2D" parent="Garden"]
-position = Vector2(2077, 406)
+position = Vector2(2077, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
@@ -1239,7 +1200,7 @@ texture = ExtResource("lantern")
 scale = Vector2(0.59375, 0.625)
 
 [node name="Frond15" type="Sprite2D" parent="Garden"]
-position = Vector2(2153, 406)
+position = Vector2(2153, 404.5)
 texture = ExtResource("fern")
 scale = Vector2(1.125, 0.84375)
 
@@ -1252,13 +1213,13 @@ collision_mask = 2
 shape = SubResource("Box28")
 
 [node name="Sign" type="Sprite2D" parent="Exit"]
-position = Vector2(0, 5)
+position = Vector2(0, 7)
 texture = ExtResource("exit_sign")
 scale = Vector2(1.3125, 1.3125)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(350, 285)
-zoom = Vector2(1.38, 1.38)
+zoom = Vector2(2, 2)
 
 [node name="Platforming" type="Node2D" parent="."]
 script = ExtResource("platforming")
@@ -1335,3 +1296,144 @@ polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 
+[node name="Supply" type="Area2D" parent="."]
+position = Vector2(265, 413)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("supply")
+item_name = "Sky token"
+
+[node name="Token" type="Sprite2D" parent="Supply"]
+texture = ExtResource("token")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="RewindManager" parent="." instance=ExtResource("campaign_rewind")]
+
+[node name="Encounter" type="Node2D" parent="."]
+
+[node name="Weapon" parent="Encounter" instance=ExtResource("campaign_weapon")]
+position = Vector2(94, 420)
+
+[node name="Patrol1" parent="Encounter" instance=ExtResource("campaign_slime_purple")]
+position = Vector2(485, 418)
+detect_inactive = false
+patrol_distance = 24.0
+
+[node name="Patrol2" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
+position = Vector2(1740, 418)
+detect_inactive = false
+patrol_distance = 24.0
+
+[node name="Spikes3" type="Area2D" parent="Platforming"]
+position = Vector2(522, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 490.0
+metadata/right_safe_x = 554.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes3"]
+position = Vector2(0, -3)
+shape = SubResource("Spikes1")
+
+[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes3"]
+color = Color(0.92, 0.48, 0.43, 1)
+polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
+
+[node name="Base" type="Polygon2D" parent="Platforming/Spikes3"]
+color = Color(0.32, 0.21, 0.29, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
+
+[node name="Spikes4" type="Area2D" parent="Platforming"]
+position = Vector2(1699, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 1667.0
+metadata/right_safe_x = 1731.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes4"]
+position = Vector2(0, -3)
+shape = SubResource("Spikes1")
+
+[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes4"]
+color = Color(0.92, 0.48, 0.43, 1)
+polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
+
+[node name="Base" type="Polygon2D" parent="Platforming/Spikes4"]
+color = Color(0.32, 0.21, 0.29, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
+
+[node name="Lift3" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(522, 393)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift3"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift3"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift3"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift4" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(565, 368)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift4"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift4"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift5" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(1699, 393)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift5"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift5"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift6" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(1756, 368)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift6"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift6"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift6"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="RuinsGuard1" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
+position = Vector2(557, 418)
+detect_inactive = false
+patrol_distance = 18.0
+
+[node name="RuinsGuard2" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
+position = Vector2(1870, 418)
+detect_inactive = false
+patrol_distance = 18.0

@@ -1,23 +1,30 @@
 [gd_scene format=3 uid="uid://dirravn31ou33"]
 
-[ext_resource type="Texture2D" uid="uid://c1dncg3wo5swa" path="res://assets/sprites/level_2/amber.png" id="amber"]
-[ext_resource type="Texture2D" uid="uid://daxwxanadj5l5" path="res://assets/sprites/level_2/exit_sign.png" id="exit_sign"]
-[ext_resource type="Texture2D" uid="uid://doqlatgmi4yw0" path="res://assets/sprites/level_2/fairy.png" id="fairy"]
-[ext_resource type="Texture2D" uid="uid://bmnnjt5qefy7e" path="res://assets/sprites/level_2/fern.png" id="fern"]
-[ext_resource type="Texture2D" uid="uid://btov62gpoldkl" path="res://assets/sprites/level_2/ginger.png" id="ginger"]
-[ext_resource type="Texture2D" uid="uid://dtgvumoc3agpj" path="res://assets/sprites/level_2/ground.png" id="ground"]
-[ext_resource type="PackedScene" path="res://scenes/level_hud.tscn" id="hud"]
-[ext_resource type="Texture2D" uid="uid://bnae4cqnkwedp" path="res://assets/sprites/level_2/human.png" id="human"]
-[ext_resource type="Texture2D" uid="uid://cbs2nry7bugts" path="res://assets/sprites/level_2/lantern.png" id="lantern"]
-[ext_resource type="Script" uid="uid://fw62ujs6857" path="res://scripts/level_2.gd" id="logic"]
-[ext_resource type="Texture2D" uid="uid://blufkqwiki420" path="res://assets/sprites/level_2/logs.png" id="logs"]
-[ext_resource type="Texture2D" uid="uid://4dbiyhtrf8bg" path="res://assets/sprites/level_2/mouse.png" id="mouse"]
-[ext_resource type="Texture2D" uid="uid://dtseqmcq20mya" path="res://assets/sprites/level_2/stone.png" id="stone"]
-[ext_resource type="Texture2D" uid="uid://c285g7jghk6fh" path="res://assets/sprites/level_2/teal.png" id="teal"]
-[ext_resource type="Texture2D" uid="uid://ckvja4e387o26" path="res://assets/sprites/level_2/violet.png" id="violet"]
-[ext_resource type="Texture2D" uid="uid://xsx8ugep12kc" path="res://assets/sprites/level_2/wheel.png" id="wheel"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/demon_monster.tscn" id="campaign_demon_monster"]
 
-[ext_resource type="Script" path="res://scripts/level_platforming.gd" id="platforming_fix"]
+[ext_resource type="Texture2D" uid="uid://j1ifuxwr3jxb" path="res://assets/sprites/level_2/amber.png" id="amber"]
+[ext_resource type="PackedScene" uid="uid://d1pvqyelaaw66" path="res://scenes/characters/cat.tscn" id="campaign_cat"]
+[ext_resource type="PackedScene" uid="uid://mw3sutpmakye" path="res://scenes/rewind/rewind_manager.tscn" id="campaign_rewind"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/slime_green.tscn" id="campaign_slime_green"]
+[ext_resource type="PackedScene" uid="uid://bg6bia8sng8y7" path="res://scenes/enemies/slime_purple.tscn" id="campaign_slime_purple"]
+[ext_resource type="PackedScene" path="res://scenes/characters/soldier.tscn" id="campaign_soldier"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/bow.tscn" id="campaign_weapon"]
+[ext_resource type="Texture2D" uid="uid://c7ygndjrtu4ia" path="res://assets/sprites/level_2/exit_sign.png" id="exit_sign"]
+[ext_resource type="Texture2D" uid="uid://x6ymtw48xtc2" path="res://assets/sprites/level_2/fairy.png" id="fairy"]
+[ext_resource type="Texture2D" uid="uid://cv60coq08vodw" path="res://assets/sprites/level_2/fern.png" id="fern"]
+[ext_resource type="Texture2D" uid="uid://bdfj2j0bpirk3" path="res://assets/sprites/level_2/ground.png" id="ground"]
+[ext_resource type="PackedScene" uid="uid://0gm4a3un6qjm" path="res://scenes/level_hud.tscn" id="hud"]
+[ext_resource type="Texture2D" uid="uid://jtb71svowng" path="res://assets/sprites/level_2/lantern.png" id="lantern"]
+[ext_resource type="Script" uid="uid://nmu5w1gucn4w" path="res://scripts/level_2.gd" id="logic"]
+[ext_resource type="Texture2D" uid="uid://3vo4khpvjrs1" path="res://assets/sprites/level_2/logs.png" id="logs"]
+[ext_resource type="Texture2D" uid="uid://bqwfox8o2lwec" path="res://assets/sprites/level_2/mouse.png" id="mouse"]
+[ext_resource type="Script" uid="uid://bfrkafovei485" path="res://scripts/level_platforming.gd" id="platforming_fix"]
+[ext_resource type="Texture2D" uid="uid://b6823ssl3ug47" path="res://assets/sprites/level_2/stone.png" id="stone"]
+[ext_resource type="Script" uid="uid://b4kxib0h0cwca" path="res://scripts/interactables/inventory_pickup.gd" id="supply"]
+[ext_resource type="Texture2D" uid="uid://ojghl8tj3g6l" path="res://assets/sprites/level_2/teal.png" id="teal"]
+[ext_resource type="Texture2D" uid="uid://kvgmwdqhvm53" path="res://assets/sprites/coin.png" id="token"]
+[ext_resource type="Texture2D" uid="uid://b1dkym0e7ud6c" path="res://assets/sprites/level_2/violet.png" id="violet"]
+[ext_resource type="Texture2D" uid="uid://ctl36o4c3ifkn" path="res://assets/sprites/level_2/wheel.png" id="wheel"]
 
 [sub_resource type="RectangleShape2D" id="Box1"]
 size = Vector2(600, 40)
@@ -30,11 +37,6 @@ size = Vector2(89, 12)
 
 [sub_resource type="RectangleShape2D" id="Box4"]
 size = Vector2(74, 36)
-
-[sub_resource type="RectangleShape2D" id="Box5"]
-size = Vector2(22, 38)
-
-[sub_resource type="RectangleShape2D" id="Box6"]
 
 [sub_resource type="RectangleShape2D" id="Box7"]
 size = Vector2(36, 32)
@@ -68,6 +70,13 @@ size = Vector2(24, 6)
 
 [sub_resource type="RectangleShape2D" id="Lift2"]
 size = Vector2(40, 8)
+
+[sub_resource type="StyleBoxFlat" id="Wayfinding"]
+bg_color = Color(0.08, 0.13, 0.16, 0.96)
+content_margin_left = 4.0
+content_margin_right = 4.0
+border_width_bottom = 1
+border_color = Color(0.48, 0.69, 0.61, 1)
 
 [node name="Level2" type="Node2D" unique_id=386521954]
 texture_filter = 1
@@ -312,24 +321,48 @@ color = Color(0.24, 0.51, 0.51, 1)
 polygon = PackedVector2Array(-15, -1, 15, -1, 15, 1, -15, 1)
 
 [node name="StartingSign" type="Label" parent="Scenery" unique_id=1705984259]
-offset_left = 37.0
-offset_top = 314.0
+offset_left = 16
+offset_top = 295
 text = "Deepwood Swamp"
+offset_right = 181
+offset_bottom = 315
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="Relief" type="Label" parent="Scenery" unique_id=124189389]
-offset_left = 300.0
-offset_top = 344.0
-text = "Waystone [E]"
+offset_left = 282
+offset_top = 337
+text = "Stone sign"
+offset_right = 384
+offset_bottom = 357
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="PedalSign" type="Label" parent="Scenery" unique_id=494228214]
-offset_left = 434.0
-offset_top = 345.0
-text = "HUMAN PEDAL"
+offset_left = 386
+offset_top = 315
+text = "Human pedal"
+offset_right = 514
+offset_bottom = 335
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="RootSign" type="Label" parent="Scenery" unique_id=677808580]
-offset_left = 525.0
-offset_top = 335.0
-text = "Mouse passage"
+offset_left = 522
+offset_top = 343
+text = "Mouse tunnel"
+offset_right = 672
+offset_bottom = 363
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="Terrain" type="Node2D" parent="." unique_id=1166110306]
 
@@ -387,30 +420,23 @@ region_enabled = true
 region_rect = Rect2(0, 0, 74, 32)
 
 [node name="Characters" type="Node2D" parent="." unique_id=408732512]
+z_index = 3
 
-[node name="Human" type="CharacterBody2D" parent="Characters" unique_id=1318455098]
+[node name="Human" parent="Characters" unique_id=244887994 instance=ExtResource("campaign_soldier")]
 position = Vector2(53, 399)
 collision_layer = 2
 collision_mask = 5
+allow_arrow_keys = true
+move_speed = 150.0
+jump_speed = 290.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Characters/Human" unique_id=45927713]
-shape = SubResource("Box5")
-
-[node name="Visual" type="Sprite2D" parent="Characters/Human" unique_id=979495052]
-scale = Vector2(0.90625, 1.3125)
-texture = ExtResource("human")
-
-[node name="Ginger" type="CharacterBody2D" parent="Characters" unique_id=453865166]
+[node name="Ginger" parent="Characters" unique_id=1166428147 instance=ExtResource("campaign_cat")]
 position = Vector2(78, 408)
 collision_layer = 2
 collision_mask = 5
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Characters/Ginger" unique_id=1837139103]
-shape = SubResource("Box6")
-
-[node name="Visual" type="Sprite2D" parent="Characters/Ginger" unique_id=297550991]
-scale = Vector2(0.90625, 0.875)
-texture = ExtResource("ginger")
+allow_arrow_keys = true
+move_speed = 135.0
+jump_speed = 400.0
 
 [node name="StepLog" type="CharacterBody2D" parent="." unique_id=1344047050]
 position = Vector2(117, 402)
@@ -431,11 +457,11 @@ position = Vector2(207, 318)
 texture = ExtResource("amber")
 
 [node name="Violet" type="Sprite2D" parent="Mushrooms" unique_id=585238523]
-position = Vector2(345, 403)
+position = Vector2(345, 404)
 texture = ExtResource("violet")
 
 [node name="Teal" type="Sprite2D" parent="Mushrooms" unique_id=674878339]
-position = Vector2(493, 403)
+position = Vector2(493, 404)
 texture = ExtResource("teal")
 
 [node name="Crossing" type="Node2D" parent="." unique_id=611474557]
@@ -446,7 +472,7 @@ color = Color(0.79, 0.47, 0.29, 1)
 polygon = PackedVector2Array(-18.5, -2, 18.5, -2, 18.5, 2, -18.5, 2)
 
 [node name="Mouse" type="Sprite2D" parent="Crossing" unique_id=35917208]
-position = Vector2(581, 408)
+position = Vector2(581, 411.75)
 scale = Vector2(0.78125, 0.625)
 texture = ExtResource("mouse")
 
@@ -462,7 +488,7 @@ scale = Vector2(0.625, 0.625)
 texture = ExtResource("fairy")
 
 [node name="Stone" type="Sprite2D" parent="Crossing" unique_id=1197718686]
-position = Vector2(642, 216)
+position = Vector2(642, 237)
 texture = ExtResource("stone")
 
 [node name="Branch" type="Sprite2D" parent="Crossing" unique_id=1240071862]
@@ -498,13 +524,13 @@ collision_mask = 2
 shape = SubResource("Box9")
 
 [node name="Sign" type="Sprite2D" parent="Exit" unique_id=117394155]
-position = Vector2(0, 4)
+position = Vector2(0, 6)
 scale = Vector2(1.375, 1.375)
 texture = ExtResource("exit_sign")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=697367018]
 position = Vector2(300, 300)
-zoom = Vector2(1.4, 1.4)
+zoom = Vector2(2, 2)
 
 [node name="Sluice" type="Node2D" parent="." unique_id=604388373]
 
@@ -569,17 +595,17 @@ color = Color(0.18, 0.46, 0.52, 1)
 polygon = PackedVector2Array(-61, -9.5, 61, -9.5, 61, 9.5, -61, 9.5)
 
 [node name="Wheel" type="Sprite2D" parent="Sluice" unique_id=418891340]
-position = Vector2(955, 390)
+position = Vector2(955, 400.75)
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("wheel")
 
 [node name="BurrowMouse" type="Sprite2D" parent="Sluice" unique_id=939837142]
-position = Vector2(1079, 406)
+position = Vector2(1079, 410.5)
 scale = Vector2(0.85, 0.75)
 texture = ExtResource("mouse")
 
 [node name="CanopyMouse" type="Sprite2D" parent="Sluice" unique_id=1053624880]
-position = Vector2(1302, 273)
+position = Vector2(1302, 281.5)
 scale = Vector2(0.85, 0.75)
 texture = ExtResource("mouse")
 
@@ -593,24 +619,48 @@ position = Vector2(1384, 310)
 texture = ExtResource("stone")
 
 [node name="WheelSign" type="Label" parent="Sluice" unique_id=1893578179]
-offset_left = 905.0
-offset_top = 347.0
-text = "Sluice wheel [E]"
+offset_left = 884
+offset_top = 334
+text = "Water wheel"
+offset_right = 1017
+offset_bottom = 354
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="RootMark" type="Label" parent="Sluice" unique_id=2035395472]
-offset_left = 1028.0
-offset_top = 370.0
-text = "Burrow"
+offset_left = 1030
+offset_top = 355
+text = "Mouse hole"
+offset_right = 1118
+offset_bottom = 375
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="CanopyMark" type="Label" parent="Sluice" unique_id=1603431283]
-offset_left = 1215.0
-offset_top = 223.0
-text = "Canopy roost"
+offset_left = 1186
+offset_top = 213
+text = "Tree ledge"
+offset_right = 1331
+offset_bottom = 233
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="TrailMark" type="Label" parent="Sluice" unique_id=808393517]
-offset_left = 1730.0
-offset_top = 337.0
+offset_left = 1740
+offset_top = 338
 text = "Forest trail"
+offset_right = 1869
+offset_bottom = 358
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Wayfinding")
 
 [node name="CanopyScenery" type="Node2D" parent="." unique_id=1675847984]
 z_index = -1
@@ -844,97 +894,97 @@ polygon = PackedVector2Array(-6.5, -1, 6.5, -1, 6.5, 1, -6.5, 1)
 
 [node name="Fern0" type="Sprite2D" parent="Understory" unique_id=83726862]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(23, 395.8944)
+position = Vector2(23, 394.8944)
 scale = Vector2(1.4440986, 1.4440986)
 texture = ExtResource("fern")
 
 [node name="Fern1" type="Sprite2D" parent="Understory" unique_id=1297267300]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(89, 398.43295)
+position = Vector2(89, 397.433)
 scale = Vector2(1.2854406, 1.2854406)
 texture = ExtResource("fern")
 
 [node name="Fern2" type="Sprite2D" parent="Understory" unique_id=735704675]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(272, 396.7259)
+position = Vector2(272, 395.7259)
 scale = Vector2(1.392132, 1.392132)
 texture = ExtResource("fern")
 
 [node name="Fern3" type="Sprite2D" parent="Understory" unique_id=2078586589]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(304, 402.68588)
+position = Vector2(304, 401.6859)
 scale = Vector2(1.0196332, 1.0196332)
 texture = ExtResource("fern")
 
 [node name="Fern4" type="Sprite2D" parent="Understory" unique_id=563652077]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(402, 407.39066)
+position = Vector2(402, 406.3906)
 scale = Vector2(0.72558445, 0.72558445)
 texture = ExtResource("fern")
 
 [node name="Fern5" type="Sprite2D" parent="Understory" unique_id=886188359]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(541, 403.8165)
+position = Vector2(541, 402.8165)
 scale = Vector2(0.94896907, 0.94896907)
 texture = ExtResource("fern")
 
 [node name="Fern6" type="Sprite2D" parent="Understory" unique_id=1930149250]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(864, 401.77536)
+position = Vector2(864, 400.7754)
 scale = Vector2(1.0765394, 1.0765394)
 texture = ExtResource("fern")
 
 [node name="Fern7" type="Sprite2D" parent="Understory" unique_id=815239679]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(903, 402.62265)
+position = Vector2(903, 401.6227)
 scale = Vector2(1.0235837, 1.0235837)
 texture = ExtResource("fern")
 
 [node name="Fern8" type="Sprite2D" parent="Understory" unique_id=1223384220]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(993, 406.53812)
+position = Vector2(993, 405.5381)
 scale = Vector2(0.77886814, 0.77886814)
 texture = ExtResource("fern")
 
 [node name="Fern9" type="Sprite2D" parent="Understory" unique_id=1289986983]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(1107, 397.1929)
+position = Vector2(1107, 396.1929)
 scale = Vector2(1.3629429, 1.3629429)
 texture = ExtResource("fern")
 
 [node name="Fern10" type="Sprite2D" parent="Understory" unique_id=308600854]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(1222, 405.95627)
+position = Vector2(1222, 404.9563)
 scale = Vector2(0.8152329, 0.8152329)
 texture = ExtResource("fern")
 
 [node name="Fern11" type="Sprite2D" parent="Understory" unique_id=2098872797]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(1357, 400.45142)
+position = Vector2(1357, 399.4514)
 scale = Vector2(1.1592873, 1.1592873)
 texture = ExtResource("fern")
 
 [node name="Fern12" type="Sprite2D" parent="Understory" unique_id=1505544844]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(1607, 404.0339)
+position = Vector2(1607, 403.0339)
 scale = Vector2(0.9353801, 0.9353801)
 texture = ExtResource("fern")
 
 [node name="Fern13" type="Sprite2D" parent="Understory" unique_id=723775692]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(1665, 409.69925)
+position = Vector2(1665, 408.6993)
 scale = Vector2(0.58129686, 0.58129686)
 texture = ExtResource("fern")
 
 [node name="Fern14" type="Sprite2D" parent="Understory" unique_id=1224523112]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(1742, 403.43686)
+position = Vector2(1742, 402.4369)
 scale = Vector2(0.97269624, 0.97269624)
 texture = ExtResource("fern")
 
 [node name="Fern15" type="Sprite2D" parent="Understory" unique_id=903912404]
 modulate = Color(0.78, 0.9, 0.85, 1)
-position = Vector2(1873, 409.59793)
+position = Vector2(1873, 408.5979)
 scale = Vector2(0.58763, 0.58763)
 texture = ExtResource("fern")
 
@@ -1276,3 +1326,155 @@ polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
 
 [node name="HUD" parent="." unique_id=1310112405 instance=ExtResource("hud")]
 
+[node name="Supply" type="Area2D" parent="." unique_id=774173847]
+position = Vector2(280, 413)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("supply")
+item_name = "Swamp token"
+
+[node name="Token" type="Sprite2D" parent="Supply" unique_id=1454657094]
+texture = ExtResource("token")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="RewindManager" parent="." unique_id=34265383 instance=ExtResource("campaign_rewind")]
+
+[node name="Encounter" type="Node2D" parent="." unique_id=1321696835]
+
+[node name="Weapon" parent="Encounter" unique_id=2093556932 instance=ExtResource("campaign_weapon")]
+position = Vector2(94, 418)
+
+[node name="Patrol1" parent="Encounter" unique_id=1882338750 instance=ExtResource("campaign_slime_green")]
+position = Vector2(417, 418)
+patrol_distance = 24.0
+detect_inactive = false
+
+[node name="Patrol2" parent="Encounter" unique_id=1509873745 instance=ExtResource("campaign_slime_purple")]
+position = Vector2(1005, 418)
+patrol_distance = 24.0
+detect_inactive = false
+
+[node name="Beam" type="Line2D" parent="Sluice"]
+z_index = -1
+points = PackedVector2Array(1404, 418, 1404, 272, 1384, 272)
+width = 5.0
+default_color = Color(0.45, 0.33, 0.24, 1)
+
+[node name="Rope" type="Line2D" parent="Sluice"]
+points = PackedVector2Array(1384, 272, 1384, 301)
+width = 2.0
+default_color = Color(0.77, 0.65, 0.42, 1)
+
+[node name="Spikes3" type="Area2D" parent="Platforming"]
+position = Vector2(1630, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 1598.0
+metadata/right_safe_x = 1662.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes3"]
+position = Vector2(0, -3)
+shape = SubResource("Spikes1")
+
+[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes3"]
+color = Color(0.92, 0.48, 0.43, 1)
+polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
+
+[node name="Base" type="Polygon2D" parent="Platforming/Spikes3"]
+color = Color(0.32, 0.21, 0.29, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
+
+[node name="Spikes4" type="Area2D" parent="Platforming"]
+position = Vector2(1769, 418)
+collision_layer = 0
+collision_mask = 2
+metadata/left_safe_x = 1737.0
+metadata/right_safe_x = 1801.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Spikes4"]
+position = Vector2(0, -3)
+shape = SubResource("Spikes1")
+
+[node name="Teeth" type="Polygon2D" parent="Platforming/Spikes4"]
+color = Color(0.92, 0.48, 0.43, 1)
+polygon = PackedVector2Array(-14, 0, -10.5, -10, -7, 0, -3.5, -10, 0, 0, 3.5, -10, 7, 0, 10.5, -10, 14, 0)
+
+[node name="Base" type="Polygon2D" parent="Platforming/Spikes4"]
+color = Color(0.32, 0.21, 0.29, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 15, 3, -15, 3)
+
+[node name="Lift3" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(1629, 393)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift3"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift3"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift3"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift4" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(1671, 367)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift4"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift4"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift5" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(1726, 345)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift5"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift5"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="Lift6" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
+position = Vector2(1769, 389)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift6"]
+shape = SubResource("Lift1")
+one_way_collision = true
+
+[node name="Plank" type="Polygon2D" parent="Platforming/Lift6"]
+color = Color(0.26, 0.48, 0.47, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+
+[node name="Rim" type="Polygon2D" parent="Platforming/Lift6"]
+color = Color(0.68, 0.85, 0.67, 1)
+polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+
+[node name="RuinsGuard1" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
+position = Vector2(897, 418)
+detect_inactive = false
+patrol_distance = 18.0
+
+[node name="RuinsGuard2" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
+position = Vector2(1660, 418)
+detect_inactive = false
+patrol_distance = 18.0

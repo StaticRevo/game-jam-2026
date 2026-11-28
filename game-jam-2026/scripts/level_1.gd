@@ -1,8 +1,8 @@
-extends Node2D
+extends "res://scripts/campaign_level.gd"
 
-@onready var human: CharacterBody2D = $Characters/Human
-@onready var ginger: CharacterBody2D = $Characters/Ginger
-@onready var active: CharacterBody2D = human
+@onready var human: CampaignActor = $Characters/Human
+@onready var ginger: CampaignActor = $Characters/Ginger
+@onready var active: CampaignActor = human
 @onready var shelf: StaticBody2D = $CheeseChain/CollapsingShelf
 @onready var log_bridge: StaticBody2D = $PotChain/LogBridge
 @onready var prompt: Label = $HUD/Card/Rows/Objective
@@ -20,7 +20,8 @@ var reaction_focus: Node2D
 var ambient_time := 0.0
 
 func _ready() -> void:
-	$HUD/Card/Rows/Header/Title.text = "01  Trouble at Home"
+	setup_campaign()
+	$HUD/Card/Rows/Header/Title.text = "Chapter 1: Trouble at Home"
 	get_viewport().size_changed.connect(_resize_hud)
 	_resize_hud()
 	$CheeseChain/Mouse.hide()
@@ -33,16 +34,10 @@ func _ready() -> void:
 	log_bridge.collision_layer = 0
 
 func _physics_process(delta: float) -> void:
-	for actor: CharacterBody2D in [human, ginger]:
-		if not actor.is_on_floor():
-			actor.velocity.y += 980.0 * delta
-		actor.velocity.x = 0.0
-
-	var direction := float(Input.is_physical_key_pressed(KEY_D) or Input.is_action_pressed("ui_right"))
-	direction -= float(Input.is_physical_key_pressed(KEY_A) or Input.is_action_pressed("ui_left"))
-	if not complete and reaction_caption.is_empty():
-		active.velocity.x = direction * (150.0 if active == human else 135.0)
-	var push := Vector2(active.velocity.x * delta, 0.0)
+	var can_move := not complete and reaction_caption.is_empty() and not restarting_after_death
+	human.is_active = active == human and can_move
+	ginger.is_active = active == ginger and can_move
+	var push := Vector2(human.movement_axis() * human.move_speed * delta, 0.0) if can_move else Vector2.ZERO
 	if active == human and not push.is_zero_approx():
 		var bump := human.move_and_collide(push, true)
 		if bump and bump.get_collider() in $Crates.get_children():
@@ -52,8 +47,8 @@ func _physics_process(delta: float) -> void:
 			if crate.position.x + push.x >= limits.x and crate.position.x + push.x <= limits.y:
 				crate.move_and_collide(push * 0.75)
 
-	for actor: CharacterBody2D in [human, ginger]:
-		actor.move_and_slide()
+	for actor: CampaignActor in [human, ginger]:
+		actor.advance_movement(delta)
 		if actor.position.y > 560:
 			get_tree().reload_current_scene()
 			return
@@ -62,28 +57,18 @@ func _physics_process(delta: float) -> void:
 	var half_width := get_viewport_rect().size.x / (camera.zoom.x * 2.0)
 	var focus := reaction_focus if is_instance_valid(reaction_focus) else active
 	camera.position.x = clampf(focus.position.x, minf(half_width, 720.0), maxf(1440.0 - half_width, 720.0))
-	camera.position.y = minf(310.0, get_viewport_rect().size.y / (camera.zoom.y * 2.0))
+	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
 
-	if pot_finished and $Exit.overlaps_body(human) and $Exit.overlaps_body(ginger):
+	if not complete and pot_finished and $Exit.overlaps_body(active):
 		complete = true
+		finish_after_pause("res://scenes/level_2.tscn")
 	_update_stations()
-	_update_prompt()
+	sync_campaign_state([cheese_started, cheese_finished, garden_latch_open, pot_started, pot_finished])
+	if not restarting_after_death:
+		_update_prompt()
 
 func _process(delta: float) -> void:
 	ambient_time += delta
-	for actor: CharacterBody2D in [human, ginger]:
-		var visual: AnimatedSprite2D = actor.get_node("Visual")
-		var moving := absf(actor.get_real_velocity().x) > 8.0
-		if absf(actor.velocity.x) > 5.0:
-			visual.flip_h = actor.velocity.x < 0.0
-		var pose: StringName = &"idle"
-		if not actor.is_on_floor():
-			pose = &"jump"
-		elif moving:
-			pose = &"walk"
-		if visual.animation != pose:
-			visual.play(pose)
-
 	for mote: Polygon2D in $Ambient.get_children():
 		var phase := ambient_time + mote.position.x * 0.31
 		mote.offset = Vector2(sin(phase * 0.63) * 9.0, cos(phase * 0.87) * 7.0)
@@ -96,24 +81,28 @@ func _process(delta: float) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.pressed or event.echo:
 		return
-	if not reaction_caption.is_empty() and event.physical_keycode != KEY_R:
+	if complete:
 		return
-	match event.physical_keycode:
-		KEY_R:
-			get_tree().reload_current_scene()
-		KEY_Q:
-			if not complete:
-				active = ginger if active == human else human
-		KEY_SPACE:
-			if not complete and active.is_on_floor():
-				active.velocity.y = -290.0 if active == human else -400.0
-		KEY_E:
-			if active != ginger:
-				return
-			if house_pedal_held and not cheese_started and _near($CheeseChain/Cheese):
-				_drop_cheese()
-			elif garden_latch_open and not pot_started and _near($PotChain/Flowerpot):
-				_drop_flowerpot()
+	if not complete and reaction_caption.is_empty() and event.is_action_pressed("interact") and active.get_interaction_target() != null:
+		active.interact()
+		return
+	if not complete and reaction_caption.is_empty() and event.is_action_pressed("interact") and near_supply(active):
+		$Supply.interact(active)
+		return
+	if not reaction_caption.is_empty() and not event.is_action_pressed("restart"):
+		return
+	if event.is_action_pressed("restart"):
+		get_tree().reload_current_scene()
+	elif event.is_action_pressed("switch_character"):
+		if not complete:
+			active = ginger if active == human else human
+	elif event.is_action_pressed("interact"):
+		if active != ginger:
+			return
+		if house_pedal_held and not cheese_started and _near($CheeseChain/Cheese):
+			_drop_cheese()
+		elif garden_latch_open and not pot_started and _near($PotChain/Flowerpot):
+			_drop_flowerpot()
 
 func _update_stations() -> void:
 	var house_pedal: Polygon2D = $PuzzleStations/HousePedal
@@ -137,29 +126,29 @@ func _drop_cheese() -> void:
 	var owl: Node2D = $CheeseChain/Owl
 	var brace: Node2D = $CheeseChain/ShelfBrace
 
-	_show_reaction("The cheese slips off the shelf.", cheese)
+	await present_reaction("Ginger! That cheese was my lunch!", cheese)
 	await _tip(cheese, Vector2(451, 410), 1.4, 0.6)
-	_show_reaction("A mouse darts out and snatches it.", mouse)
+	await present_reaction("Well, it's the mouse's lunch now.", mouse)
 	mouse.show()
-	await _move(mouse, Vector2(451, 410), 0.55)
+	await _move(mouse, Vector2(451, 411.75), 0.55)
 	cheese.reparent(mouse, true)
 
-	_show_reaction("The owl spots the mouse and swoops.", owl)
+	await present_reaction("Look up! That owl's got its eye on the mouse.", owl)
 	owl.show()
-	var chase := create_tween().set_parallel()
+	var chase := reaction_tween().set_parallel()
 	chase.tween_property(mouse, "position", Vector2(492, 388), 0.8)
 	chase.tween_property(owl, "position", Vector2(488, 379), 0.8)
 	await chase.finished
 
-	_show_reaction("The owl clips the shelf brace.", brace)
-	var impact := create_tween().set_parallel()
+	await present_reaction("Oof! Its wing caught the shelf brace.", brace)
+	var impact := reaction_tween().set_parallel()
 	impact.tween_property(owl, "position", Vector2(535, 315), 0.55)
-	impact.tween_property(mouse, "position", Vector2(455, 409), 0.55)
+	impact.tween_property(mouse, "position", Vector2(455, 411.75), 0.55)
 	impact.tween_property(brace, "position", Vector2(518, 412), 0.45)
 	impact.tween_property(brace, "rotation", 1.4, 0.45)
 	await impact.finished
 
-	_show_reaction("The shelf drops across the gap.", shelf)
+	await present_reaction("There goes the shelf! Wait... we can walk across that.", shelf)
 	await _tip(shelf, Vector2(570, 424), 0.0, 0.7)
 	shelf.collision_layer = 1
 	cheese_finished = true
@@ -174,24 +163,24 @@ func _drop_flowerpot() -> void:
 	var lever: Node2D = $PotChain/GateLever
 	var gate: StaticBody2D = $PotChain/ExitGate
 
-	_show_reaction("The flowerpot lands beside the sleeping dog.", flowerpot)
+	await present_reaction("Oh no, Ginger pushed the flowerpot! Right next to the sleeping dog!", flowerpot)
 	await _tip(flowerpot, Vector2(1032, 405), 1.2, 0.65)
-	_show_reaction("The startled dog bolts into the fence.", dog)
-	await _move(dog, Vector2(1051, 374), 0.25)
-	await _move(dog, Vector2(1070, 401), 0.4)
+	await present_reaction("He's awake! Watch out for the fence!", dog)
+	await _move(dog, Vector2(1007, 374), 0.25)
+	await _move(dog, Vector2(1070, 404.1875), 0.4)
 
-	_show_reaction("The broken fence releases the stacked logs.", fence)
+	await present_reaction("That fence was holding the logs back. Here they come!", fence)
 	fence.collision_layer = 0
 	await _tip(fence, Vector2(1083, 413), -1.4, 0.55)
-	var roll := create_tween()
+	var roll := reaction_tween()
 	roll.tween_property(logs, "position", Vector2(1080, 395), 0.35)
 	roll.tween_property(logs, "position", Vector2(1158, 422), 0.65)
 	roll.parallel().tween_property(logs, "rotation", TAU, 0.65)
 	await roll.finished
 
-	_show_reaction("The logs hit the gate lever.", lever)
+	await present_reaction("Did you hear that clunk? A log hit the gate lever!", lever)
 	await _tip(lever, lever.position, 1.1, 0.45)
-	_show_reaction("The gate lifts as the logs settle across the gap.", gate)
+	await present_reaction("The gate's open! And those logs look just wide enough to cross.", gate)
 	await _move(logs, log_bridge.position, 0.35)
 	logs.hide()
 	log_bridge.show()
@@ -201,22 +190,19 @@ func _drop_flowerpot() -> void:
 	pot_finished = true
 	_end_reaction()
 
-func _show_reaction(caption: String, focus: Node2D) -> void:
-	reaction_caption = caption
-	reaction_focus = focus
 
 func _end_reaction() -> void:
 	reaction_caption = ""
 	reaction_focus = null
 
 func _tip(prop: Node2D, destination: Vector2, angle: float, seconds: float) -> Signal:
-	var motion := create_tween().set_parallel()
+	var motion := reaction_tween().set_parallel()
 	motion.tween_property(prop, "position", destination, seconds)
 	motion.tween_property(prop, "rotation", angle, seconds)
 	return motion.finished
 
 func _move(prop: Node2D, destination: Vector2, seconds: float) -> Signal:
-	var motion := create_tween()
+	var motion := reaction_tween()
 	motion.tween_property(prop, "position", destination, seconds)
 	return motion.finished
 
@@ -224,31 +210,32 @@ func _resize_hud() -> void:
 	$HUD/Card.offset_right = minf(465.0, get_viewport_rect().size.x - 14.0)
 
 func _update_prompt() -> void:
+	refresh_controls()
 	var character: Label = $HUD/Card/Rows/Header/Character
 	character.text = str(active.name)
 	character.modulate = Color("#ffc890") if active == ginger else Color.WHITE
 	if complete:
-		prompt.text = "Level 1 complete!"
+		prompt.text = "Next stop: Deepwood Swamp."
 		return
 	if not reaction_caption.is_empty():
-		prompt.text = reaction_caption + "   |"
+		prompt.text = "Open the garden gate." if cheese_finished else "Make a bridge from the fallen shelf."
 		return
 	var objective := "Push the first crate under the shelf. Then park the human on the orange pedal."
 	if pot_finished:
-		objective = "Bring both characters to the exit."
+		objective = "Head through the garden gate to the exit sign."
 	elif cheese_finished:
 		if not garden_latch_open:
 			objective = "Cross the bridge. Push the second crate onto the orange garden plate to unlatch the pot."
 		elif active == ginger and _near($PotChain/Flowerpot):
-			objective = "E Knock down the flowerpot"
+			objective = "%s Knock down the flowerpot" % settings.key_label(&"interact")
 		else:
 			objective = "The pot is unlocked. Move the crate from the plate to the shelf so Ginger can climb."
 	elif house_pedal_held:
 		objective = "Leave the human on the pedal. Switch to Ginger and climb to the cheese."
 		if active == ginger and _near($CheeseChain/Cheese):
-			objective = "E Knock down the cheese"
+			objective = "%s Knock down the cheese" % settings.key_label(&"interact")
 	elif active == ginger:
 		objective = "The human must stay on the orange pedal to uncover the cheese."
 	if $Platforming.feedback_time > 0.0:
 		objective = "Watch the spikes. Jump onto the floating platform to cross."
-	prompt.text = objective
+	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective

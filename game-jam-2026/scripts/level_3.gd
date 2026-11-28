@@ -1,10 +1,10 @@
-extends Node2D
+extends "res://scripts/campaign_level.gd"
 
 enum Route { QUIET, GROUND, LOFT, BRIDGE }
 
-@onready var human: CharacterBody2D = $Characters/Human
-@onready var ginger: CharacterBody2D = $Characters/Ginger
-@onready var active: CharacterBody2D = human
+@onready var human: CampaignActor = $Characters/Human
+@onready var ginger: CampaignActor = $Characters/Ginger
+@onready var active: CampaignActor = human
 @onready var prompt: Label = $HUD/Card/Rows/Objective
 @onready var last_safe_x := {human: 84.0, ginger: 84.0}
 
@@ -23,30 +23,25 @@ var hint := ""
 var hint_time := 0.0
 
 func _ready() -> void:
-	$HUD/Card/Rows/Header/Title.text = "03  Sky Ruins"
+	setup_campaign()
+	$HUD/Card/Rows/Header/Title.text = "Chapter 3: Sky Ruins"
 	get_viewport().size_changed.connect(_resize_hud)
 	_resize_hud()
 	$Machines/Mouse.hide()
 	$Machines/WindRibbon.hide()
 
 func _physics_process(delta: float) -> void:
-	for actor: CharacterBody2D in [human, ginger]:
-		if not actor.is_on_floor():
-			actor.velocity.y += 980.0 * delta
-		actor.velocity.x = 0.0
-
-	var direction := float(Input.is_physical_key_pressed(KEY_D) or Input.is_action_pressed("ui_right"))
-	direction -= float(Input.is_physical_key_pressed(KEY_A) or Input.is_action_pressed("ui_left"))
-	if not complete and reaction_caption.is_empty():
-		active.velocity.x = direction * (150.0 if active == human else 135.0)
-	var push := Vector2(active.velocity.x * delta, 0.0)
+	var can_move := not complete and reaction_caption.is_empty() and not restarting_after_death
+	human.is_active = active == human and can_move
+	ginger.is_active = active == ginger and can_move
+	var push := Vector2(human.movement_axis() * human.move_speed * delta, 0.0) if can_move else Vector2.ZERO
 	if active == human and not push.is_zero_approx():
 		var bump := human.move_and_collide(push, true)
 		if bump and bump.get_collider() == $Crate and $Crate.position.x + push.x >= 95.0 and $Crate.position.x + push.x <= 280.0:
 			$Crate.move_and_collide(push * 0.75)
 
-	for actor: CharacterBody2D in [human, ginger]:
-		actor.move_and_slide()
+	for actor: CampaignActor in [human, ginger]:
+		actor.advance_movement(delta)
 		if actor.position.y > 575.0:
 			actor.position = Vector2(84.0, 370.0)
 			if first_bridge_open and last_safe_x[actor] > 780.0:
@@ -63,29 +58,18 @@ func _physics_process(delta: float) -> void:
 	var half_width := get_viewport_rect().size.x / (camera.zoom.x * 2.0)
 	var focus := reaction_focus if is_instance_valid(reaction_focus) else active
 	camera.position.x = clampf(focus.position.x, minf(half_width, 1100.0), maxf(2200.0 - half_width, 1100.0))
-	camera.position.y = minf(310.0, get_viewport_rect().size.y / (camera.zoom.y * 2.0))
+	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
 
-	if final_gate_open and $Exit.overlaps_body(human) and $Exit.overlaps_body(ginger):
+	if not complete and final_gate_open and $Exit.overlaps_body(active):
 		complete = true
+		finish_after_pause("res://scenes/sky_home.tscn")
 	_update_machines()
-	_update_prompt()
+	sync_campaign_state([route, hatch_open, ground_pin, loft_pin, first_bridge_open, second_bridge_open, final_gate_open])
+	if not restarting_after_death:
+		_update_prompt()
 
 func _process(delta: float) -> void:
 	ambient_time += delta
-	for actor: CharacterBody2D in [human, ginger]:
-		var visual: AnimatedSprite2D = actor.get_node("Visual")
-		var moving := absf(actor.get_real_velocity().x) > 8.0
-		if absf(actor.velocity.x) > 5.0:
-			visual.flip_h = actor.velocity.x < 0.0
-		var pose: StringName = &"idle"
-		if not actor.is_on_floor():
-			pose = &"jump"
-		elif moving:
-			pose = &"walk"
-		if visual.animation != pose:
-			visual.play(pose)
-
-	hint_time = maxf(hint_time - delta, 0.0)
 	for cloud: Polygon2D in $Clouds.get_children():
 		cloud.offset.x = sin(ambient_time * 0.28 + cloud.position.x * 0.013) * 31.0
 	for ripple: Polygon2D in $Ripples.get_children():
@@ -103,19 +87,23 @@ func _process(delta: float) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.pressed or event.echo:
 		return
-	if event.physical_keycode == KEY_R:
+	if complete:
+		return
+	if not complete and reaction_caption.is_empty() and event.is_action_pressed("interact") and active.get_interaction_target() != null:
+		active.interact()
+		return
+	if not complete and reaction_caption.is_empty() and event.is_action_pressed("interact") and near_supply(active):
+		$Supply.interact(active)
+		return
+	if event.is_action_pressed("restart"):
 		get_tree().reload_current_scene()
 		return
 	if complete or not reaction_caption.is_empty():
 		return
-	match event.physical_keycode:
-		KEY_Q:
-			active = ginger if active == human else human
-		KEY_SPACE:
-			if active.is_on_floor():
-				active.velocity.y = -290.0 if active == human else -400.0
-		KEY_E:
-			_interact()
+	if event.is_action_pressed("switch_character"):
+		active = ginger if active == human else human
+	elif event.is_action_pressed("interact"):
+		_interact()
 
 func _update_machines() -> void:
 	if not hatch_open and absf($Crate.position.x - $Machines/Plate.position.x) <= 13.0:
@@ -145,33 +133,33 @@ func _interact() -> void:
 		return
 	if _near($Machines/Selector) and active == human and not second_bridge_open:
 		route = ((int(route) + 1) % 4) as Route
-		var names := ["QUIET", "LOWER SHAFT", "UPPER SHAFT", "BRIDGE SHAFT"]
-		_hint("Wind selector: " + names[route])
+		var names := ["OFF", "LOW", "HIGH", "BRIDGE"]
+		_hint("Wind dial: " + names[route])
 		create_tween().tween_property($Machines/Selector, "rotation", float(route) * 0.55, 0.30)
 		return
 	if active.position.distance_to(Vector2(911, 370)) < 37.0 and not second_bridge_open:
-		_hint("Wind tablet: The upper shaft needs a lower anchor. Once both pins bite, send the wind to the span. Keep pressure while the bell rings.", 8.0)
+		_hint("Set the dial to LOW for the low switch. Then use HIGH for the switch on the ledge.", 8.0)
 		return
 	if active == ginger and not second_bridge_open:
 		if _near($Machines/DrainPin) and not ground_pin:
 			if route != Route.GROUND:
-				_hint("The lower pin rattles. Send wind to the lower shaft.")
+				_hint("Set the wind dial to LOW first.")
 			else:
 				ground_pin = true
 				$Machines/DrainPin.modulate = Color("#91e5b9")
-				_hint("Lower pin locked. The upper shaft has an anchor.")
+				_hint("Low switch on! Turn the dial to HIGH.")
 		elif _near($Machines/LoftPin) and not loft_pin:
 			if route != Route.LOFT or not ground_pin:
-				_hint("The loft pin needs an anchored lower shaft and wind through the upper shaft.")
+				_hint("Press the low switch first, then set the dial to HIGH.")
 			else:
 				loft_pin = true
 				$Machines/LoftPin.modulate = Color("#91e5b9")
-				_hint("Loft pin locked. Route the wind to the bridge shaft.")
+				_hint("Both switches are on! Set the dial to BRIDGE.")
 		elif _near($Machines/Bell):
 			if route == Route.BRIDGE and ground_pin and loft_pin and _holds(human, $Machines/PumpPedal):
 				_raise_skybridge()
 			else:
-				_hint("The bell needs both pins, the bridge shaft, and the human holding the wind pedal.")
+				_hint("Turn on both switches. Set the dial to BRIDGE. Leave the human on the pedal and ring the bell.")
 		return
 	if second_bridge_open and not final_gate_open and active == human and _near($Machines/Crank):
 		if _holds(ginger, $Machines/PawPlate):
@@ -183,15 +171,15 @@ func _release_wind() -> void:
 	var wedge: Node2D = $Machines/Wedge
 	var mouse: Node2D = $Machines/Mouse
 	var bridge: StaticBody2D = $Machines/FirstBridge
-	_show_reaction("Ginger taps a loose stone. A startled mouse bolts.", wedge)
+	await present_reaction("Ginger, what did you poke? A mouse just shot out of the wall!", wedge)
 	await _tip(wedge, Vector2(400, 414), 1.2, 0.45)
 	mouse.show()
-	await _move(mouse, Vector2(519, 404), 0.72)
-	_show_reaction("The mouse yanks the cloth over a wind shaft.", mouse)
+	await _move(mouse, Vector2(519, 411.75), 0.72)
+	await present_reaction("It's taking the cloth with it! Feel that wind?", mouse)
 	$Machines/WindRibbon.show()
 	await _move($Machines/WindRibbon, Vector2(537, 375), 0.64)
-	_show_reaction("The rotor spins. Its pulley lifts the first span and the crawl roof.", bridge)
-	var rise := create_tween().set_parallel()
+	await present_reaction("The rotor's turning! It's pulling up the bridge and the roof together!", bridge)
+	var rise := reaction_tween().set_parallel()
 	rise.tween_property(bridge, "position:y", 425.5, 1.0)
 	rise.tween_property($Terrain/CrawlRoof, "position:y", 318.0, 0.8)
 	await rise.finished
@@ -202,11 +190,11 @@ func _release_wind() -> void:
 func _raise_skybridge() -> void:
 	var bell: Node2D = $Machines/Bell
 	var bridge: StaticBody2D = $Machines/SecondBridge
-	_show_reaction("The bell shakes loose the counterweight pawl.", bell)
+	await present_reaction("Ginger rang the bell so hard the catch shook loose!", bell)
 	await _tip(bell, bell.position, 0.50, 0.23)
 	await _tip(bell, bell.position, -0.36, 0.21)
 	await _tip(bell, bell.position, 0.0, 0.24)
-	_show_reaction("Both gears engage. The wind hoists the skybridge.", bridge)
+	await present_reaction("Hear those gears? They're hauling the skybridge up to us!", bridge)
 	await _move(bridge, Vector2(1545, 425.5), 1.15)
 	bridge.collision_layer = 1
 	second_bridge_open = true
@@ -214,7 +202,7 @@ func _raise_skybridge() -> void:
 
 func _open_skygate() -> void:
 	var gate: StaticBody2D = $Machines/FinalGate
-	_show_reaction("The paw seal yields. The crank lifts the last gate.", gate)
+	await present_reaction("Keep your paw there, Ginger. One more turn... we're through!", gate)
 	await _move(gate, gate.position + Vector2(0, -134), 0.95)
 	gate.collision_layer = 0
 	final_gate_open = true
@@ -224,22 +212,19 @@ func _hint(text: String, duration: float = 4.0) -> void:
 	hint = text
 	hint_time = duration
 
-func _show_reaction(caption: String, focus: Node2D) -> void:
-	reaction_caption = caption
-	reaction_focus = focus
 
 func _end_reaction() -> void:
 	reaction_caption = ""
 	reaction_focus = null
 
 func _tip(prop: Node2D, destination: Vector2, angle: float, seconds: float) -> Signal:
-	var motion := create_tween().set_parallel()
+	var motion := reaction_tween().set_parallel()
 	motion.tween_property(prop, "position", destination, seconds)
 	motion.tween_property(prop, "rotation", angle, seconds)
 	return motion.finished
 
 func _move(prop: Node2D, destination: Vector2, seconds: float) -> Signal:
-	var motion := create_tween()
+	var motion := reaction_tween()
 	motion.tween_property(prop, "position", destination, seconds)
 	return motion.finished
 
@@ -247,24 +232,25 @@ func _resize_hud() -> void:
 	$HUD/Card.offset_right = minf(465.0, get_viewport_rect().size.x - 14.0)
 
 func _update_prompt() -> void:
+	refresh_controls()
 	var character: Label = $HUD/Card/Rows/Header/Character
 	character.text = str(active.name)
 	character.modulate = Color("#ffc890") if active == ginger else Color.WHITE
 	var objective := "Move the crate onto the stone plate."
 	if complete:
-		objective = "Sky Ruins cleared! Ginger and the human are home."
+		objective = "Ginger sees a light beyond the gate. Follow her!"
 	elif not reaction_caption.is_empty():
-		objective = reaction_caption
+		objective = "Open the sky gate." if second_bridge_open else ("Raise the skybridge." if first_bridge_open else "Release the first span.")
 	elif $Platforming.feedback_time > 0.0:
 		objective = "Use the floating platform to cross the spikes."
 	elif hint_time > 0.0:
 		objective = hint
 	elif final_gate_open:
-		objective = "Bring both characters to the trail sign."
+		objective = "Head through the open gate to the trail sign."
 	elif second_bridge_open:
 		objective = "Cross the skybridge. Ginger holds the paw seal while the human turns the crank."
 	elif first_bridge_open:
-		objective = "Read the wind tablet and route the wind. Pins secured: %d/2." % (int(ground_pin) + int(loft_pin))
+		objective = "Use the wind dial and turn on both switches. Switches on: %d/2." % (int(ground_pin) + int(loft_pin))
 	elif hatch_open:
-		objective = "Send Ginger through the low passage. Press E beside the loose stone."
-	prompt.text = objective
+		objective = "Send Ginger through the low passage. Press %s beside the loose stone." % settings.key_label(&"interact")
+	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective

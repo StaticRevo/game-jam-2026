@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/prologue.gd" id="story"]
+
+[node name="Prologue" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("story")
+
+[node name="Caption" type="PanelContainer" parent="."]
+anchor_left = 0.08
+anchor_right = 0.92
+anchor_top = 0.72
+anchor_bottom = 0.95
+
+[node name="Margin" type="MarginContainer" parent="Caption"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Rows" type="VBoxContainer" parent="Caption/Margin"]
+
+[node name="Story" type="Label" parent="Caption/Margin/Rows"]
+autowrap_mode = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 19
+
+[node name="Actions" type="HBoxContainer" parent="Caption/Margin/Rows"]
+alignment = 2
+
+[node name="Skip" type="Button" parent="Caption/Margin/Rows/Actions"]
+text = "Skip intro"
+flat = true
+
+[node name="Continue" type="Button" parent="Caption/Margin/Rows/Actions"]
+text = "Continue"

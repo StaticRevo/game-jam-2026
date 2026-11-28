@@ -8,6 +8,7 @@ const BOOST_STAMINA_COST: float = 25.0
 
 const HeavyCrate = preload("res://scripts/interactables/heavy_crate.gd")
 
+@export var allow_arrow_keys := false
 @export var move_speed: float = 130.0
 @export var jump_speed: float = 270.0
 @export var move_animation: StringName = &"walk"
@@ -53,6 +54,15 @@ func restore_rewind_state(state: Array) -> void:
 	interaction_motion.restore(state)
 
 func _physics_process(delta: float) -> void:
+	advance_movement(delta)
+
+func movement_axis() -> float:
+	var axis := Input.get_axis("move_left", "move_right")
+	if allow_arrow_keys and is_zero_approx(axis):
+		return Input.get_axis("ui_left", "ui_right")
+	return axis
+
+func advance_movement(delta: float) -> void:
 	if _dead:
 		return
 
@@ -60,7 +70,7 @@ func _physics_process(delta: float) -> void:
 	boost_time_remaining = maxf(0.0, boost_time_remaining - delta)
 	var direction := 0.0
 	if is_active:
-		direction = Input.get_axis("move_left", "move_right")
+		direction = movement_axis()
 		if Input.is_action_just_pressed("speed_boost") and boost_time_remaining == 0.0 and stamina >= BOOST_STAMINA_COST:
 			stamina -= BOOST_STAMINA_COST
 			boost_time_remaining = BOOST_DURATION

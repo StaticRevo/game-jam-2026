@@ -1,12 +1,12 @@
-extends Node2D
+extends "res://scripts/campaign_level.gd"
 
 const MELODY: Array[StringName] = [&"Amber", &"Teal", &"Violet"]
-const CLUE := "Waystone: Begin with the cap above the roots.
-Answer with the cap nearest the water. End with the one left behind."
+const CLUE := "First, tap the high mushroom.
+Next, tap the one by the water. Tap the last one to finish."
 
-@onready var human: CharacterBody2D = $Characters/Human
-@onready var ginger: CharacterBody2D = $Characters/Ginger
-@onready var active: CharacterBody2D = human
+@onready var human: CampaignActor = $Characters/Human
+@onready var ginger: CampaignActor = $Characters/Ginger
+@onready var active: CampaignActor = human
 @onready var step_log: CharacterBody2D = $StepLog
 @onready var prompt: Label = $HUD/Card/Rows/Objective
 
@@ -27,7 +27,8 @@ var message := ""
 var message_seconds := 0.0
 
 func _ready() -> void:
-	$HUD/Card/Rows/Header/Title.text = "02  Deepwood Swamp"
+	setup_campaign()
+	$HUD/Card/Rows/Header/Title.text = "Chapter 2: Deepwood Swamp"
 	get_viewport().size_changed.connect(_resize_hud)
 	_resize_hud()
 	$Sluice/BurrowMouse.hide()
@@ -38,23 +39,17 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	message_seconds -= delta
-	for actor: CharacterBody2D in [human, ginger]:
-		if not actor.is_on_floor():
-			actor.velocity.y += 980.0 * delta
-		actor.velocity.x = 0.0
-
-	var direction := float(Input.is_physical_key_pressed(KEY_D) or Input.is_action_pressed("ui_right"))
-	direction -= float(Input.is_physical_key_pressed(KEY_A) or Input.is_action_pressed("ui_left"))
-	if not complete and reaction_caption.is_empty():
-		active.velocity.x = direction * (150.0 if active == human else 135.0)
-	var push := Vector2(active.velocity.x * delta, 0.0)
+	var can_move := not complete and reaction_caption.is_empty() and not restarting_after_death
+	human.is_active = active == human and can_move
+	ginger.is_active = active == ginger and can_move
+	var push := Vector2(human.movement_axis() * human.move_speed * delta, 0.0) if can_move else Vector2.ZERO
 	if active == human and not push.is_zero_approx():
 		var bump := human.move_and_collide(push, true)
 		if bump and bump.get_collider() == step_log and step_log.position.x + push.x >= 105.0 and step_log.position.x + push.x <= 266.0:
 			step_log.move_and_collide(push * 0.75)
 
-	for actor: CharacterBody2D in [human, ginger]:
-		actor.move_and_slide()
+	for actor: CampaignActor in [human, ginger]:
+		actor.advance_movement(delta)
 		if actor.position.y > 560:
 			get_tree().reload_current_scene()
 			return
@@ -63,30 +58,37 @@ func _physics_process(delta: float) -> void:
 	var half_width := get_viewport_rect().size.x / (camera.zoom.x * 2.0)
 	var focus := reaction_focus if is_instance_valid(reaction_focus) else active
 	camera.position.x = clampf(focus.position.x, minf(half_width, 965.0), maxf(1930.0 - half_width, 965.0))
-	camera.position.y = minf(310.0, get_viewport_rect().size.y / (camera.zoom.y * 2.0))
+	camera.position.y = lerpf(camera.position.y, focus.global_position.y - 50.0, 1.0 - exp(-12.0 * delta))
 
-	if boardwalk_open and $Exit.overlaps_body(human) and $Exit.overlaps_body(ginger):
+	if not complete and boardwalk_open and $Exit.overlaps_body(active):
 		complete = true
+		finish_after_pause("res://scenes/level_3.tscn")
 	var pedal: Polygon2D = $Crossing/Pedal
 	pedal.color = Color("#76aa91") if _pedal_held() else Color("#c9784a")
-	_update_prompt()
+	sync_campaign_state([notes, flow, burrow_home, canopy_home, bridge_open, boardwalk_open])
+	if not restarting_after_death:
+		_update_prompt()
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.pressed or event.echo:
 		return
-	if event.physical_keycode == KEY_R:
+	if complete:
+		return
+	if not complete and reaction_caption.is_empty() and event.is_action_pressed("interact") and active.get_interaction_target() != null:
+		active.interact()
+		return
+	if not complete and reaction_caption.is_empty() and event.is_action_pressed("interact") and near_supply(active):
+		$Supply.interact(active)
+		return
+	if event.is_action_pressed("restart"):
 		get_tree().reload_current_scene()
 		return
 	if complete or not reaction_caption.is_empty():
 		return
-	match event.physical_keycode:
-		KEY_Q:
-			active = ginger if active == human else human
-		KEY_SPACE:
-			if active.is_on_floor():
-				active.velocity.y = -290.0 if active == human else -400.0
-		KEY_E:
-			_interact()
+	if event.is_action_pressed("switch_character"):
+		active = ginger if active == human else human
+	elif event.is_action_pressed("interact"):
+		_interact()
 
 func _interact() -> void:
 	if bridge_open and active.position.x >= 820.0:
@@ -137,25 +139,27 @@ func _start_crossing() -> void:
 	var latch: Node2D = $Crossing/Catch
 	var bridge: StaticBody2D = $Crossing/Bridge
 
-	_show_reaction("The pedal opens the mouse burrow. Ginger sends the mouse running.", mouse)
-	await _move(mouse, Vector2(624, 390), 0.55)
-	_show_reaction("The mouse wakes a fairy hiding in the moss.", fairy)
+	await present_reaction("Out pops the mouse! Ginger, give the poor thing some room.", mouse)
+	await _move(mouse, Vector2(589, 411.75), 0.55)
+	await present_reaction("Was that moss snoring? The mouse just woke a fairy!", fairy)
 	fairy.show()
 	await _move(fairy, Vector2(638, 263), 0.7)
-	_show_reaction("The fairy shakes loose a rotten branch.", branch)
+	await present_reaction("Easy on that branch, little fairy. It's rotten!", branch)
 	await _tip(branch, Vector2(667, 333), 0.65, 0.65)
-	_show_reaction("The falling branch knocks a stone onto the slope.", stone)
+	await present_reaction("That branch knocked a stone loose. It's picking up speed!", stone)
 	await _move(stone, Vector2(680, 322), 0.4)
 	await _tip(stone, latch.position, TAU, 0.7)
-	_show_reaction("The rolling stone knocks out the bridge catch.", latch)
+	await present_reaction("There goes the catch! Stand clear of the bridge!", latch)
 	await _move(latch, Vector2(796, 463), 0.5)
-	_show_reaction("The bridge falls. The second fairy lifts the roots so the human can pass.", bridge)
+	latch.hide()
+	await _tip(stone, Vector2(835, 404), TAU, 0.32)
+	await present_reaction("Down comes the bridge. Oh, thank you, fairy! I can fit under those roots now.", bridge)
 	await _tip(bridge, Vector2(710, 425.5), 0.0, 0.75)
 	bridge.collision_layer = 1
 	var roots: StaticBody2D = $Terrain/TunnelRoof
 	var second_fairy: Node2D = $Crossing/SecondFairy
 	second_fairy.show()
-	var lift := create_tween().set_parallel()
+	var lift := reaction_tween().set_parallel()
 	lift.tween_property(roots, "position:y", 314.0, 0.65)
 	lift.tween_property(second_fairy, "position", Vector2(580, 294), 0.65)
 	await lift.finished
@@ -176,14 +180,14 @@ func _interact_with_sluice() -> void:
 		return
 	if not burrow_home and ginger.position.distance_to($Sluice/BurrowMouse.position) < 30.0:
 		if flow != Flow.DRAIN:
-			_show_message("Bubbles rise from the burrow. Its mouse needs dry ground.")
+			_show_message("The mouse hole is flooded. Turn the wheel to drain it.")
 			return
-		_guide_mouse($Sluice/BurrowMouse, Vector2(1360, 406), true)
+		_guide_mouse($Sluice/BurrowMouse, Vector2(1360, 410.5), true)
 	elif not canopy_home and ginger.position.distance_to($Sluice/CanopyMouse.position) < 30.0:
 		if flow != Flow.VENT:
-			_show_message("The canopy mouse watches the lantern. It won't descend in darkness.")
+			_show_message("The mouse on the ledge needs light. Turn the wheel again.")
 			return
-		_guide_mouse($Sluice/CanopyMouse, Vector2(1374, 405), false)
+		_guide_mouse($Sluice/CanopyMouse, Vector2(1374, 410.5), false)
 
 func _turn_wheel() -> void:
 	flow = ((flow + 1) % 3) as Flow
@@ -197,14 +201,14 @@ func _turn_wheel() -> void:
 	$Sluice/Lantern.modulate = Color("#fff3ad") if flow == Flow.VENT else Color("#5e6579")
 	match flow:
 		Flow.DRAIN:
-			_show_message("DRAIN. Water retreats from the burrow.")
+			_show_message("The water is gone. Find the mouse in the hole.")
 		Flow.VENT:
-			_show_message("VENT. A warm draft reignites the canopy lantern.")
+			_show_message("The lamp is lit. Find the mouse on the tree ledge.")
 		Flow.STILL:
-			_show_message("STILL. The channels fall quiet.")
+			_show_message("The water has stopped.")
 
 func _guide_mouse(mouse: Sprite2D, destination: Vector2, from_burrow: bool) -> void:
-	_show_reaction("Ginger coaxes the mouse toward the counterweight.", mouse)
+	await present_reaction("Easy, Ginger. Let the mouse follow you to the hanging rock.", mouse)
 	if not from_burrow:
 		await _move(mouse, Vector2(1320, 316), 0.3)
 	await _move(mouse, destination, 0.9)
@@ -215,33 +219,27 @@ func _guide_mouse(mouse: Sprite2D, destination: Vector2, from_burrow: bool) -> v
 	if burrow_home and canopy_home:
 		await _raise_boardwalk()
 	else:
-		_show_message("One mouse holds a release pin. The other pin is still in place.")
+		_show_message("One mouse is ready. Find the other one.")
 	reaction_caption = ""
 	reaction_focus = null
 
 func _raise_boardwalk() -> void:
 	var weight: Node2D = $Sluice/Counterweight
 	var walkway: StaticBody2D = $Sluice/Boardwalk
-	_show_reaction("Together the mice pull both release pins. The counterweight drops.", weight)
-	var pull := create_tween().set_parallel()
+	await present_reaction("Both mice pulled together... they did it! The weight's falling!", weight)
+	var pull := reaction_tween().set_parallel()
 	for mouse: Sprite2D in [$Sluice/BurrowMouse, $Sluice/CanopyMouse]:
 		pull.tween_property(mouse, "position:x", mouse.position.x - 13.0, 0.36)
 	await pull.finished
-	await _move(weight, Vector2(1384, 459), 0.7)
-	_show_reaction("The weight hauls a sunken boardwalk out of the water.", walkway)
+	$Sluice/Rope.hide()
+	await _move(weight, Vector2(1384, 404), 0.7)
+	await present_reaction("Look what's coming out of the water. It's a wooden bridge!", walkway)
 	await _move(walkway, Vector2(1485, 425.5), 1.1)
 	walkway.collision_layer = 1
 	boardwalk_open = true
 
 func _process(delta: float) -> void:
 	animation_time += delta
-	for actor: CharacterBody2D in [human, ginger]:
-		var visual: Sprite2D = actor.get_node("Visual")
-		if absf(actor.velocity.x) > 1.0:
-			visual.flip_h = actor.velocity.x < 0.0
-		var walking := actor.is_on_floor() and absf(actor.get_real_velocity().x) > 5.0
-		visual.position.y = -absf(sin(animation_time * 15.0)) * 2.2 if walking else sin(animation_time * 3.0) * 0.55
-		visual.rotation = sin(animation_time * 15.0) * 0.07 if walking else 0.0
 	for fairy: Sprite2D in [$Crossing/Fairy, $Crossing/SecondFairy]:
 		fairy.offset.y = sin(animation_time * 5.0) * 2.0
 		fairy.scale.x = absf(fairy.scale.y) * (0.8 + 0.2 * sin(animation_time * 36.0))
@@ -260,18 +258,15 @@ func _show_message(text: String, seconds: float = 3.0) -> void:
 	message = text
 	message_seconds = seconds
 
-func _show_reaction(text: String, target: Node2D) -> void:
-	reaction_caption = text
-	reaction_focus = target
 
 func _tip(prop: Node2D, destination: Vector2, angle: float, seconds: float) -> Signal:
-	var motion := create_tween().set_parallel()
+	var motion := reaction_tween().set_parallel()
 	motion.tween_property(prop, "position", destination, seconds)
 	motion.tween_property(prop, "rotation", angle, seconds)
 	return motion.finished
 
 func _move(prop: Node2D, destination: Vector2, seconds: float) -> Signal:
-	var motion := create_tween()
+	var motion := reaction_tween()
 	motion.tween_property(prop, "position", destination, seconds)
 	return motion.finished
 
@@ -279,25 +274,26 @@ func _resize_hud() -> void:
 	$HUD/Card.offset_right = minf(465.0, get_viewport_rect().size.x - 14.0)
 
 func _update_prompt() -> void:
+	refresh_controls()
 	var character: Label = $HUD/Card/Rows/Header/Character
 	character.text = str(active.name)
 	character.modulate = Color("#ffc890") if active == ginger else Color.WHITE
-	var objective := "Read the waystone. The human can move the log to help Ginger reach the high cap."
+	var objective := "Read the stone sign. Push the log so Ginger can jump to the high mushroom."
 	if complete:
-		prompt.text = "Deepwood Swamp cleared!"
+		prompt.text = "Next stop: Sky Ruins."
 		return
 	if not reaction_caption.is_empty():
-		prompt.text = reaction_caption + "   |"
+		prompt.text = "Raise the wooden bridge." if bridge_open else "Lower the bridge across the swamp."
 		return
 	if boardwalk_open:
-		objective = "Take both characters across the boardwalk to the trail sign."
+		objective = "Cross the wooden bridge and follow the arrow."
 	elif bridge_open:
 		var mice_ready := int(burrow_home) + int(canopy_home)
-		objective = "Cross to the sluice. Help both mice reach the counterweight.  (%d/2)" % mice_ready
+		objective = "Turn the water wheel. Guide both mice to the hanging rock. (%d/2)" % mice_ready
 	elif notes == MELODY.size():
 		objective = "Hold the orange pedal with the human. Send Ginger into the mouse passage."
 	if message_seconds > 0.0:
 		objective = message
 	if $Platforming.feedback_time > 0.0:
 		objective = "Watch the spikes. Jump onto the floating platform to cross."
-	prompt.text = objective
+	prompt.text = campaign_objective(active, objective) if not complete and reaction_caption.is_empty() else objective

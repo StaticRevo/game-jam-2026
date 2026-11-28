@@ -11,6 +11,7 @@ const ACTION := &"rewind"
 
 @export_range(10, 60, 1) var recording_frequency: int = 60
 
+var recording_suspended := false
 var locked := false
 var is_rewinding := false
 var button_held := false
@@ -114,7 +115,7 @@ func _register_branch(node: Node) -> void:
 			_register_branch(child)
 
 func _physics_process(delta: float) -> void:
-	if locked or is_rewinding or get_tree().paused:
+	if recording_suspended or locked or is_rewinding or get_tree().paused:
 		return
 
 	_time += delta
@@ -185,6 +186,11 @@ func _begin() -> void:
 			_sync_bodies.append(node)
 
 ## Death is authoritative even if it arrives during an in-progress rewind.
+func checkpoint() -> void:
+	_history.clear()
+	_first = 0
+	_next_sample_time = _time
+
 func lock_for_attempt() -> void:
 	if locked:
 		return

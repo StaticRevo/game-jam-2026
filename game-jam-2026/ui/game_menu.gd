@@ -17,7 +17,8 @@ func _exit_tree() -> void:
 		get_tree().paused = false
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_echo() or game.hud.game_over.visible or game.rewind.is_rewinding:
+	var rewind = game.get("rewind")
+	if event.is_echo() or (rewind != null and (rewind.is_rewinding or (game.get("hud") != null and game.hud.game_over.visible))):
 		return
 	if _overlay is SettingsMenu:
 		return
@@ -38,7 +39,9 @@ func _open(panel: Control) -> void:
 	if _overlay != null:
 		_overlay.hide()
 		_overlay.queue_free()
-	game.rewind.button_held = false
+	var rewind = game.get("rewind")
+	if rewind != null:
+		rewind.button_held = false
 	get_tree().paused = true
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_overlay = panel
