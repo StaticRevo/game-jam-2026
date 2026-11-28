@@ -1,6 +1,7 @@
 extends PanelContainer
 
 const GOLD := Color("#ffe1ad")
+@export var title_board := false
 
 func _ready() -> void:
 	var wood := StyleBoxFlat.new()
@@ -9,8 +10,11 @@ func _ready() -> void:
 	wood.set_border_width_all(3)
 	wood.shadow_color = Color("#100b09b0")
 	wood.shadow_size = 8
+	if title_board:
+		wood.bg_color = Color("#865237")
+		wood.border_color = Color("#bb8455")
 	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
-		wood.set_content_margin(side, 14)
+		wood.set_content_margin(side, 24 if title_board else 14)
 	add_theme_stylebox_override("panel", wood)
 
 func _draw() -> void:
@@ -22,16 +26,24 @@ func _draw() -> void:
 			draw_rect(Rect2(x - 2, y - 2, 4, 4), Color("#a8a095"))
 			draw_line(Vector2(x - 1, y + 1), Vector2(x + 1, y - 1), Color("#56483d"), 1)
 
-static func style_button(button: Button) -> void:
+static func style_button(button: Button, title_board := false) -> void:
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 		var style := StyleBoxFlat.new()
 		style.bg_color = Color("#2a1c17")
 		style.border_color = Color("#926345")
 		style.set_border_width_all(2)
+		if title_board:
+			style.bg_color = Color("#533526")
+			style.border_color = Color("#69432e")
 		match state:
 			"hover", "pressed":
 				style.bg_color = Color("#533527")
 				style.border_color = Color("#d3a36a")
+				if title_board and state == "hover":
+					style.bg_color = Color("#72492d")
+					style.border_color = GOLD
+					style.shadow_color = Color("#ffd28077")
+					style.shadow_size = 6
 			"disabled":
 				style.bg_color = Color("#372824")
 			"focus":

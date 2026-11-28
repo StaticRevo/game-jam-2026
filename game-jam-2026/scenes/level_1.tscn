@@ -378,12 +378,12 @@ position = Vector2(463, 411.75)
 scale = Vector2(0.78125, 0.625)
 texture = ExtResource("art_mouse")
 
-[node name="Owl" type="Sprite2D" parent="CheeseChain" unique_id=1290095419]
+[node name="Owl" type="AnimatedSprite2D" parent="CheeseChain" unique_id=1290095419]
+texture_filter = 1
 position = Vector2(468, 202)
-scale = Vector2(0.085, 0.085)
-texture = ExtResource("art_owl")
-hframes = 4
-vframes = 2
+scale = Vector2(0.095, 0.095)
+sprite_frames = ExtResource("art_owl")
+animation = &"idle"
 
 [node name="ShelfBrace" type="Sprite2D" parent="CheeseChain" unique_id=1445955504]
 position = Vector2(494, 390)
