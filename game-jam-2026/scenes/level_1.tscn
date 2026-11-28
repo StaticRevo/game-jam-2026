@@ -31,6 +31,7 @@
 [ext_resource type="Script" uid="uid://bjnjqesnl3sbp" path="res://scripts/story/level_1_choices.gd" id="story_choices"]
 [ext_resource type="Script" uid="uid://ds8yvn5puyq45" path="res://scripts/story_owl.gd" id="story_owl"]
 [ext_resource type="Script" uid="uid://hngb8bctn46m" path="res://scripts/coin_drop.gd" id="supply"]
+[ext_resource type="Script" path="res://scripts/level_1_garden_gate.gd" id="garden_gate"]
 
 [sub_resource type="AtlasTexture" id="Cottage"]
 atlas = ExtResource("house_atlas")
@@ -559,13 +560,11 @@ texture = ExtResource("art_logs")
 
 [node name="ExitGate" type="StaticBody2D" parent="PotChain" unique_id=821530441]
 position = Vector2(1250, 379)
+z_index = -1
+script = ExtResource("garden_gate")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PotChain/ExitGate" unique_id=595614475]
 shape = SubResource("Box14")
-
-[node name="Visual" type="Sprite2D" parent="PotChain/ExitGate" unique_id=1147359166]
-scale = Vector2(0.6875, 2.4375)
-texture = ExtResource("art_gate")
 
 [node name="Exit" type="Area2D" parent="." unique_id=1244119534]
 position = Vector2(1350, 390)

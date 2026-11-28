@@ -389,7 +389,7 @@ func _garden_chain() -> void:
 	var fence: StaticBody2D = $PotChain/Fence
 	var logs: Sprite2D = $PotChain/Logs
 	var lever: Sprite2D = $PotChain/GateLever
-	var gate: StaticBody2D = $PotChain/ExitGate
+	var gate = $PotChain/ExitGate
 
 	await present_reaction("The pot tips toward the sleeping dog...", garden_pot)
 	await ReactionJuice.wobble(self, garden_pot, 0.2)
@@ -416,7 +416,7 @@ func _garden_chain() -> void:
 	drop.tween_property(logs, "position", Vector2(1080, 395), 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await drop.finished
 	await present_reaction("Here come the logs!", logs)
-	await ReactionJuice.roll(self, logs, Vector2(1158, 422), TAU, 0.75)
+	await ReactionJuice.roll(self, logs, lever.position + Vector2(-39.0, 0.0), TAU, 0.75)
 	ReactionJuice.impact(self, logs, 1.4)
 	var flip := reaction_tween()
 	flip.tween_property(lever, "rotation", 1.1, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -426,9 +426,7 @@ func _garden_chain() -> void:
 	log_bridge.show()
 	log_bridge.collision_layer = 1
 	await present_reaction("The gate!", gate)
-	reaction_focus = lever
-	await ReactionJuice.heave(self, gate, gate.position + Vector2(0, -140), 0.7)
-	gate.collision_layer = 0
+	await gate.raise_gate(self)
 
 	if dog_petted:
 		StoryState.set_choice("x_dog", "dog_follows", 1.0, "You made friends with the dog, so it followed you and held the pedal.")

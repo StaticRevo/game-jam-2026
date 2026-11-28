@@ -208,13 +208,14 @@ func _drop_flowerpot() -> void:
 	var fence: StaticBody2D = $PotChain/Fence
 	var logs: Node2D = $PotChain/Logs
 	var lever: Node2D = $PotChain/GateLever
-	var gate: StaticBody2D = $PotChain/ExitGate
+	var gate = $PotChain/ExitGate
 
 	# The pot topples and smashes right by the sleeping dog.
 	await present_reaction("Oh no, Ginger pushed the flowerpot! Right next to the sleeping dog!", flowerpot)
 	await ReactionJuice.wobble(self, flowerpot, 0.2)
 	await ReactionJuice.fall(self, flowerpot, Vector2(1032, 405), 1.2, 0.55, 1.0)
 	StoryFX.shards(flowerpot, Color(0.78, 0.42, 0.25), 8)
+	flowerpot.hide()
 
 	# The dog jolts awake and bolts, crashing into the fence.
 	await present_reaction("He's awake! Watch out for the fence!", dog)
@@ -230,7 +231,7 @@ func _drop_flowerpot() -> void:
 	var drop := reaction_tween()
 	drop.tween_property(logs, "position", Vector2(1080, 395), 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await drop.finished
-	await ReactionJuice.roll(self, logs, Vector2(1158, 422), TAU, 0.75)
+	await ReactionJuice.roll(self, logs, lever.position + Vector2(-39.0, 0.0), TAU, 0.75)
 	ReactionJuice.impact(self, logs, 1.4)
 
 	# A log knocks the lever: clunk.
@@ -241,14 +242,13 @@ func _drop_flowerpot() -> void:
 	StoryFX.shake(self, 1.5, 0.12)
 
 	# The gate grinds open and the logs settle into a bridge.
-	await present_reaction("The gate's open! And those logs look just wide enough to cross.", gate)
+	await present_reaction("The lever released the gate!", gate)
 	await ReactionJuice.roll(self, logs, log_bridge.position, 0.5, 0.35)
 	logs.hide()
 	log_bridge.show()
 	ReactionJuice.squash(self, log_bridge, 0.2)
 	log_bridge.collision_layer = 1
-	await ReactionJuice.heave(self, gate, gate.position + Vector2(0, -140), 0.7)
-	gate.collision_layer = 0
+	await gate.raise_gate(self)
 	await ReactionJuice.reveal(self, log_bridge)
 	pot_finished = true
 	_end_reaction()

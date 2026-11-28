@@ -42,6 +42,16 @@ func _tile_size() -> Vector2:
 	var cover_scale := maxf(size.x / region_size.x, size.y / region_size.y)
 	return (region_size * cover_scale).ceil()
 
+func ambient_vertical_bounds() -> Vector2:
+	if forest_texture == null or size.y <= 0.0:
+		return Vector2.ZERO
+	# Bottom of the upper canopy and top of the grass in the forest artwork.
+	var rows := Vector2(0.60, 0.91) * forest_texture.get_height()
+	var source := _forest_region()
+	var tile_height := _tile_size().y
+	var bounds := Vector2.ONE * (size.y - tile_height) + (rows - Vector2.ONE * source.position.y) * tile_height / source.size.y
+	return bounds.clamp(Vector2.ZERO, Vector2.ONE * size.y)
+
 
 func _draw_tile(source: Rect2, tile: Vector2, x: float, mirrored: bool) -> void:
 	# Alternating reflections match the pixels on both sides of each join.
