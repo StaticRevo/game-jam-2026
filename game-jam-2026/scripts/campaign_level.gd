@@ -1,5 +1,6 @@
 extends Node2D
 
+const CharacterScale = preload("res://scripts/characters/campaign_character_scale.gd")
 const CampaignActor = preload("res://scripts/characters/playable_character.gd")
 const CoinDrop = preload("res://scripts/coin_drop.gd")
 const GameMenu = preload("res://ui/game_menu.gd")
@@ -53,16 +54,10 @@ func setup_campaign() -> void:
 	_music.autoplay = true
 	add_child(_music)
 	$HUD/Card/Rows/Help.toggled.connect(_toggle_controls)
+	$HUD/Card.minimum_size_changed.connect(_fit_hud_card)
+	collapse_controls()
 	for actor in [$Characters/Human, $Characters/Ginger]:
-		# The puzzle coordinates use body centers. The shared character scenes use feet.
-		var half_height := 19.0 if actor == $Characters/Human else 10.0
-		var shape := RectangleShape2D.new()
-		shape.size = Vector2(16, 24) if actor == $Characters/Human else Vector2(12, 14)
-		actor.get_node("CollisionShape2D").shape = shape
-		actor.get_node("CollisionShape2D").position = Vector2(0, half_height - shape.size.y / 2.0)
-		actor.sprite.position.y += half_height
-		actor.sprite_rest_position = actor.sprite.position
-		actor.interaction_area.position.y = 0.0
+		CharacterScale.configure(actor)
 		actor.set_physics_process(false)
 		actor.died.connect(_on_campaign_death)
 		_spawn_collision[actor] = Vector2i(actor.collision_layer, actor.collision_mask)
@@ -120,6 +115,17 @@ func _toggle_controls(expanded: bool) -> void:
 	$HUD/Card/Rows/Controls.visible = expanded
 	$HUD/Card/Rows/Help.text = "Hide controls" if expanded else "Show controls"
 
+func _fit_hud_card() -> void:
+	var card := $HUD/Card as PanelContainer
+	card.size.y = card.get_combined_minimum_size().y
+
+func collapse_controls() -> bool:
+	var help := $HUD/Card/Rows/Help as Button
+	var was_expanded := help.button_pressed
+	help.set_pressed_no_signal(false)
+	_toggle_controls(false)
+	return was_expanded
+
 func finish_after_pause(next_scene: String) -> void:
 	await create_tween().tween_interval(2.25).finished
 	continue_campaign(next_scene)
@@ -167,6 +173,8 @@ func can_open_game_menu() -> bool:
 	return not get("complete") and not restarting_after_death and not $HUD/StoryLayer/ReactionBox.visible
 
 func _set_gameplay_hud(shown: bool) -> void:
+	if not shown and $HUD/Card.visible:
+		collapse_controls()
 	$HUD/Card.visible = shown
 	$HUD/Hotbar.gameplay_visible = shown
 

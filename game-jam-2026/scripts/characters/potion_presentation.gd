@@ -8,6 +8,7 @@ const SIP_SOUND = preload("res://assets/sounds/power_up.wav")
 const FONT = preload("res://assets/fonts/PixelOperator8-Bold.ttf")
 
 @onready var actor = get_parent()
+var _bottle := Sprite2D.new()
 var _sound := AudioStreamPlayer2D.new()
 
 func _ready() -> void:
@@ -17,6 +18,9 @@ func _ready() -> void:
 	_sound.stream = SIP_SOUND
 	_sound.volume_db = -15.0
 	add_child(_sound)
+	_bottle.name = "HeldPotion"
+	_bottle.hide()
+	add_child(_bottle)
 
 func show_effect() -> void:
 	_sound.play()
@@ -24,7 +28,21 @@ func show_effect() -> void:
 func _process(_delta: float) -> void:
 	if Rewind.blocks_events(self) and _sound.playing:
 		_sound.stop()
+	_update_bottle()
 	queue_redraw()
+
+func _update_bottle() -> void:
+	var sprite: AnimatedSprite2D = actor.sprite
+	_bottle.visible = actor.is_alive() and actor.is_using_consumable() and is_instance_valid(sprite)
+	if not _bottle.visible:
+		return
+	var side := -1.0 if sprite.flip_h else 1.0
+	var lift: float = actor.drink_lift()
+	var hand := Vector2(side * lerpf(6.0, 8.0, lift), lerpf(1.0, -8.0, lift))
+	_bottle.texture = actor.consuming_item.texture
+	_bottle.position = (sprite.transform * hand).round()
+	_bottle.rotation = sprite.rotation + side * lerpf(-0.08, -0.95, lift)
+	_bottle.scale = sprite.scale * 0.40
 
 func _draw() -> void:
 	if not actor.is_alive():
@@ -32,20 +50,18 @@ func _draw() -> void:
 	var sprite: AnimatedSprite2D = actor.sprite
 	if not is_instance_valid(sprite):
 		return
-	var side := -1.0 if sprite.flip_h else 1.0
-	if actor.is_using_consumable():
-		var data: Consumable = actor.consuming_item
-		var lift: float = actor.drink_lift()
-		var at := sprite.position + Vector2(side * lerpf(7.0, 10.0, lift), lerpf(2.0, -9.0, lift))
-		draw_set_transform(at.round(), side * lerpf(-0.15, -0.85, lift))
-		draw_texture_rect(data.texture, Rect2(-5, -5, 10, 10), false)
-		draw_set_transform(Vector2.ZERO)
+	if _bottle.visible and actor.drink_lift() > 0.10:
+		var side := -1.0 if sprite.flip_h else 1.0
+		var elbow := (sprite.transform * Vector2(side * 4.0, -1.0)).round()
+		var wrist := _bottle.position + Vector2(-side, 1)
+		draw_line(elbow, wrist, Color("#41303a"), 4.0)
+		draw_line(elbow, wrist, Color("#c79975"), 2.0)
 
-	var foot := sprite.position + Vector2(0, 14)
+	var foot := sprite.position + Vector2(0, 14) * sprite.scale
 	if actor.shield_potion_time > 0.0:
 		var center := sprite.position + Vector2(0, -2)
-		draw_arc(center, 19, 0.15, 1.35, 12, Color(0.72, 0.63, 0.95, 0.58), 1.0)
-		draw_arc(center, 19, 3.30, 4.48, 12, Color(0.72, 0.63, 0.95, 0.58), 1.0)
+		draw_arc(center, 19.0 * sprite.scale.x, 0.15, 1.35, 12, Color(0.72, 0.63, 0.95, 0.58), 1.0)
+		draw_arc(center, 19.0 * sprite.scale.x, 3.30, 4.48, 12, Color(0.72, 0.63, 0.95, 0.58), 1.0)
 	if actor.speed_potion_time > 0.0 and absf(actor.velocity.x) > 15.0:
 		var trail_direction := signf(actor.velocity.x)
 		for i in 2:

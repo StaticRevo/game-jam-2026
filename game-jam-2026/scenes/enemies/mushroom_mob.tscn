@@ -762,6 +762,7 @@ jump_speed = 300.0
 safe_drop = 45.0
 search_duration = 3.5
 aggression = 0.47
+patrol_turn_pause = 0.30
 art_faces_left = true
 max_health = 64.0
 attack_damage = 18.0

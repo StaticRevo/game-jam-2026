@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://1rl5xsr74grt"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/world_tileset.png" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://d1pvqyelaaw66" path="res://scenes/characters/cat.tscn" id="2_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://co16dt04am7qk" path="res://scenes/characters/soldier.tscn" id="3_iywne"]
 [ext_resource type="Script" uid="uid://c14xi4u04hujl" path="res://scripts/game.gd" id="4_controller"]
@@ -17,7 +16,6 @@
 [ext_resource type="PackedScene" path="res://scenes/weapons/dagger.tscn" id="15_ir15t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p57ef"]
-texture = ExtResource("1_lnu2h")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:1/0 = 0

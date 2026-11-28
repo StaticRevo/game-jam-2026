@@ -102,17 +102,17 @@ size = Vector2(48, 15)
 [sub_resource type="RectangleShape2D" id="Spikes1"]
 size = Vector2(24, 6)
 
-[sub_resource type="RectangleShape2D" id="Lift1"]
-size = Vector2(40, 8)
+[sub_resource type="RectangleShape2D" id="LiftWide"]
+size = Vector2(46, 8)
 
 [sub_resource type="RectangleShape2D" id="Spikes2"]
 size = Vector2(24, 6)
 
-[sub_resource type="RectangleShape2D" id="Lift2"]
-size = Vector2(40, 8)
+[sub_resource type="RectangleShape2D" id="LiftStandard"]
+size = Vector2(42, 8)
 
 [sub_resource type="RectangleShape2D" id="SwampLog"]
-size = Vector2(25, 6)
+size = Vector2(34, 6)
 
 [sub_resource type="RectangleShape2D" id="Runoff0"]
 size = Vector2(64, 6)
@@ -1018,19 +1018,19 @@ position = Vector2(660, 405)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift1" unique_id=2077680958]
-shape = SubResource("Lift1")
+shape = SubResource("LiftWide")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift1" unique_id=535063711]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 46, 0, 43, 32, 3, 32)
+polygon = PackedVector2Array(-23, -4, 23, -4, 20, 4, -20, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift1" unique_id=1532286434]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-23, -4, 23, -4, 22, -2, -22, -2)
 
 [node name="Spikes2" type="Area2D" parent="Platforming" unique_id=2018844199]
 position = Vector2(1711, 418)
@@ -1059,19 +1059,19 @@ position = Vector2(723, 392)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift2" unique_id=1009948308]
-shape = SubResource("Lift2")
+shape = SubResource("LiftStandard")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift2" unique_id=538440716]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 42, 0, 39, 32, 3, 32)
+polygon = PackedVector2Array(-21, -4, 21, -4, 18, 4, -18, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift2" unique_id=1677929395]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-21, -4, 21, -4, 20, -2, -20, -2)
 
 [node name="HUD" parent="." unique_id=1310112405 instance=ExtResource("hud")]
 
@@ -1091,12 +1091,14 @@ amount = 1
 position = Vector2(94, 418)
 
 [node name="Patrol1" parent="Encounter" unique_id=1882338750 instance=ExtResource("campaign_slime_green")]
-position = Vector2(417, 418)
+position = Vector2(461, 418)
+patrol_offsets = Vector2(-13, 50)
 patrol_distance = 48.0
 detect_inactive = false
 
 [node name="Patrol2" parent="Encounter" unique_id=1509873745 instance=ExtResource("campaign_slime_purple")]
 position = Vector2(1134, 418)
+patrol_offsets = Vector2(-57, 40)
 patrol_distance = 48.0
 detect_inactive = false
 
@@ -1157,19 +1159,19 @@ position = Vector2(785, 403)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift3"]
-shape = SubResource("Lift1")
+shape = SubResource("LiftWide")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift3"]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 46, 0, 43, 32, 3, 32)
+polygon = PackedVector2Array(-23, -4, 23, -4, 20, 4, -20, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift3"]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-23, -4, 23, -4, 22, -2, -22, -2)
 
 [node name="Lift4" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
 metadata/crossing = 2
@@ -1179,19 +1181,19 @@ position = Vector2(1424, 405)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift4"]
-shape = SubResource("Lift1")
+shape = SubResource("LiftWide")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift4"]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 46, 0, 43, 32, 3, 32)
+polygon = PackedVector2Array(-23, -4, 23, -4, 20, 4, -20, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift4"]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-23, -4, 23, -4, 22, -2, -22, -2)
 
 [node name="Lift5" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
 metadata/crossing = 2
@@ -1201,19 +1203,19 @@ position = Vector2(1487, 393)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift5"]
-shape = SubResource("Lift1")
+shape = SubResource("LiftStandard")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift5"]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 42, 0, 39, 32, 3, 32)
+polygon = PackedVector2Array(-21, -4, 21, -4, 18, 4, -18, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift5"]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-21, -4, 21, -4, 20, -2, -20, -2)
 
 [node name="Lift6" type="AnimatableBody2D" parent="Platforming" groups=["level_floaters"]]
 metadata/crossing = 2
@@ -1223,27 +1225,29 @@ position = Vector2(1551, 402)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforming/Lift6"]
-shape = SubResource("Lift1")
+shape = SubResource("LiftWide")
 one_way_collision = true
 
 [node name="Plank" type="Polygon2D" parent="Platforming/Lift6"]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 40, 0, 37, 32, 3, 32)
-polygon = PackedVector2Array(-20, -4, 20, -4, 17, 4, -17, 4)
+uv = PackedVector2Array(0, 0, 46, 0, 43, 32, 3, 32)
+polygon = PackedVector2Array(-23, -4, 23, -4, 20, 4, -20, 4)
 
 [node name="Rim" type="Polygon2D" parent="Platforming/Lift6"]
 visible = false
 color = Color(0.68, 0.85, 0.67, 1)
-polygon = PackedVector2Array(-20, -4, 20, -4, 19, -2, -19, -2)
+polygon = PackedVector2Array(-23, -4, 23, -4, 22, -2, -22, -2)
 
 [node name="RuinsGuard1" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
 position = Vector2(897, 418)
+patrol_offsets = Vector2(-9, 71)
 detect_inactive = false
 patrol_distance = 42.0
 
 [node name="RuinsGuard2" parent="Encounter" instance=ExtResource("campaign_demon_monster")]
 position = Vector2(1660, 418)
+patrol_offsets = Vector2(-5, 24)
 detect_inactive = false
 patrol_distance = 42.0
 
@@ -1284,8 +1288,8 @@ one_way_collision = true
 [node name="Bark" type="Polygon2D" parent="Platforming/ShallowLog0"]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 25, 0, 23, 31, 2, 31)
-polygon = PackedVector2Array(-12.5, -3, 12.5, -3, 10.5, 3, -10.5, 3)
+uv = PackedVector2Array(0, 0, 34, 0, 32, 31, 2, 31)
+polygon = PackedVector2Array(-17, -3, 17, -3, 15, 3, -15, 3)
 
 [node name="ShallowPool1" type="Area2D" parent="Platforming"]
 position = Vector2(1019.0, 418)
@@ -1324,8 +1328,8 @@ one_way_collision = true
 [node name="Bark" type="Polygon2D" parent="Platforming/ShallowLog1"]
 texture_repeat = 2
 texture = ExtResource("overworld_wood")
-uv = PackedVector2Array(0, 0, 25, 0, 23, 31, 2, 31)
-polygon = PackedVector2Array(-12.5, -3, 12.5, -3, 10.5, 3, -10.5, 3)
+uv = PackedVector2Array(0, 0, 34, 0, 32, 31, 2, 31)
+polygon = PackedVector2Array(-17, -3, 17, -3, 15, 3, -15, 3)
 
 [node name="StoryChoices" type="Node" parent="."]
 script = ExtResource("story_choices")
