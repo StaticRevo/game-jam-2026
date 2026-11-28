@@ -68,6 +68,8 @@ func _ready() -> void:
 		_line([Vector2(18,-71),Vector2(18,-87),Vector2(50,-87)], Color("#ab8b66"), 3)
 		tether = _line([Vector2(50,-87),relay.position], Color("#d4bd8f"), 2)
 	_sign(self, ROUTES[chapter-1], Vector2(0, -126))
+	if locked():
+		trigger_art.modulate = Color(0.5, 0.5, 0.58)  # rusted shut: no one to answer it
 	for point in steps:
 		var ledge := StaticBody2D.new()
 		ledge.position = point
@@ -156,8 +158,13 @@ func _make_ledge(ledge: StaticBody2D) -> void:
 		_poly(ledge, PackedVector2Array([Vector2(-23,0), Vector2(23,0), Vector2(20,3), Vector2(-20,3)]), tint)
 		_poly(ledge, PackedVector2Array([Vector2(-2,5), Vector2(0,3), Vector2(2,5), Vector2(0,8)]), Color("#ffe8a4"))
 
+## Butterfly effect: the Bell tower shortcut in Level 3 only opens on a kind
+## run (you fed the mouse in Level 1 and saved the owlet in Level 2).
+func locked() -> bool:
+	return chapter == 3 and not (StoryState.happens("mice_help") and StoryState.happens("owl_helps"))
+
 func can_interact(actor: Node2D) -> bool:
-	return chapter != 1 and not started and get_parent().can_shop() and actor == get_parent().get("active")
+	return chapter != 1 and not started and not locked() and get_parent().can_shop() and actor == get_parent().get("active")
 
 func interaction_hint() -> String:
 	return ACTIONS[chapter-1]

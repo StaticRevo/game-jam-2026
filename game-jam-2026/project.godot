@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Lost Whiskers"
-run/main_scene="uid://biyujml8c2ulw"
+run/main_scene="res://scenes/debug/story_jump.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
