@@ -8,6 +8,8 @@ const WoodPanel = preload("res://ui/wood_panel.gd")
 
 
 func _ready() -> void:
+	resized.connect(_fit_menu)
+	_fit_menu()
 	for button: Button in [%Play, %Settings, %Quit]:
 		WoodPanel.style_button(button, true)
 		button.mouse_entered.connect(_play_hover.bind(button))
@@ -17,6 +19,16 @@ func _ready() -> void:
 	%Settings.pressed.connect(_show_settings)
 	%Quit.pressed.connect(_quit)
 	%Play.grab_focus()
+
+func _fit_menu() -> void:
+	var title := %Title as TextureRect
+	var aspect := title.texture.get_width() / float(title.texture.get_height())
+	var button_height := clampf(floorf(size.y * 0.10), 32.0, 48.0)
+	for button: Button in [%Play, %Settings, %Quit]:
+		button.custom_minimum_size = Vector2(clampf(size.x - 80.0, 140.0, 288.0), button_height)
+	var available_height := maxf(32.0, size.y - (3.0 * button_height + 116.0))
+	var title_width := floorf(minf(560.0, minf(size.x * 0.86, available_height * aspect)))
+	title.custom_minimum_size = Vector2(title_width, ceilf(title_width / aspect))
 
 func _play_hover(button: Button) -> void:
 	if not button.disabled:
