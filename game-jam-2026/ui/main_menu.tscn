@@ -8,10 +8,15 @@
 [ext_resource type="Script" uid="uid://cpu5326pjbmxr" path="res://ui/wood_panel.gd" id="6"]
 [ext_resource type="AudioStream" uid="uid://c0yeblt4orrvp" path="res://assets/SFX/UI/sci_fi_select.wav" id="7"]
 [ext_resource type="Script" path="res://ui/menu_forest_effects.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/branding/main-menu-title.png" id="9"]
+[ext_resource type="Shader" path="res://ui/main_menu_title.gdshader" id="10"]
 
 [sub_resource type="Theme" id="Theme"]
 default_font = ExtResource("2")
 default_font_size = 16
+
+[sub_resource type="ShaderMaterial" id="TitleMaterial"]
+shader = ExtResource("10")
 
 [node name="MainMenu" type="Control" unique_id=857715839]
 texture_filter = 1
@@ -57,36 +62,43 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="Panel" type="PanelContainer" parent="Center" unique_id=1725672226]
+[node name="Stack" type="VBoxContainer" parent="Center"]
 layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="TextureRect" parent="Center/Stack" unique_id=1334615970]
+unique_name_in_owner = true
+material = SubResource("TitleMaterial")
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+accessibility_name = "The Lost Whiskers"
+
+[node name="Panel" type="PanelContainer" parent="Center/Stack" unique_id=1725672226]
+layout_mode = 2
+size_flags_horizontal = 4
 script = ExtResource("6")
 title_board = true
 
-[node name="Items" type="VBoxContainer" parent="Center/Panel" unique_id=1917682174]
+[node name="Items" type="VBoxContainer" parent="Center/Stack/Panel" unique_id=1917682174]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Center/Panel/Items" unique_id=1334615970]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.87, 0.68, 1)
-theme_override_font_sizes/font_size = 40
-text = "The Lost
-Whiskers"
-horizontal_alignment = 1
-
-[node name="Play" type="Button" parent="Center/Panel/Items" unique_id=1426494197]
+[node name="Play" type="Button" parent="Center/Stack/Panel/Items" unique_id=1426494197]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(288, 48)
 layout_mode = 2
 text = "Play"
 
-[node name="Settings" type="Button" parent="Center/Panel/Items" unique_id=370494053]
+[node name="Settings" type="Button" parent="Center/Stack/Panel/Items" unique_id=370494053]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Settings"
 
-[node name="Quit" type="Button" parent="Center/Panel/Items" unique_id=1006139206]
+[node name="Quit" type="Button" parent="Center/Stack/Panel/Items" unique_id=1006139206]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
